@@ -1,0 +1,121 @@
+# every item's DataComponents.TOOL as 26.3 builds it (tools/gamecam/GameCam.java mineDump): T item, its default_mining_speed's float bits, damage_per_block,
+# can_destroy_blocks_in_creative; then each rule in order, R its blocks (#tag or names joined by commas), its speed's float bits or -, its correct_for_drops 1, 0 or -
+T minecraft:wooden_sword 3f800000 2 0
+R minecraft:cobweb 41700000 1
+R #minecraft:sword_instantly_mines 7f7fffff -
+R #minecraft:sword_efficient 3fc00000 -
+T minecraft:wooden_shovel 3f800000 1 1
+R #minecraft:incorrect_for_wooden_tool - 0
+R #minecraft:mineable/shovel 40000000 1
+T minecraft:wooden_pickaxe 3f800000 1 1
+R #minecraft:incorrect_for_wooden_tool - 0
+R #minecraft:mineable/pickaxe 40000000 1
+T minecraft:wooden_axe 3f800000 1 1
+R #minecraft:incorrect_for_wooden_tool - 0
+R #minecraft:mineable/axe 40000000 1
+T minecraft:wooden_hoe 3f800000 1 1
+R #minecraft:incorrect_for_wooden_tool - 0
+R #minecraft:mineable/hoe 40000000 1
+T minecraft:copper_sword 3f800000 2 0
+R minecraft:cobweb 41700000 1
+R #minecraft:sword_instantly_mines 7f7fffff -
+R #minecraft:sword_efficient 3fc00000 -
+T minecraft:copper_shovel 3f800000 1 1
+R #minecraft:incorrect_for_copper_tool - 0
+R #minecraft:mineable/shovel 40a00000 1
+T minecraft:copper_pickaxe 3f800000 1 1
+R #minecraft:incorrect_for_copper_tool - 0
+R #minecraft:mineable/pickaxe 40a00000 1
+T minecraft:copper_axe 3f800000 1 1
+R #minecraft:incorrect_for_copper_tool - 0
+R #minecraft:mineable/axe 40a00000 1
+T minecraft:copper_hoe 3f800000 1 1
+R #minecraft:incorrect_for_copper_tool - 0
+R #minecraft:mineable/hoe 40a00000 1
+T minecraft:stone_sword 3f800000 2 0
+R minecraft:cobweb 41700000 1
+R #minecraft:sword_instantly_mines 7f7fffff -
+R #minecraft:sword_efficient 3fc00000 -
+T minecraft:stone_shovel 3f800000 1 1
+R #minecraft:incorrect_for_stone_tool - 0
+R #minecraft:mineable/shovel 40800000 1
+T minecraft:stone_pickaxe 3f800000 1 1
+R #minecraft:incorrect_for_stone_tool - 0
+R #minecraft:mineable/pickaxe 40800000 1
+T minecraft:stone_axe 3f800000 1 1
+R #minecraft:incorrect_for_stone_tool - 0
+R #minecraft:mineable/axe 40800000 1
+T minecraft:stone_hoe 3f800000 1 1
+R #minecraft:incorrect_for_stone_tool - 0
+R #minecraft:mineable/hoe 40800000 1
+T minecraft:golden_sword 3f800000 2 0
+R minecraft:cobweb 41700000 1
+R #minecraft:sword_instantly_mines 7f7fffff -
+R #minecraft:sword_efficient 3fc00000 -
+T minecraft:golden_shovel 3f800000 1 1
+R #minecraft:incorrect_for_gold_tool - 0
+R #minecraft:mineable/shovel 41400000 1
+T minecraft:golden_pickaxe 3f800000 1 1
+R #minecraft:incorrect_for_gold_tool - 0
+R #minecraft:mineable/pickaxe 41400000 1
+T minecraft:golden_axe 3f800000 1 1
+R #minecraft:incorrect_for_gold_tool - 0
+R #minecraft:mineable/axe 41400000 1
+T minecraft:golden_hoe 3f800000 1 1
+R #minecraft:incorrect_for_gold_tool - 0
+R #minecraft:mineable/hoe 41400000 1
+T minecraft:iron_sword 3f800000 2 0
+R minecraft:cobweb 41700000 1
+R #minecraft:sword_instantly_mines 7f7fffff -
+R #minecraft:sword_efficient 3fc00000 -
+T minecraft:iron_shovel 3f800000 1 1
+R #minecraft:incorrect_for_iron_tool - 0
+R #minecraft:mineable/shovel 40c00000 1
+T minecraft:iron_pickaxe 3f800000 1 1
+R #minecraft:incorrect_for_iron_tool - 0
+R #minecraft:mineable/pickaxe 40c00000 1
+T minecraft:iron_axe 3f800000 1 1
+R #minecraft:incorrect_for_iron_tool - 0
+R #minecraft:mineable/axe 40c00000 1
+T minecraft:iron_hoe 3f800000 1 1
+R #minecraft:incorrect_for_iron_tool - 0
+R #minecraft:mineable/hoe 40c00000 1
+T minecraft:diamond_sword 3f800000 2 0
+R minecraft:cobweb 41700000 1
+R #minecraft:sword_instantly_mines 7f7fffff -
+R #minecraft:sword_efficient 3fc00000 -
+T minecraft:diamond_shovel 3f800000 1 1
+R #minecraft:incorrect_for_diamond_tool - 0
+R #minecraft:mineable/shovel 41000000 1
+T minecraft:diamond_pickaxe 3f800000 1 1
+R #minecraft:incorrect_for_diamond_tool - 0
+R #minecraft:mineable/pickaxe 41000000 1
+T minecraft:diamond_axe 3f800000 1 1
+R #minecraft:incorrect_for_diamond_tool - 0
+R #minecraft:mineable/axe 41000000 1
+T minecraft:diamond_hoe 3f800000 1 1
+R #minecraft:incorrect_for_diamond_tool - 0
+R #minecraft:mineable/hoe 41000000 1
+T minecraft:netherite_sword 3f800000 2 0
+R minecraft:cobweb 41700000 1
+R #minecraft:sword_instantly_mines 7f7fffff -
+R #minecraft:sword_efficient 3fc00000 -
+T minecraft:netherite_shovel 3f800000 1 1
+R #minecraft:incorrect_for_netherite_tool - 0
+R #minecraft:mineable/shovel 41100000 1
+T minecraft:netherite_pickaxe 3f800000 1 1
+R #minecraft:incorrect_for_netherite_tool - 0
+R #minecraft:mineable/pickaxe 41100000 1
+T minecraft:netherite_axe 3f800000 1 1
+R #minecraft:incorrect_for_netherite_tool - 0
+R #minecraft:mineable/axe 41100000 1
+T minecraft:netherite_hoe 3f800000 1 1
+R #minecraft:incorrect_for_netherite_tool - 0
+R #minecraft:mineable/hoe 41100000 1
+T minecraft:shears 3f800000 1 1
+R minecraft:cobweb 41700000 1
+R #minecraft:shears_extreme_breaking_speed 41700000 -
+R #minecraft:shears_major_breaking_speed 40a00000 -
+R #minecraft:shears_minor_breaking_speed 40000000 -
+T minecraft:mace 3f800000 2 0
+T minecraft:trident 3f800000 2 0

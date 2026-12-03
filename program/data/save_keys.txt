@@ -1,0 +1,564 @@
+# THE GAME'S SAVE KEYS (tools/save_keys.py, from the game's source under net/minecraft/world/entity): each class, its superclass, and the keys its
+# addAdditionalSaveData writes, its helpers followed - what MimicEngine.exe --save-keys holds every declared kind's game chain to. Written, not edited.
+AbstractArrow Projectile life inBlockState shake inGround pickup damage crit PierceLevel SoundEvent item weapon
+AbstractBoat VehicleEntity leash
+AbstractChestBoat AbstractBoat LootTable LootTableSeed Items
+AbstractChestedHorse AbstractHorse ChestedHorse Items
+AbstractCow Animal
+AbstractCubeMob AgeableMob Size wasOnGround
+AbstractDragonSittingPhase AbstractDragonPhaseInstance
+AbstractFish WaterAnimal FromBucket
+AbstractGolem PathfinderMob
+AbstractHorse Animal EatingHaystack Bred Temper Tame Owner
+AbstractHurtingProjectile Projectile acceleration_power
+AbstractIllager Raider
+AbstractMinecart VehicleEntity DisplayState DisplayOffset FlippedRotation HasTicked
+AbstractMinecartContainer AbstractMinecart LootTable LootTableSeed Items
+AbstractNautilus TamableAnimal
+AbstractPiglin Monster IsImmuneToZombification TimeInOverworld
+AbstractSchoolingFish AbstractFish
+AbstractSkeleton Monster
+AbstractThrownPotion ThrowableItemProjectile
+AbstractVillager AgeableMob Offers Inventory
+AbstractWindCharge AbstractHurtingProjectile
+AdultSensor Sensor
+AdultSensorAnyType AdultSensor
+AgeableMob PathfinderMob Age ForcedAge AgeLocked
+AgeableWaterCreature AgeableMob
+Allay PathfinderMob listener DuplicationCooldown Inventory
+AmbientCreature Mob
+AmphibiousPathNavigation PathNavigation
+Animal AgeableMob InLove LoveCause
+AnimalMakeLove Behavior
+AnimalPanic Behavior
+AreaEffectCloud Entity Age Duration WaitTime ReapplicationDelay DurationOnUse RadiusOnUse RadiusPerTick Radius custom_particle potion_contents potion_duration_scale Owner
+Armadillo Animal state scute_time
+ArmadilloBallUp Behavior
+ArmadilloPanic AnimalPanic
+ArmorStand LivingEntity Invisible Small ShowArms DisabledSlots NoBasePlate Marker Pose
+Arrow AbstractArrow
+Avatar LivingEntity
+AvoidEntityGoal Goal
+Axolotl Animal Variant FromBucket
+AxolotlAttackablesSensor NearestVisibleLivingEntitySensor
+AxolotlGroupData AgeableMobGroupData
+AxolotlLookControl SmoothSwimmingLookControl
+AxolotlMoveControl SmoothSwimmingMoveControl
+BabyFlyingPathNavigation FlyingPathNavigation
+BaseBeeGoal Goal
+Bat AmbientCreature BatFlags
+Bee Animal hive_pos flower_pos HasNectar HasStung TicksSincePollination CannotEnterHiveTicks CropsGrownSincePollination anger_end_time angry_at
+BeeAttackGoal MeleeAttackGoal
+BeeBecomeAngryTargetGoal NearestAttackableTargetGoal
+BeeEnterHiveGoal BaseBeeGoal
+BeeGoToHiveGoal BaseBeeGoal
+BeeGoToKnownFlowerGoal BaseBeeGoal
+BeeGrowCropGoal BaseBeeGoal
+BeeHurtByOtherGoal HurtByTargetGoal
+BeeLocateHiveGoal BaseBeeGoal
+BeeLookControl LookControl
+BeePollinateGoal BaseBeeGoal
+BeeWanderGoal Goal
+BegGoal Goal
+Blaze Monster
+BlazeAttackGoal Goal
+BlockAttachedEntity Entity block_pos
+BlockDisplay Display block_state
+Boat AbstractBoat
+Bogged AbstractSkeleton sheared
+BreakDoorGoal DoorInteractGoal
+BreathAirGoal Goal
+BreedGoal Goal
+Breeze Monster
+BreezeAttackEntitySensor NearestLivingEntitySensor
+BreezeWindCharge AbstractWindCharge
+Camel AbstractHorse LastPoseTick
+CamelBodyRotationControl BodyRotationControl
+CamelHusk Camel
+CamelLookControl LookControl
+CamelMoveControl MoveControl
+CamelPanic AnimalPanic
+Cat TamableAnimal sound_variant CollarColor variant
+CatAvoidEntityGoal AvoidEntityGoal
+CatLieOnBlockGoal MoveToBlockGoal
+CatRelaxOnOwnerGoal Goal
+CatSitOnBlockGoal MoveToBlockGoal
+CatTemptGoal TemptGoal
+CaveSpider Spider
+CelebrateVillagersSurvivedRaid Behavior
+ChargeAttack Behavior
+ChestBoat AbstractChestBoat
+ChestRaft AbstractChestBoat
+Chicken Animal IsChickenJockey EggLayTime sound_variant variant
+ClimbOnTopOfPowderSnowGoal Goal
+Cod AbstractSchoolingFish
+Constant BehaviorBuilder
+ContainerEntity Container
+ConversionTracker -
+CopperGolem AbstractGolem next_weather_age weather_state
+CountDownCooldownTicks Behavior
+Cow AbstractCow sound_variant variant
+Creaking Monster home_pos
+CreakingBodyRotationControl BodyRotationControl
+CreakingJumpControl JumpControl
+CreakingLookControl LookControl
+CreakingMoveControl MoveControl
+CreakingPathNavigation GroundPathNavigation
+Creeper Monster powered Fuse ExplosionRadius ignited
+Croak Behavior
+CrossbowAttack Behavior
+CrossbowAttackMob RangedAttackMob
+CubeMobAttackGoal Goal
+CubeMobFloatGoal Goal
+CubeMobKeepOnJumpingGoal Goal
+CubeMobMoveControl MoveControl
+CubeMobRandomDirectionGoal Goal
+Cushion BlockAttachedEntity color
+DefendTrustedTargetGoal NearestAttackableTargetGoal
+DefendVillageTargetGoal TargetGoal
+Digging Behavior
+Display Entity transformation billboard interpolation_duration teleport_duration view_range shadow_radius shadow_strength width height glow_color_override brightness
+DistanceTracker SectionTracker
+Dolphin AgeableWaterCreature GotFish Moistness
+DolphinJumpGoal JumpGoal
+DolphinSwimToTreasureGoal Goal
+DolphinSwimWithPlayerGoal Goal
+Donkey AbstractChestedHorse
+DoorInteractGoal Goal
+DragonChargePlayerPhase AbstractDragonPhaseInstance
+DragonDeathPhase AbstractDragonPhaseInstance
+DragonFireball AbstractHurtingProjectile
+DragonHoldingPatternPhase AbstractDragonPhaseInstance
+DragonHoverPhase AbstractDragonPhaseInstance
+DragonLandingApproachPhase AbstractDragonPhaseInstance
+DragonLandingPhase AbstractDragonPhaseInstance
+DragonSittingAttackingPhase AbstractDragonSittingPhase
+DragonSittingFlamingPhase AbstractDragonSittingPhase
+DragonSittingScanningPhase AbstractDragonSittingPhase
+DragonStrafePlayerPhase AbstractDragonPhaseInstance
+DragonTakeoffPhase AbstractDragonPhaseInstance
+Drowned Zombie
+DrownedAttackGoal ZombieAttackGoal
+DrownedGoToBeachGoal MoveToBlockGoal
+DrownedGoToWaterGoal Goal
+DrownedMoveControl MoveControl
+DrownedSwimUpGoal Goal
+DrownedTridentAttackGoal RangedAttackGoal
+DummySensor Sensor
+EatBlockGoal Goal
+ElderGuardian Guardian
+Emerging Behavior
+EndCrystal Entity beam_target ShowBottom
+EnderDragon Mob DragonPhase DragonDeathTime sitting_damage_received
+EnderDragonPart Entity
+Enderman Monster carriedBlockState anger_end_time angry_at
+EndermanFreezeWhenLookedAt Goal
+EndermanLeaveBlockGoal Goal
+EndermanLookForPlayerGoal NearestAttackableTargetGoal
+EndermanTakeBlockGoal Goal
+Endermite Monster Lifetime
+Entity - Pos Motion Rotation fall_distance Fire Air OnGround Invulnerable PortalCooldown invulnerable_time UUID CustomName CustomNameVisible Silent NoGravity Glowing TicksFrozen HasVisualFire Tags data Passengers
+Evoker SpellcasterIllager
+EvokerAttackSpellGoal SpellcasterUseSpellGoal
+EvokerCastingSpellGoal SpellcasterCastingSpellGoal
+EvokerFangs Entity Warmup Owner
+EvokerSummonSpellGoal SpellcasterUseSpellGoal
+EvokerWololoSpellGoal SpellcasterUseSpellGoal
+ExperienceOrb Entity Health Age Value Count
+EyeOfEnder Entity Item
+FaceplantGoal Goal
+FallingBlockEntity Entity BlockState Time DropItem HurtEntities FallHurtAmount FallHurtMax TileEntityData CancelDrop
+FeelingHappy Behavior
+FinishedDigging Behavior
+Fireball AbstractHurtingProjectile Item
+FireworkRocketEntity Projectile Life LifeTime FireworksItem ShotAtAngle
+FishMoveControl MoveControl
+FishSwimGoal RandomSwimmingGoal
+FishingHook Projectile
+FleeSunGoal Goal
+FloatGoal Goal
+FlyingMoveControl MoveControl
+FlyingPathNavigation PathNavigation
+FollowFlockLeaderGoal Goal
+FollowMobGoal Goal
+FollowOwnerGoal Goal
+FollowParentGoal Goal
+FollowPlayerRiddenEntityGoal Goal
+FollowTemptation Behavior
+ForNonPathfinders TemptGoal
+ForceUnmount Behavior
+Fox Animal Trusted Sleeping Type Sitting Crouching
+FoxBehaviorGoal Goal
+FoxBreedGoal BreedGoal
+FoxEatBerriesGoal MoveToBlockGoal
+FoxFloatGoal FloatGoal
+FoxFollowParentGoal FollowParentGoal
+FoxGroupData AgeableMobGroupData
+FoxLookAtPlayerGoal LookAtPlayerGoal
+FoxLookControl LookControl
+FoxMeleeAttackGoal MeleeAttackGoal
+FoxMoveControl MoveControl
+FoxPanicGoal PanicGoal
+FoxPounceGoal JumpGoal
+FoxSearchForItemsGoal Goal
+FoxStrollThroughVillageGoal StrollThroughVillageGoal
+Frog Animal variant
+FrogAttackablesSensor NearestVisibleLivingEntitySensor
+FrogLookControl LookControl
+FrogNodeEvaluator AmphibiousNodeEvaluator
+FrogPathNavigation AmphibiousPathNavigation
+Ghast Mob ExplosionPower
+GhastLookGoal Goal
+GhastMoveControl MoveControl
+GhastShootFireballGoal Goal
+Giant Monster
+GiveGiftToHero Behavior
+GlowItemFrame ItemFrame
+GlowSquid Squid DarkTicksRemaining
+GoAndGiveItemsToTarget Behavior
+GoToPotentialJobSite Behavior
+Goat Animal IsScreamingGoat HasLeftHorn HasRightHorn
+GolemRandomStrollInVillageGoal RandomStrollGoal
+GolemSensor Sensor
+GroundPathNavigation PathNavigation
+Guardian Monster
+GuardianAttackGoal Goal
+GuardianMoveControl MoveControl
+HangingEntity BlockAttachedEntity
+HappyGhast Animal still_timeout
+HappyGhastBodyRotationControl BodyRotationControl
+HappyGhastFloatGoal FloatGoal
+HappyGhastLookControl LookControl
+HarvestFarmland Behavior
+Hoglin Animal IsImmuneToZombification TimeInOverworld CannotBeHunted
+HoglinSpecificSensor Sensor
+HoldGroundAttackGoal Goal
+HomeNodeEvaluator WalkNodeEvaluator
+Horse AbstractHorse Variant
+HorseGroupData AgeableMobGroupData
+HurtBySensor Sensor
+HurtByTargetGoal TargetGoal
+Husk Zombie
+HuskGroupData ZombieGroupData
+Illusioner SpellcasterIllager
+IllusionerBlindnessSpellGoal SpellcasterUseSpellGoal
+IllusionerMirrorSpellGoal SpellcasterUseSpellGoal
+InteractGoal LookAtPlayerGoal
+Interaction Entity width height attack interaction response
+InterpolationData Mutable
+IronGolem AbstractGolem PlayerCreated anger_end_time angry_at
+IsInWaterSensor Sensor
+ItemDisplay Display item item_display
+ItemEntity Entity Health Age PickupDelay Owner Item Thrower
+ItemFrame HangingEntity Item ItemRotation ItemDropChance Facing Invisible Fixed
+ItemGoal Goal
+JumpGoal Goal
+JumpOnBed Behavior
+LandOnOwnersShoulderGoal Goal
+LargeFireball Fireball ExplosionPower
+LeapAtTargetGoal Goal
+LeashFenceKnotEntity BlockAttachedEntity
+LightningBolt Entity
+LinearInterpolationHandler AbstractInterpolationHandler
+LivingEntity Entity Health HurtTime DeathTime AbsorptionAmount current_impulse_context_reset_grace_time current_explosion_impact_pos attributes active_effects FallFlying sleeping_pos Brain last_hurt_by_player_memory_time ticks_since_last_hurt_by_mob equipment locator_bar_icon last_hurt_by_player last_hurt_by_mob
+Llama AbstractChestedHorse Variant Strength
+LlamaAttackWolfGoal NearestAttackableTargetGoal
+LlamaFollowCaravanGoal Goal
+LlamaGroupData AgeableMobGroupData
+LlamaHurtByTargetGoal HurtByTargetGoal
+LlamaSpit Projectile
+LongDistancePatrolGoal Goal
+LongJump Behavior
+LongJumpMidJump Behavior
+LongJumpToPreferredBlock LongJumpToRandomPos
+LongJumpToRandomPos Behavior
+LookAndFollowTradingPlayerSink Behavior
+LookAtPlayerGoal Goal
+LookAtTargetSink Behavior
+LookAtTradingPlayerGoal LookAtPlayerGoal
+MagmaCube AbstractCubeMob
+Mannequin Avatar profile hidden_layers main_hand pose immovable description hide_description
+Marker Entity
+MeleeAttackGoal Goal
+Minecart AbstractMinecart
+MinecartChest AbstractMinecartContainer
+MinecartCommandBase BaseCommandBlock
+MinecartCommandBlock AbstractMinecart SuccessCount CustomName Command LastOutput TrackOutput UpdateLastExecution LastExecution
+MinecartFurnace AbstractMinecart PushX PushZ Fuel
+MinecartHopper AbstractMinecartContainer Enabled
+MinecartSpawner AbstractMinecart Delay MinSpawnDelay MaxSpawnDelay SpawnCount MaxNearbyEntities RequiredPlayerRange SpawnRange SpawnData SpawnPotentials
+MinecartTNT AbstractMinecart fuse explosion_power explosion_speed_factor
+Mob LivingEntity CanPickUpLoot PersistenceRequired drop_chances home_radius home_pos LeftHanded DeathLootTable DeathLootTableSeed NoAI leash
+MobSensor Sensor
+Monster PathfinderMob
+MountPanicGoal PanicGoal
+MoveBackToVillageGoal RandomStrollGoal
+MoveThroughVillageGoal Goal
+MoveToBlockGoal Goal
+MoveToItemGoal ItemGoal
+MoveToTargetSink Behavior
+MoveTowardsRestrictionGoal Goal
+MoveTowardsTargetGoal Goal
+Mule AbstractChestedHorse
+MushroomCow AbstractCow Type stew_effects
+Nautilus AbstractNautilus
+NearestAttackableTargetGoal TargetGoal
+NearestAttackableWitchTargetGoal NearestAttackableTargetGoal
+NearestBedSensor Sensor
+NearestHealableRaiderTargetGoal NearestAttackableTargetGoal
+NearestItemSensor Sensor
+NearestLivingEntitySensor Sensor
+NearestVisibleLivingEntitySensor Sensor
+NewMinecartBehavior MinecartBehavior
+NonTameRandomTargetGoal NearestAttackableTargetGoal
+ObtainRaidLeaderBannerGoal Goal
+Ocelot Animal Trusting
+OcelotAttackGoal Goal
+OcelotAvoidEntityGoal AvoidEntityGoal
+OcelotTemptGoal TemptGoal
+OfferFlowerGoal Goal
+OldMinecartBehavior MinecartBehavior
+OminousItemSpawner Entity item spawn_item_after_ticks
+OnTargetReachedInteraction TriConsumer
+OpenDoorGoal DoorInteractGoal
+OwnerHurtByTargetGoal TargetGoal
+OwnerHurtTargetGoal TargetGoal
+Painting HangingEntity facing variant
+Panda Animal MainGene HiddenGene
+PandaAttackGoal MeleeAttackGoal
+PandaAvoidGoal AvoidEntityGoal
+PandaBreedGoal BreedGoal
+PandaHurtByTargetGoal HurtByTargetGoal
+PandaLieOnBackGoal Goal
+PandaLookAtPlayerGoal LookAtPlayerGoal
+PandaMoveControl MoveControl
+PandaPanicGoal PanicGoal
+PandaRollGoal Goal
+PandaSitGoal Goal
+PandaSneezeGoal Goal
+PanicGoal Goal
+Parched AbstractSkeleton
+Parrot ShoulderRidingEntity Variant
+ParrotWanderGoal WaterAvoidingRandomFlyingGoal
+PathfindToRaidGoal Goal
+PathfinderMob Mob
+PatrollingMonster Monster patrol_target PatrolLeader Patrolling
+PerchAndSearchGoal FoxBehaviorGoal
+Phantom Mob anchor_pos size
+PhantomAttackPlayerTargetGoal Goal
+PhantomAttackStrategyGoal Goal
+PhantomBodyRotationControl BodyRotationControl
+PhantomCircleAroundAnchorGoal PhantomMoveTargetGoal
+PhantomLookControl LookControl
+PhantomMoveControl MoveControl
+PhantomMoveTargetGoal Goal
+PhantomSweepAttackGoal PhantomMoveTargetGoal
+Pig Animal sound_variant variant
+Piglin AbstractPiglin IsBaby CannotHunt Inventory
+PiglinBrute AbstractPiglin
+PiglinBruteSpecificSensor Sensor
+PiglinSpecificSensor Sensor
+Pillager AbstractIllager Inventory
+PlayDead Behavior
+PlayWithItemsGoal ItemGoal
+Player Avatar Inventory SelectedItemSlot SleepTimer XpP XpLevel XpTotal XpSeed Score abilities EnderItems LastDeathLocation DataVersion foodLevel foodTickTimer foodSaturationLevel foodExhaustionLevel
+PlayerEquipment EntityEquipment
+PlayerRideableJumping PlayerRideable
+PlayerSensor Sensor
+PoiManager SectionStorage
+PolarBear Animal anger_end_time angry_at
+PolarBearAttackPlayersGoal NearestAttackableTargetGoal
+PolarBearHurtByTargetGoal HurtByTargetGoal
+PolarBearMeleeAttackGoal MeleeAttackGoal
+PrepareRamNearestTarget Behavior
+PrimedTnt Entity fuse block_state explosion_power owner
+Projectile Entity LeftOwner HasBeenShot can_break Owner
+Pufferfish AbstractFish PuffState
+PufferfishPuffGoal Goal
+PureMemory BehaviorBuilder
+Rabbit Animal RabbitType MoreCarrotTicks
+RabbitAvoidEntityGoal AvoidEntityGoal
+RabbitGroupData AgeableMobGroupData
+RabbitJumpControl JumpControl
+RabbitMoveControl MoveControl
+RabbitPanicGoal PanicGoal
+Raft AbstractBoat
+RaidGardenGoal MoveToBlockGoal
+Raider PatrollingMonster Wave CanJoinRaid RaidId
+RaiderCelebration Goal
+RaiderMoveThroughVillageGoal Goal
+RaiderOpenDoorGoal OpenDoorGoal
+Raids SavedData
+RamTarget Behavior
+RandomFloatAroundGoal Goal
+RandomLookAround Behavior
+RandomLookAroundGoal Goal
+RandomSitting Behavior
+RandomStandGoal Goal
+RandomStrollGoal Goal
+RandomSwimmingGoal RandomStrollGoal
+RangedAttackGoal Goal
+RangedAttribute Attribute
+RangedBowAttackGoal Goal
+RangedCrossbowAttackGoal Goal
+Ravager Raider AttackTick StunTick RoarTick
+RemoveBlockGoal MoveToBlockGoal
+ResetUniversalAngerTargetGoal Goal
+RestrictSunGoal Goal
+Roar Behavior
+RunAroundLikeCrazyGoal Goal
+RunOne GateBehavior
+Salmon AbstractSchoolingFish type
+Scenting Behavior
+Searching Behavior
+SecondaryPoiSensor Sensor
+SeekShelterGoal FleeSunGoal
+SelectorCondition Predicate
+ServerPlayer Player warden_spawn_tracker seenCredits entered_nether_pos last_explosion_impact_pos recipeBook Dimension respawn spawn_extra_particles_on_fall raid_omen_position post_effects ShoulderEntityLeft ShoulderEntityRight playerGameType previousPlayerGameType RootVehicle ender_pearls
+Sheep Animal Sheared Color
+Shoot Behavior
+ShootTongue Behavior
+ShootWhenStuck Behavior
+ShoulderRidingEntity TamableAnimal
+ShowTradesToPlayer Behavior
+Shulker AbstractGolem AttachFace Peek Color
+ShulkerAttackGoal Goal
+ShulkerBodyRotationControl BodyRotationControl
+ShulkerBullet Projectile Target Dir Steps TXD TYD TZD
+ShulkerDefenseAttackGoal NearestAttackableTargetGoal
+ShulkerLookControl LookControl
+ShulkerNearestAttackGoal NearestAttackableTargetGoal
+ShulkerPeekGoal Goal
+Silverfish Monster
+SilverfishMergeWithStoneGoal RandomStrollGoal
+SilverfishWakeUpFriendsGoal Goal
+SitWhenOrderedToGoal Goal
+Skeleton AbstractSkeleton FreezingTime StrayConversionTime
+SkeletonHorse AbstractHorse SkeletonTrap SkeletonTrapTime
+SkeletonTrapGoal Goal
+SleepGoal FoxBehaviorGoal
+SleepInBed Behavior
+Slide Behavior
+SlideToTargetSink MoveToTargetSink
+Slime AbstractCubeMob
+SmallFireball Fireball
+SmoothSwimmingLookControl LookControl
+SmoothSwimmingMoveControl MoveControl
+Sniffer Animal
+Sniffing Behavior
+SnowGolem AbstractGolem Pumpkin
+Snowball ThrowableItemProjectile
+SonicBoom Behavior
+SpawnCondition SelectorCondition
+SpearApproach Behavior
+SpearAttack Behavior
+SpearRetreat Behavior
+SpearUseGoal Goal
+SpectralArrow AbstractArrow Duration
+SpellcasterCastingSpellGoal Goal
+SpellcasterIllager AbstractIllager SpellTicks
+SpellcasterUseSpellGoal Goal
+Spider Monster
+SpiderAttackGoal MeleeAttackGoal
+SpiderTargetGoal NearestAttackableTargetGoal
+Squid AgeableWaterCreature
+SquidFleeGoal Goal
+SquidRandomMovementGoal Goal
+StalkPreyGoal Goal
+Step Mutable
+SteppedInterpolationHandler AbstractInterpolationHandler
+SteppedInterpolationTracker NoOpInterpolationHandler
+Stray AbstractSkeleton
+Strider Animal
+StriderGoToLavaGoal MoveToBlockGoal
+StriderPathNavigation GroundPathNavigation
+StrollThroughVillageGoal Goal
+SulfurCube AbstractCubeMob pickup_timer from_bucket fuse
+SulfurCubeLookControl LookControl
+SulfurCubeMobMoveControl CubeMobMoveControl
+SulfurCubeSearchForItemsGoal Goal
+SulfurCubeTemptGoal ForNonPathfinders
+SwellGoal Goal
+Swim Behavior
+Tadpole AbstractFish Age AgeLocked
+TamableAnimal Animal Sitting Owner
+TamableAnimalPanicGoal PanicGoal
+TargetGoal Goal
+TemptGoal Goal
+TemptingSensor Sensor
+TextDisplay Display text line_width background text_opacity alignment shadow see_through default_background
+ThrowableItemProjectile ThrowableProjectile Item
+ThrowableProjectile Projectile
+ThrownEgg ThrowableItemProjectile
+ThrownEnderpearl ThrowableItemProjectile
+ThrownExperienceBottle ThrowableItemProjectile
+ThrownLingeringPotion AbstractThrownPotion
+ThrownSplashPotion AbstractThrownPotion
+ThrownTrident AbstractArrow DealtDamage
+TradeWithPlayerGoal Goal
+TradeWithVillager Behavior
+TraderLlama Llama DespawnDelay
+TraderLlamaDefendWanderingTraderGoal TargetGoal
+TransportItemsBetweenContainers Behavior
+TriggerWrapper BehaviorBuilder
+TropicalFish AbstractSchoolingFish Variant
+TropicalFishGroupData SchoolSpawnGroupData
+TryFindLiquidGoal Goal
+Turtle Animal home_pos has_egg
+TurtleBreedGoal BreedGoal
+TurtleGoHomeGoal Goal
+TurtleGoToWaterGoal MoveToBlockGoal
+TurtleLayEggGoal MoveToBlockGoal
+TurtleMoveControl MoveControl
+TurtlePanicGoal PanicGoal
+TurtlePathNavigation AmphibiousPathNavigation
+TurtleRandomStrollGoal RandomStrollGoal
+TurtleTravelGoal Goal
+UseBonemeal Behavior
+UseItemGoal Goal
+ValidateFlowerGoal BaseBeeGoal
+ValidateHiveGoal BaseBeeGoal
+ValidationException ThrowingComponent
+VehicleEntity Entity
+Vex Monster bound_pos life_ticks owner
+VexChargeAttackGoal Goal
+VexCopyOwnerTargetGoal TargetGoal
+VexMoveControl MoveControl
+VexRandomMoveGoal Goal
+Villager AbstractVillager VillagerData VillagerDataFinalized FoodLevel Gossips Xp LastRestock LastGossipDecay RestocksToday
+VillagerBabiesSensor Sensor
+VillagerHostilesSensor NearestVisibleLivingEntitySensor
+VillagerMakeLove Behavior
+VillagerPanicTrigger Behavior
+Vindicator AbstractIllager Johnny
+VindicatorBreakDoorGoal BreakDoorGoal
+VindicatorJohnnyAttackGoal NearestAttackableTargetGoal
+WallClimberNavigation GroundPathNavigation
+WanderToPositionGoal Goal
+WanderingTrader AbstractVillager DespawnDelay wander_target
+Warden Monster anger listener
+WardenEntitySensor NearestLivingEntitySensor
+WaterAnimal PathfinderMob
+WaterAvoidingRandomFlyingGoal WaterAvoidingRandomStrollGoal
+WaterAvoidingRandomStrollGoal RandomStrollGoal
+WaterBoundPathNavigation PathNavigation
+WindCharge AbstractWindCharge
+Witch Raider
+WitherBoss Monster Invul
+WitherDoNothingGoal Goal
+WitherSkeleton AbstractSkeleton
+WitherSkull AbstractHurtingProjectile dangerous
+Wolf TamableAnimal CollarColor sound_variant variant anger_end_time angry_at
+WolfAvoidEntityGoal AvoidEntityGoal
+WolfPackData AgeableMobGroupData
+WorkAtComposter WorkAtPoi
+WorkAtPoi Behavior
+WrappedGoal Goal
+Zoglin Monster IsBaby
+Zombie Monster IsBaby CanBreakDoors InWaterTime DrownedConversionTime
+ZombieAttackGoal MeleeAttackGoal
+ZombieAttackTurtleEggGoal RemoveBlockGoal
+ZombieHorse AbstractHorse
+ZombieNautilus AbstractNautilus variant
+ZombieVillager Zombie VillagerData VillagerDataFinalized Offers Gossips ConversionTime ConversionPlayer Xp
+ZombifiedPiglin Zombie anger_end_time angry_at

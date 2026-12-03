@@ -1,0 +1,3 @@
+# the jar, its classes and staging tree, and the mod test's game directory (tools/build.py, tools/mod_test.py)
+build/
+__pycache__/

@@ -1,0 +1,264 @@
+# data/reach.txt - THE REACH TABLE (plans/redstone.md 12.1, 12.5; the evidence is plans/reach.md). Read 2026-11-07 out of
+# the game's decompiled source, net\minecraft\world\level\block (26.3): one line per block class
+# that data/behaviours.txt names with any of the hooks n s p e, plus every class that overrides affectNeighborsAfterRemoval,
+# updateIndirectNeighbourShapes, stepOn, fallOn, onProjectileHit, or a tick/randomTick that writes. Covered: 210 of the
+# 210 classes behaviours.txt lists with n/s/p/e, plus 19 others (229 lines). Collection classes are expanded as
+# behaviours.txt expands them (the sixteen dyed and the eight copper forms share their class's line).
+#
+# Columns, tab-separated: Class, hooks, tokens, reads.
+#   hooks   behaviours.txt's letters (t tick, r randomTick, n neighborChanged, s updateShape, p onPlace, f getFluidState,
+#           e entityInside) plus R affectNeighborsAfterRemoval, I updateIndirectNeighbourShapes, S stepOn/fallOn/onProjectileHit.
+#           "-" where behaviours.txt lists none (the class is here for a block entity or an S hook).
+#   tokens  space-separated "h:token[+token]" per hook h in {n s p e R I S t r be}; "or" joins alternatives the body chooses
+#           between; "as X" repeats hook X's tokens. For t and r only the tick's own writes are given (a tick is a root).
+#     none          reads only, or effects that are not world writes (entity motion, damage, a sound, a neighbour UPDATE)
+#     self(..)      writes its own cell at once, same block, the properties named
+#     air-self      sets its own cell to air at once (removeBlock keeps the fluid; destroyBlock drops), the support gone
+#     swap-self(..) its own cell becomes another block at once
+#     fixed(..)     writes other cells at fixed offsets or within a stated reach, one hop, no same-kind recursion
+#     along(k,N)    a write that re-fires the same write in the next cell of kind k, bounded by N cells beyond the root
+#     column(..)    a self-write that re-fires in the same kind of block above or below, with its bound
+#     special(..)   its own propagation rule (dust15 = RedstoneWireBlock's 15-step rule; portal; structure; command)
+#     sched(d[,P])  only schedules a block tick, delay d game ticks, priority P; sched(fluid) the fluid's own tick
+#     event         only queues a block event (pistons, note blocks, geysers): the block-event phase
+#     spawn         only spawns an entity (TNT, falling blocks, items, mobs): the tray
+#     be            only changes a block entity's data (an inventory, a counter, a vibration listener)
+#   reads   the furthest cell the hooks read, in cells along an axis from the root cell. hasNeighborSignal = 2 (a conductor
+#           neighbour's direct signal: SignalGetter.getSignal -> getDirectSignalTo), hasNeighborSignal(pos.above()) = 3, a
+#           wire's power = 2 per dust step, an entity test in the cell's own box = 0; "unbounded" where the body walks a
+#           column or a line with no fixed cap.
+# THE SUPPORTS (batch 3, plans/every_block.md; world/support.h): the s hook of every class a support's rule answers (the air-self, swap-self and column
+# lines of VegetationBlock, the torches, lanterns, signs, banners, carpets, beds, the multiface blocks, snow, the dead corals and the rest) is followed in
+# the closures by world/support.cpp's support_may - the way the class holds on by, and whether the chain may write there - not by its tokens here, which
+# stay the record of what the class's code does.
+Class	hooks	tokens	reads
+AbstractFurnaceBlock	R	R:none(updateNeighbourForOutputSignal)	reads:2
+AmethystBlock	S	S:none(onProjectileHit plays a sound)	reads:0
+AmethystClusterBlock	fs	s:air-self+sched(fluid)	reads:1
+AnvilBlock	pst	p:sched(2) s:sched(2) t:air-self+spawn(FallingBlockEntity)	reads:1
+AttachedStemBlock	s	s:swap-self(stem,AGE7 when the fruit is gone)	reads:1
+AzaleaBlock	s	s:air-self	reads:1
+BambooSaplingBlock	rs	s:air-self or swap-self(BAMBOO when bamboo is placed above) r:fixed(+1 up: bamboo)	reads:1
+BambooStalkBlock	rst	s:self(AGE cycled when the bamboo above is thicker)+column(down,16)+sched(1) t:air-self r:self+fixed(+1 up; -1 and -2 below: LEAVES)	reads:16
+BannerBlock	s	s:air-self	reads:1
+BarrelBlock	tR	t:be(recheckOpen) R:none	reads:0
+BarrierBlock	fs	s:sched(fluid)	reads:0
+BaseCoralFanBlock	fs	s:air-self+sched(fluid)	reads:1
+BaseCoralPlantBlock	fs	s:air-self+sched(fluid)	reads:1
+BaseCoralWallFanBlock	fs	s:air-self+sched(fluid)	reads:1
+BedBlock	s	s:self(OCCUPIED copied from the other part) or air-self(the other part gone)	reads:1
+BeehiveBlock	s	s:self(HONEY_LEVEL)+spawn(bees released when fire is adjacent)	reads:1
+BeetrootBlock	ers	s:air-self e:air-self(ravager) r:self(AGE)	reads:1
+BellBlock	nsS	n:self(POWERED)+be(ring) s:self(ATTACHMENT,FACING) or air-self S:be(ring)	reads:2
+BigDripleafBlock	efnstS	n:self(TILT reset) s:air-self or swap-self(BIG_DRIPLEAF_STEM)+sched(fluid) e:self(TILT)+sched t:self(TILT)+sched S:self(TILT FULL)+sched	reads:2
+BigDripleafStemBlock	fst	s:sched(1)+sched(fluid) t:air-self	reads:1
+BrewingStandBlock	R	R:none	reads:0
+BrushableBlock	pst	p:sched(2) s:sched(2) t:be+air-self+spawn(FallingBlockEntity)	reads:1
+BubbleColumnBlock	efst	s:sched(fluid)+sched(5) e:none t:fixed(the water column above, unbounded)	reads:1
+BuddingAmethystBlock	r	r:fixed(+1 on one face: the bud grows a stage)	reads:1
+BushBlock	s	s:air-self	reads:1
+ButtonBlock	estR	e:self(POWERED, arrows only)+sched(ticksToStayPressed) s:air-self t:self(POWERED)+sched R:none	reads:1
+CactusBlock	erst	s:sched(1) e:none(damage) t:air-self r:self(AGE)+fixed(+1 up: cactus or cactus flower)	reads:3
+CactusFlowerBlock	s	s:air-self	reads:1
+CakeBlock	s	s:air-self	reads:1
+CalibratedSculkSensorBlock	fpstRS	p:self(POWER 0) s:sched(fluid) t:self(PHASE,POWER)+sched(10) R:none S:be(vibration)	reads:1
+CampfireBlock	efsS	s:self(SIGNAL_FIRE)+sched(fluid) e:none(damage) S:self(LIT by a burning projectile)	reads:1
+CandleBlock	fsS	s:sched(fluid) S:self(LIT)	reads:0
+CandleCakeBlock	sS	s:air-self S:self(LIT)	reads:1
+CarpetBlock	s	s:air-self	reads:1
+CarrotBlock	ers	s:air-self e:air-self(ravager) r:self(AGE)	reads:1
+CarvedPumpkinBlock	p	p:fixed(golem pattern: x+-1, y-2..0 cleared; a copper block becomes a chest)+spawn(golem)	reads:2
+CauldronBlock	t	t:swap-self(WATER_CAULDRON or LAVA_CAULDRON)	reads:23
+CaveVinesBlock	rst	s:swap-self(body) or sched(1)+sched(fluid) t:air-self r:fixed(+1 growth direction)	reads:1
+CaveVinesPlantBlock	st	s:swap-self(head) or sched(1) t:air-self	reads:1
+CeilingHangingSignBlock	fs	s:air-self+sched(fluid)	reads:1
+ChainBlock	fs	s:sched(fluid)	reads:0
+ChestBlock	fstR	s:self(TYPE)+sched(fluid) t:be(recheckOpen) R:none	reads:1
+ChiseledBookShelfBlock	R	R:none	reads:0
+ChorusFlowerBlock	rstS	s:sched(1) t:air-self S:air-self r:swap-self(CHORUS_PLANT) or self(AGE 5)+fixed(+1 up or +-1 horizontal: a flower)	reads:5
+ChorusPlantBlock	st	s:self(connections) or sched(1) t:air-self	reads:2
+CocoaBlock	rs	s:air-self r:self(AGE)	reads:1
+ColoredFallingBlock	pst	p:sched(2) s:sched(2) t:air-self+spawn(FallingBlockEntity)	reads:1
+CommandBlock	nt	n:be+sched(1) t:special(command: unbounded)+be	reads:2
+ComparatorBlock	npstR	n:sched(2,NORMAL or HIGH) or air-self s:air-self p:none t:self(POWERED)+be(output signal) R:none	reads:2
+ComposterBlock	pt	p:sched(20) t:self(LEVEL 8)	reads:0
+ConcretePowderBlock	pst	p:sched(2) s:swap-self(concrete) or sched(2) t:air-self+spawn(FallingBlockEntity)	reads:1
+ConduitBlock	fs	s:sched(fluid)	reads:0
+CopperBulbBlock	np	n:self(POWERED on both edges; LIT toggled on the rising edge) p:self	reads:2
+CopperChestBlock	fstR	s:self(TYPE) or swap-self(the neighbour's weather stage)+sched(fluid) t:be R:none	reads:1
+CopperGolemStatueBlock	fsR	s:sched(fluid) R:none	reads:0
+CoralBlock	st	s:sched(60..99) t:swap-self(dead coral)	reads:1
+CoralFanBlock	fpst	s:air-self or sched(die)+sched(fluid) p:sched(die) t:swap-self(dead)	reads:1
+CoralPlantBlock	fpst	s:air-self or sched(die)+sched(fluid) p:sched(die) t:swap-self(dead)	reads:1
+CoralWallFanBlock	fpst	s:air-self or sched(die)+sched(fluid) p:sched(die) t:swap-self(dead)	reads:1
+CrafterBlock	ntR	n:self(TRIGGERED,CRAFTING)+be+sched(4) t:self(CRAFTING)+be(the front container)+spawn(item) R:none	reads:2
+CreakingHeartBlock	stR	s:sched(1) t:self(STATE) R:none	reads:1
+CropBlock	ers	s:air-self e:air-self(ravager) r:self(AGE)	reads:1
+DaylightDetectorBlock	-	be:self(POWER: its block entity's ticker every 20 game ticks, updateSignalStrength's setBlockAndUpdate)	reads:0
+DecoratedPotBlock	fsRS	s:sched(fluid) R:none S:self(CRACKED)+air-self	reads:0
+DetectorRailBlock	efnpstR	e:self(POWERED)+fixed(the connected rails at +-1h +-1v: neighborChanged; a powered rail there re-evaluates along 8)+sched(20) n:air-self s:sched(fluid) p:fixed(rail bend +-1h +-1v)+self t:as e R:none	reads:2
+DispenserBlock	ntR	n:self(TRIGGERED)+sched(4) t:fixed(the front cell: a placed block or fluid, then that block's own onPlace chain)+spawn+be R:none	reads:3
+DoorBlock	ns	n:self(POWERED,OPEN)+fixed(the other half, which follows by its own s) s:self(copy of the other half) or air-self	reads:3
+DoublePlantBlock	s	s:air-self	reads:1
+DragonEggBlock	pst	p:sched(2) s:sched(2) t:air-self+spawn(FallingBlockEntity)	reads:1
+DriedGhastBlock	frst	s:sched(fluid) t:self(HYDRATION_LEVEL) or air-self+spawn(ghastling) r:sched(5000)	reads:0
+DropperBlock	ntR	n:self(TRIGGERED)+sched(4) t:be(the front container)+spawn(item) R:none	reads:3
+DryVegetationBlock	s	s:air-self	reads:1
+EndGatewayBlock	e	e:be(cooldown)	reads:0
+EndPortalBlock	e	e:none	reads:0
+EnderChestBlock	fst	s:sched(fluid) t:be	reads:0
+EyeblossomBlock	erst	s:air-self e:none t:swap-self(open or closed)+sched(the eyeblossoms within 7x5x7) r:as t	reads:3
+FarmlandBlock	rstS	s:sched(1) t:swap-self(dirt) r:self(MOISTURE) or swap-self(dirt) S:swap-self(dirt, fallOn)	reads:4
+FenceBlock	fs	s:self(side bit)+sched(fluid)	reads:1
+FenceGateBlock	ns	n:self(POWERED,OPEN) s:self(IN_WALL)	reads:2
+FireBlock	epst	s:self(faces,AGE) or swap-self(soul fire: BaseFireBlock.getState over SOUL_FIRE_BASE_BLOCKS) or air-self p:sched(30..39)+special(portal: PortalShape.createPortalBlocks, up to 21x21) or air-self e:none t:self(AGE) or air-self+fixed(burn: the 6 neighbours to fire or air; spread: x+-1, z+-1, y-1..+4 to fire)+spawn(TNT primed)	reads:5
+FireflyBushBlock	s	s:air-self	reads:1
+FlowerBedBlock	s	s:air-self	reads:1
+FlowerBlock	s	s:air-self	reads:1
+FlowerPotBlock	rs	s:air-self r:swap-self(potted eyeblossom open or closed)	reads:1
+FrogspawnBlock	epst	s:air-self p:sched(hatch) e:air-self(a falling block) t:air-self+spawn(tadpoles)	reads:1
+FrostedIceBlock	nprt	n:swap-self(water) when the changed neighbour was frosted ice and fewer than 2 remain+special(chain melt: the melt notifies its neighbours with block FROSTED_ICE, so a neighbour with fewer than 2 frosted neighbours melts in the same chain, unbounded along a thin line) p:sched(60..119) t:self(AGE) or swap-self(water)+fixed(the 6 neighbours: AGE or melt, chaining as n)+sched(20..39)	reads:1
+GlowLichenBlock	fs	s:self(face removed) or air-self+sched(fluid)	reads:1
+GrassBlock	rs	s:self(SNOWY) r:swap-self(dirt) or fixed(spread: x+-1, y-3..+1, z+-1)	reads:3
+GrindstoneBlock	s	s:none(canSurvive is always true)	reads:0
+HangingMossBlock	st	s:self(TIP) or sched(1) t:air-self	reads:1
+HangingRootsBlock	fs	s:air-self+sched(fluid)	reads:1
+HayBlock	S	S:none(fall damage)	reads:0
+HeavyCoreBlock	fs	s:sched(fluid)	reads:0
+HoneyBlock	eS	e:none(slide) S:none	reads:0
+HopperBlock	enpR	n:self(ENABLED) p:self(ENABLED) e:be(item pickup) R:none	reads:2
+HugeMushroomBlock	s	s:self(face bit)	reads:1
+IceBlock	r	r:swap-self(water) or air-self(a dry dimension)	reads:0
+IronBarsBlock	fs	s:self(side bit)+sched(fluid)	reads:1
+JukeboxBlock	R	R:none	reads:0
+KelpBlock	frst	s:swap-self(KELP_PLANT) or sched(1)+sched(fluid) t:air-self r:fixed(+1 up: kelp)	reads:1
+KelpPlantBlock	fst	s:swap-self(KELP) or sched(1)+sched(fluid) t:air-self	reads:1
+LadderBlock	fs	s:air-self+sched(fluid)	reads:1
+LanternBlock	fs	s:air-self+sched(fluid)	reads:1
+LavaCauldronBlock	et	e:none(ignite) t:none(AbstractCauldronBlock.tick: a stalactite within 11 over it and the fluid over its root - batch 5)	reads:23
+LayeredCauldronBlock	et	e:self(LEVEL-1 or CAULDRON, a burning entity) t:self(LEVEL+1, a drip)	reads:23
+LeafLitterBlock	s	s:air-self	reads:1
+LeavesBlock	frst	s:sched(1)+sched(fluid) t:self(DISTANCE; one cell a tick) r:air-self(decay)	reads:1
+LecternBlock	tR	t:self(POWERED false) R:none	reads:0
+LeverBlock	sR	s:air-self R:none	reads:1
+LightBlock	fs	s:sched(fluid)	reads:0
+LightningRodBlock	fpstR	p:sched(8) s:sched(fluid) t:self(POWERED false) R:none	reads:1
+LilyPadBlock	es	s:air-self e:air-self(a boat)	reads:1
+LiquidBlock	fnprst	n:swap-self(lava: OBSIDIAN, COBBLESTONE or BASALT at once) or sched(fluid)+sched(20) s:sched(fluid)+sched(20) p:as n t:fixed(bubble column: self and the water sources above, unbounded) r:fixed(lava fire: x+-2, z+-2, y+1..+2)	reads:2
+MagmaBlock	S	S:none(damage)	reads:0
+MangroveLeavesBlock	frst	s:sched(1)+sched(fluid) t:self(DISTANCE) r:air-self(decay)	reads:1
+MangrovePropaguleBlock	frs	s:air-self+sched(fluid) r:self(AGE or STAGE) or special(tree feature)	reads:1
+MangroveRootsBlock	fs	s:sched(fluid)	reads:0
+MossyCarpetBlock	s	s:self(sides) or air-self+column(2: a non-base carpet sits on a BASE carpet only)	reads:1
+MovingPistonBlock	-	be:self(the moved block lands: updateFromNeighbourShapes, setBlock, neighborChanged) fixed(destroy: the base at -FACING removed)	reads:1
+MultifaceBlock	fs	s:self(face removed) or air-self+sched(fluid)	reads:1
+MushroomBlock	rs	s:air-self r:fixed(spread: a cell within 5)	reads:5
+MyceliumBlock	rs	s:self(SNOWY) r:swap-self(dirt) or fixed(spread: x+-1, y-3..+1, z+-1)	reads:3
+NetherFungusBlock	s	s:air-self	reads:1
+NetherPortalBlock	ers	s:air-self+special(portal collapse: each portal cell whose frame is no longer complete, up to 21x21) e:none r:spawn(zombified piglin)	reads:21
+NetherRootsBlock	s	s:air-self	reads:1
+NetherSproutsBlock	s	s:air-self	reads:1
+NetherWartBlock	rs	s:air-self r:self(AGE)	reads:1
+NoteBlock	ns	n:self(POWERED)+event(play) s:self(INSTRUMENT)	reads:2
+NyliumBlock	r	r:swap-self(NETHERRACK)	reads:1
+ObserverBlock	pstR	s:sched(2) p:self(POWERED false, flag 18) t:self(POWERED)+sched(2) R:none	reads:1
+PathBlock	st	s:sched(1) t:swap-self(dirt)	reads:1
+PiglinWallSkullBlock	n	n:self(POWERED)	reads:2
+PistonBaseBlock	np	n:event(0 extend, 1 retract, 2 drop) p:event	reads:13
+PistonHeadBlock	nsR	n:none(forwards neighborChanged to the base) s:air-self R:fixed(the base at -FACING destroyed if extended)	reads:1
+PitcherCropBlock	ers	s:air-self e:air-self(ravager) r:self(AGE)+fixed(+1 up: the upper half)	reads:1
+PlayerHeadBlock	n	n:self(POWERED)	reads:2
+PlayerWallHeadBlock	n	n:self(POWERED)	reads:2
+PointedDripstoneBlock	frstS	s:self(THICKNESS)+column(2) or sched(2 or 1) t:air-self or fixed(the stalactite column down to the tip: air+spawn) r:fixed(grow: +1 at the tip within 7 of the start, a stalagmite within 10 below the tip; MUD to CLAY 1 above the start)+sched(a cauldron within 22 below) S:air-self(trident)	reads:22
+PotatoBlock	ers	s:air-self e:air-self(ravager) r:self(AGE)	reads:1
+PotentSulfurBlock	ps	s:self(STATE)+be p:event	reads:1
+PowderSnowBlock	eS	e:air-self(a burning entity) S:none	reads:0
+PoweredRailBlock	fnpsR	n:air-self or self(POWERED)+along(rail,8) s:sched(fluid) p:fixed(rail bend +-1h +-1v)+self+along(rail,8) R:none	reads:10
+PressurePlateBlock	estR	e:self(POWERED)+sched(20) s:air-self t:self R:none	reads:1
+RailBlock	fnpsR	n:air-self or fixed(rail bend +-1h +-1v when a signal source changed and 3 connections) s:sched(fluid) p:fixed(rail bend +-1h +-1v) R:none	reads:2
+RedStoneOreBlock	rS	S:self(LIT on stepOn) r:self(LIT false)	reads:0
+RedstoneLampBlock	nt	n:self(LIT on, at once) or sched(4, off) t:self(LIT off)	reads:2
+RedstoneTorchBlock	npstR	n:sched(2) s:air-self p:none t:self(LIT)+sched(160 on burn-out) R:none	reads:2
+RedstoneWallTorchBlock	npstR	n:sched(2) s:air-self(the wall side) p:none t:self(LIT)+sched(160) R:none	reads:2
+RedstoneWireBlock	npsRI	n:special(dust15) or air-self s:self(sides) or air-self p:special(dust15) R:special(dust15) I:fixed(shape updates to wires at +-1h,+-1v)	reads:2 per dust step
+RepeaterBlock	npstR	n:sched(2*DELAY, HIGH or VERY_HIGH or EXTREMELY_HIGH) or air-self s:self(LOCKED) or air-self p:none t:self(POWERED)+sched(VERY_HIGH on a pulse) R:none	reads:2
+SandBlock	pst	p:sched(2) s:sched(2) t:air-self+spawn(FallingBlockEntity)	reads:1
+SaplingBlock	rs	s:air-self r:self(STAGE) or special(tree feature, one-off)	reads:1
+ScaffoldingBlock	fpst	s:sched(1)+sched(fluid) p:sched(1) t:self(DISTANCE,BOTTOM; one cell a tick) or air-self or air-self+spawn	reads:1
+SculkCatalystBlock	t	t:self(PULSE false)	reads:0
+SculkSensorBlock	fpstRS	p:self(POWER 0) s:sched(fluid) t:self(PHASE,POWER)+sched(10) R:none S:be(vibration)	reads:1
+SculkShriekerBlock	fstS	s:sched(fluid) t:self(SHRIEKING false)+be S:be(shriek)	reads:0
+SculkVeinBlock	fs	s:self(face removed) or air-self+sched(fluid)	reads:1
+SeaPickleBlock	fs	s:air-self+sched(fluid)	reads:1
+SeagrassBlock	fs	s:air-self+sched(fluid)	reads:1
+ShelfBlock	fnpsR	n:self(POWERED,SIDE_CHAIN_PART)+fixed(+-1 along the side axis) s:sched(fluid) p:self+fixed(+-1 side) R:fixed(+-1 side)	reads:3
+ShelfMushroomBlock	s	s:air-self	reads:1
+ShortDryGrassBlock	s	s:air-self	reads:1
+ShulkerBoxBlock	R	R:none	reads:0
+SkullBlock	n	n:self(POWERED)	reads:2
+SlabBlock	fs	s:sched(fluid)	reads:0
+SlimeBlock	S	S:none	reads:0
+SmallDripleafBlock	fs	s:air-self+sched(fluid)	reads:1
+SnifferEggBlock	pt	p:sched t:self(HATCH) or air-self+spawn(sniffer)	reads:1
+SnowLayerBlock	rs	s:air-self r:air-self(melt)	reads:1
+SnowyBlock	s	s:self(SNOWY)	reads:1
+SoulFireBlock	eps	s:air-self p:special(portal, up to 21x21) or air-self e:none	reads:1
+SpongeBlock	np	n:swap-self(WET_SPONGE)+fixed(sponge: a breadth-first search 6 steps deep, 65 cells: water to air, waterlogged blocks picked up, kelp and seagrass destroyed) p:as n	reads:6
+SporeBlossomBlock	s	s:air-self	reads:1
+StainedGlassPaneBlock	fs	s:self(side bit)+sched(fluid)	reads:1
+StairBlock	fs	s:self(SHAPE)+sched(fluid)	reads:1
+StandingSignBlock	fs	s:air-self+sched(fluid)	reads:1
+StemBlock	rs	s:air-self r:self(AGE) or swap-self(attached stem)+fixed(+-1 horizontal: the fruit)	reads:1
+StrawBedBlock	s	s:self(OCCUPIED copied) or air-self	reads:1
+StructureBlock	n	n:be+special(structure LOAD on the rising edge: up to 48x48x48 at an offset up to 48)	reads:96
+SugarCaneBlock	rst	s:sched(1) t:air-self r:self(AGE)+fixed(+1 up)	reads:2
+SulfurSpikeBlock	frstS	s:self(THICKNESS)+column(2) or sched(2 or 1) t:air-self or fixed(the stalactite column down to the tip: air+spawn) r:fixed(grow: +1 at the tip within 7 of the start, a stalagmite within 10 below) S:air-self(trident)	reads:10
+SweetBerryBushBlock	ers	s:air-self e:none r:self(AGE)	reads:1
+TallDryGrassBlock	s	s:air-self	reads:1
+TallFlowerBlock	s	s:air-self	reads:1
+TallGrassBlock	s	s:air-self	reads:1
+TallSeagrassBlock	fs	s:air-self	reads:1
+TargetBlock	ptS	p:self(POWER 0, flag 18) t:self(POWER 0) S:self(POWER)+sched(20 or 8)	reads:0
+TestBlock	nt	n:be t:be	reads:2
+TintedParticleLeavesBlock	frst	s:sched(1)+sched(fluid) t:self(DISTANCE) r:air-self(decay)	reads:1
+TntBlock	npS	n:air-self+spawn(PrimedTnt) p:as n S:as n(a burning projectile)	reads:2
+TorchBlock	s	s:air-self	reads:1
+TorchflowerCropBlock	ers	s:air-self e:air-self(ravager) r:self(AGE)	reads:1
+TrapDoorBlock	fns	n:self(OPEN,POWERED)+sched(fluid) s:sched(fluid)	reads:2
+TrappedChestBlock	fstR	s:self(TYPE)+sched(fluid) t:be R:none	reads:1
+TripWireBlock	epstR	e:self(POWERED)+fixed(the tripwire line: the near hook, the far hook and every wire between, up to 41 along S or W then 41 along the hook's FACING)+sched(10 or 1) s:self(connections) p:fixed(the tripwire line, 41) t:as e R:as e	reads:41
+TripWireHookBlock	stR	s:air-self t:fixed(self, the far hook up to 41 along FACING, the wires between: ATTACHED)+sched(10) R:as t	reads:41
+TurtleEggBlock	prS	p:none r:self(HATCH) or air-self+spawn(turtles) S:self(EGGS-1) or air-self(stepOn 1 in 100, fallOn 1 in 3)	reads:1
+TwistingVinesBlock	rst	s:swap-self(body) or sched(1) t:air-self r:fixed(+1 up)	reads:1
+TwistingVinesPlantBlock	st	s:swap-self(head) or sched(1) t:air-self	reads:1
+UntintedParticleLeavesBlock	frst	s:sched(1)+sched(fluid) t:self(DISTANCE) r:air-self(decay)	reads:1
+VineBlock	rs	s:self(faces) or air-self+column(down: a face held only by the vine above goes with it, bounded by the shape updates' 512) r:fixed(spread within 1)	reads:4
+WallBannerBlock	s	s:air-self	reads:1
+WallBlock	fs	s:self(sides,UP)+column(down: the post and the TALL sides follow the wall above, bounded by the stack and 512)+sched(fluid)	reads:1
+WallHangingSignBlock	fs	s:air-self+sched(fluid)	reads:1
+WallSignBlock	fs	s:air-self+sched(fluid)	reads:1
+WallSkullBlock	n	n:self(POWERED)	reads:2
+WallTorchBlock	s	s:air-self	reads:1
+WaterloggedTransparentBlock	fs	s:sched(fluid)	reads:0
+WeatheringCopperBarsBlock	frs	s:self(side bit)+sched(fluid) r:swap-self(next weather stage)	reads:4
+WeatheringCopperBulbBlock	npr	n:self(POWERED; LIT on the rising edge) p:self r:swap-self(next weather stage)	reads:4
+WeatheringCopperChainBlock	frs	s:sched(fluid) r:swap-self	reads:4
+WeatheringCopperChestBlock	frstR	s:self(TYPE) or swap-self(the neighbour's stage)+sched(fluid) t:be r:swap-self+fixed(the other half follows by its s) R:none	reads:4
+WeatheringCopperDoorBlock	nrs	n:self(POWERED,OPEN)+fixed(the other half) s:self(copy of the other half) or air-self r:swap-self(the lower half)+fixed(the upper follows by its s)	reads:4
+WeatheringCopperFullBlock	r	r:swap-self(next weather stage)	reads:4
+WeatheringCopperGolemStatueBlock	frsR	s:sched(fluid) r:swap-self R:none	reads:4
+WeatheringCopperGrateBlock	frs	s:sched(fluid) r:swap-self	reads:4
+WeatheringCopperSlabBlock	frs	s:sched(fluid) r:swap-self	reads:4
+WeatheringCopperStairBlock	frs	s:self(SHAPE)+sched(fluid) r:swap-self	reads:4
+WeatheringCopperTrapDoorBlock	fnrs	n:self(OPEN,POWERED)+sched(fluid) s:sched(fluid) r:swap-self	reads:4
+WeatheringLanternBlock	frs	s:air-self+sched(fluid) r:swap-self	reads:4
+WeatheringLightningRodBlock	fprstR	p:sched(8) s:sched(fluid) t:self(POWERED false) r:swap-self R:none	reads:4
+WebBlock	e	e:none	reads:0
+WeepingVinesBlock	rst	s:swap-self(body) or sched(1) t:air-self r:fixed(+1 down)	reads:1
+WeepingVinesPlantBlock	st	s:swap-self(head) or sched(1) t:air-self	reads:1
+WeightedPressurePlateBlock	estR	e:self(POWER)+sched(10) s:air-self t:self R:none	reads:1
+WetSpongeBlock	p	p:swap-self(SPONGE in a dimension where water evaporates)	reads:0
+WitherRoseBlock	es	s:air-self e:none	reads:1
+WitherSkullBlock	n	n:self(POWERED)	reads:2
+WitherWallSkullBlock	n	n:self(POWERED)	reads:2
+WoolCarpetBlock	s	s:air-self	reads:1

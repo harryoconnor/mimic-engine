@@ -1,0 +1,971 @@
+# what a mob asks of an item and the enchantments a spawn can put on one, as 26.3 runs them (tools/gamecam/GameCam.java dumpGear)
+E minecraft:protection 1 10 1 4 1 12 12 23 23 34 34 45
+E minecraft:fire_protection 1 5 1 4 10 18 18 26 26 34 34 42
+E minecraft:feather_falling 1 5 1 4 5 11 11 17 17 23 23 29
+E minecraft:blast_protection 1 2 1 4 5 13 13 21 21 29 29 37
+E minecraft:projectile_protection 1 5 1 4 3 9 9 15 15 21 21 27
+E minecraft:respiration 1 2 1 3 10 40 20 50 30 60
+E minecraft:aqua_affinity 1 2 1 1 1 41
+E minecraft:thorns 1 1 1 3 10 60 30 80 50 100
+E minecraft:depth_strider 1 2 1 3 10 25 20 35 30 45
+E minecraft:sharpness 1 10 1 5 1 21 12 32 23 43 34 54 45 65
+E minecraft:smite 1 5 1 5 5 25 13 33 21 41 29 49 37 57
+E minecraft:bane_of_arthropods 1 5 1 5 5 25 13 33 21 41 29 49 37 57
+E minecraft:knockback 1 5 1 2 5 55 25 75
+E minecraft:fire_aspect 1 2 1 2 10 60 30 80
+E minecraft:looting 1 2 1 3 15 65 24 74 33 83
+E minecraft:sweeping_edge 1 2 1 3 5 20 14 29 23 38
+E minecraft:efficiency 1 10 1 5 1 51 11 61 21 71 31 81 41 91
+E minecraft:silk_touch 1 1 1 1 15 65
+E minecraft:unbreaking 1 5 1 3 5 55 13 63 21 71
+E minecraft:fortune 1 2 1 3 15 65 24 74 33 83
+E minecraft:power 1 10 1 5 1 16 11 26 21 36 31 46 41 56
+E minecraft:punch 1 2 1 2 12 37 32 57
+E minecraft:flame 1 2 1 1 20 50
+E minecraft:infinity 1 1 1 1 20 50
+E minecraft:luck_of_the_sea 1 2 1 3 15 65 24 74 33 83
+E minecraft:lure 1 2 1 3 15 65 24 74 33 83
+E minecraft:loyalty 1 5 1 3 12 50 19 50 26 50
+E minecraft:impaling 1 2 1 5 1 21 9 29 17 37 25 45 33 53
+E minecraft:riptide 1 2 1 3 17 50 24 50 31 50
+E minecraft:channeling 1 1 1 1 25 50
+E minecraft:multishot 1 2 1 1 20 50
+E minecraft:quick_charge 1 5 1 3 12 50 32 50 52 50
+E minecraft:piercing 1 10 1 4 1 50 11 50 21 50 31 50
+E minecraft:density 1 5 1 5 5 25 13 33 21 41 29 49 37 57
+E minecraft:breach 1 2 1 4 15 65 24 74 33 83 42 92
+E minecraft:lunge 1 5 1 3 5 25 13 33 21 41
+E minecraft:binding_curse 0 1 1 1 25 50
+E minecraft:frost_walker 0 2 1 2 10 25 20 35
+E minecraft:mending 0 2 1 1 25 75
+E minecraft:soul_speed 0 1 1 3 10 25 20 35 30 45
+E minecraft:swift_sneak 0 1 1 3 25 75 50 100 75 125
+E minecraft:vanishing_curse 0 1 1 1 25 50
+E minecraft:wind_burst 0 2 1 3 15 65 24 74 33 83
+X minecraft:protection minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection
+X minecraft:fire_protection minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection
+X minecraft:feather_falling minecraft:feather_falling
+X minecraft:blast_protection minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection
+X minecraft:projectile_protection minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection
+X minecraft:respiration minecraft:respiration
+X minecraft:aqua_affinity minecraft:aqua_affinity
+X minecraft:thorns minecraft:thorns
+X minecraft:depth_strider minecraft:depth_strider minecraft:frost_walker
+X minecraft:sharpness minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:impaling minecraft:density minecraft:breach
+X minecraft:smite minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:impaling minecraft:density minecraft:breach
+X minecraft:bane_of_arthropods minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:impaling minecraft:density minecraft:breach
+X minecraft:knockback minecraft:knockback
+X minecraft:fire_aspect minecraft:fire_aspect
+X minecraft:looting minecraft:looting
+X minecraft:sweeping_edge minecraft:sweeping_edge
+X minecraft:efficiency minecraft:efficiency
+X minecraft:silk_touch minecraft:silk_touch minecraft:fortune
+X minecraft:unbreaking minecraft:unbreaking
+X minecraft:fortune minecraft:silk_touch minecraft:fortune
+X minecraft:power minecraft:power
+X minecraft:punch minecraft:punch
+X minecraft:flame minecraft:flame
+X minecraft:infinity minecraft:infinity minecraft:mending
+X minecraft:luck_of_the_sea minecraft:luck_of_the_sea
+X minecraft:lure minecraft:lure
+X minecraft:loyalty minecraft:loyalty minecraft:riptide
+X minecraft:impaling minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:impaling minecraft:density minecraft:breach
+X minecraft:riptide minecraft:loyalty minecraft:riptide minecraft:channeling
+X minecraft:channeling minecraft:riptide minecraft:channeling
+X minecraft:multishot minecraft:multishot minecraft:piercing
+X minecraft:quick_charge minecraft:quick_charge
+X minecraft:piercing minecraft:multishot minecraft:piercing
+X minecraft:density minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:impaling minecraft:density minecraft:breach
+X minecraft:breach minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:impaling minecraft:density minecraft:breach
+X minecraft:lunge minecraft:lunge
+X minecraft:binding_curse minecraft:binding_curse
+X minecraft:frost_walker minecraft:depth_strider minecraft:frost_walker
+X minecraft:mending minecraft:infinity minecraft:mending
+X minecraft:soul_speed minecraft:soul_speed
+X minecraft:swift_sneak minecraft:swift_sneak
+X minecraft:vanishing_curse minecraft:vanishing_curse
+X minecraft:wind_burst minecraft:wind_burst
+I minecraft:oak_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:spruce_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:birch_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:jungle_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:acacia_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cherry_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:dark_oak_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pale_oak_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:poplar_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bamboo_planks fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bamboo_mosaic fuel 300 150 150 1.0 2.0 2.0
+I minecraft:oak_sapling fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:spruce_sapling fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:birch_sapling fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:jungle_sapling fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:acacia_sapling fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:cherry_sapling fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:dark_oak_sapling fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:pale_oak_sapling fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:mangrove_propagule fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:poplar_sapling fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:ancient_debris resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball
+I minecraft:coal_block fuel 16000 8000 8000 1.0 2.0 2.0
+I minecraft:netherite_block resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball
+I minecraft:oak_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:spruce_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:birch_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:jungle_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:acacia_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cherry_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pale_oak_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:dark_oak_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:poplar_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_roots fuel 300 150 150 1.0 2.0 2.0 compost compostable/low
+I minecraft:bamboo_block fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_oak_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_spruce_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_birch_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_jungle_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_acacia_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_cherry_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_dark_oak_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_pale_oak_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_mangrove_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_poplar_log fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_oak_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_spruce_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_birch_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_jungle_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_acacia_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_cherry_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_dark_oak_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_pale_oak_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_mangrove_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_poplar_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:stripped_bamboo_block fuel 300 150 150 1.0 2.0 2.0
+I minecraft:oak_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:spruce_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:birch_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:jungle_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:acacia_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cherry_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pale_oak_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:dark_oak_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:poplar_wood fuel 300 150 150 1.0 2.0 2.0
+I minecraft:oak_leaves compost compostable/low
+I minecraft:spruce_leaves compost compostable/low
+I minecraft:birch_leaves compost compostable/low
+I minecraft:jungle_leaves compost compostable/low
+I minecraft:acacia_leaves compost compostable/low
+I minecraft:cherry_leaves compost compostable/low
+I minecraft:dark_oak_leaves compost compostable/low
+I minecraft:pale_oak_leaves compost compostable/low
+I minecraft:mangrove_leaves compost compostable/low
+I minecraft:red_poplar_leaves compost compostable/low
+I minecraft:orange_poplar_leaves compost compostable/low
+I minecraft:yellow_poplar_leaves compost compostable/low
+I minecraft:azalea_leaves compost compostable/low
+I minecraft:flowering_azalea_leaves compost compostable/low_medium
+I minecraft:short_grass compost compostable/low
+I minecraft:fern compost compostable/medium
+I minecraft:bush compost compostable/low
+I minecraft:red_shrub compost compostable/low
+I minecraft:azalea fuel 100 50 50 1.0 2.0 2.0 compost compostable/medium
+I minecraft:flowering_azalea fuel 100 50 50 1.0 2.0 2.0 compost compostable/medium_high
+I minecraft:dead_bush fuel 100 50 50 1.0 2.0 2.0
+I minecraft:firefly_bush compost compostable/low
+I minecraft:short_dry_grass fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:tall_dry_grass fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:seagrass compost compostable/low
+I minecraft:sea_pickle compost compostable/medium
+I minecraft:white_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:orange_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:magenta_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:light_blue_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:yellow_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:lime_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:pink_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:gray_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:light_gray_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:cyan_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:purple_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:blue_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:brown_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:green_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:red_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:black_wool fuel 100 50 50 1.0 2.0 2.0
+I minecraft:white_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:orange_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:magenta_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:light_blue_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:yellow_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:lime_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:pink_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:gray_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:light_gray_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:cyan_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:purple_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:blue_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:brown_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:green_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:red_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:black_wool_stairs fuel 100 50 50 1.0 2.0 2.0
+I minecraft:white_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:orange_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:magenta_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:light_blue_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:yellow_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:lime_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:pink_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:gray_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:light_gray_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:cyan_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:purple_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:blue_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:brown_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:green_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:red_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:black_wool_slab fuel 50 25 25 1.0 2.0 2.0
+I minecraft:dandelion compost compostable/medium
+I minecraft:open_eyeblossom compost compostable/medium
+I minecraft:closed_eyeblossom compost compostable/medium
+I minecraft:poppy compost compostable/medium
+I minecraft:blue_orchid compost compostable/medium
+I minecraft:allium compost compostable/medium
+I minecraft:azure_bluet compost compostable/medium
+I minecraft:red_tulip compost compostable/medium
+I minecraft:orange_tulip compost compostable/medium
+I minecraft:white_tulip compost compostable/medium
+I minecraft:pink_tulip compost compostable/medium
+I minecraft:oxeye_daisy compost compostable/medium
+I minecraft:cornflower compost compostable/medium
+I minecraft:lily_of_the_valley compost compostable/medium
+I minecraft:wither_rose compost compostable/medium
+I minecraft:torchflower compost compostable/medium_high
+I minecraft:pitcher_plant compost compostable/medium_high
+I minecraft:spore_blossom compost compostable/medium
+I minecraft:brown_mushroom compost compostable/medium
+I minecraft:red_mushroom compost compostable/medium
+I minecraft:shelf_mushroom compost compostable/medium
+I minecraft:crimson_fungus compost compostable/medium
+I minecraft:warped_fungus compost compostable/medium
+I minecraft:crimson_roots compost compostable/medium
+I minecraft:warped_roots compost compostable/medium
+I minecraft:nether_sprouts compost compostable/low_medium
+I minecraft:weeping_vines compost compostable/low_medium
+I minecraft:twisting_vines compost compostable/low_medium
+I minecraft:sugar_cane compost compostable/low_medium
+I minecraft:kelp compost compostable/low
+I minecraft:pink_petals compost compostable/low
+I minecraft:wildflowers compost compostable/low
+I minecraft:leaf_litter fuel 100 50 50 1.0 2.0 2.0 compost compostable/low
+I minecraft:moss_carpet compost compostable/low
+I minecraft:moss_block compost compostable/medium
+I minecraft:pale_moss_carpet compost compostable/low
+I minecraft:pale_hanging_moss compost compostable/low
+I minecraft:pale_moss_block compost compostable/medium
+I minecraft:hanging_roots compost compostable/low
+I minecraft:big_dripleaf compost compostable/medium
+I minecraft:small_dripleaf compost compostable/low
+I minecraft:bamboo fuel 50 25 25 1.0 2.0 2.0
+I minecraft:oak_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:spruce_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:birch_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:jungle_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:acacia_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:cherry_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:dark_oak_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:pale_oak_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:mangrove_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:poplar_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:bamboo_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:bamboo_mosaic_slab fuel 150 75 75 1.0 2.0 2.0
+I minecraft:acacia_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bamboo_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:birch_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cherry_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:dark_oak_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:jungle_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:poplar_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:oak_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pale_oak_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:spruce_shelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bookshelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:chiseled_bookshelf fuel 300 150 150 1.0 2.0 2.0
+I minecraft:chest fuel 300 150 150 1.0 2.0 2.0
+I minecraft:crafting_table fuel 300 150 150 1.0 2.0 2.0
+I minecraft:ladder fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cactus compost compostable/low_medium
+I minecraft:cactus_flower compost compostable/low
+I minecraft:jukebox fuel 300 150 150 1.0 2.0 2.0
+I minecraft:oak_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:spruce_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:birch_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:jungle_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:acacia_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cherry_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:dark_oak_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pale_oak_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:poplar_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bamboo_fence fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pumpkin compost compostable/medium
+I minecraft:carved_pumpkin slot head equip_sound item.armor.equip_generic camera_overlay misc/pumpkinblur compost compostable/medium
+M minecraft:carved_pumpkin minecraft:waypoint_transmit_range 2 -1.0 head
+I minecraft:brown_mushroom_block compost compostable/medium_high
+I minecraft:red_mushroom_block compost compostable/medium_high
+I minecraft:mushroom_stem compost compostable/medium
+I minecraft:melon compost compostable/medium
+I minecraft:vine compost compostable/low_medium
+I minecraft:glow_lichen compost compostable/low_medium
+I minecraft:lily_pad compost compostable/medium
+I minecraft:oak_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:spruce_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:birch_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:jungle_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:acacia_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cherry_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:dark_oak_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pale_oak_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:poplar_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bamboo_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bamboo_mosaic_stairs fuel 300 150 150 1.0 2.0 2.0
+I minecraft:hay_block compost compostable/medium_high
+I minecraft:white_carpet slot body asset 41 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:orange_carpet slot body asset 29 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:magenta_carpet slot body asset 26 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:light_blue_carpet slot body asset 20 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:yellow_carpet slot body asset 43 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:lime_carpet slot body asset 24 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:pink_carpet slot body asset 31 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:gray_carpet slot body asset 14 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:light_gray_carpet slot body asset 22 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:cyan_carpet slot body asset 9 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:purple_carpet slot body asset 33 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:blue_carpet slot body asset 3 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:brown_carpet slot body asset 5 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:green_carpet slot body asset 16 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:red_carpet slot body asset 35 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:black_carpet slot body asset 1 allowed llama,trader_llama equip_sound entity.llama.swag swappable fuel 67 33 33 1.0 2.0 2.0
+I minecraft:sunflower compost compostable/medium
+I minecraft:lilac compost compostable/medium
+I minecraft:rose_bush compost compostable/medium
+I minecraft:peony compost compostable/medium
+I minecraft:tall_grass compost compostable/low_medium
+I minecraft:large_fern compost compostable/medium
+I minecraft:nether_wart_block compost compostable/medium_high
+I minecraft:warped_wart_block compost compostable/medium_high
+I minecraft:scaffolding fuel 50 25 25 1.0 2.0 2.0
+I minecraft:lectern fuel 300 150 150 1.0 2.0 2.0
+I minecraft:daylight_detector fuel 300 150 150 1.0 2.0 2.0
+I minecraft:trapped_chest fuel 300 150 150 1.0 2.0 2.0
+I minecraft:note_block fuel 300 150 150 1.0 2.0 2.0
+I minecraft:oak_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:spruce_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:birch_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:jungle_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:acacia_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:cherry_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:dark_oak_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:pale_oak_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:mangrove_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:poplar_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:bamboo_button fuel 100 50 50 1.0 2.0 2.0
+I minecraft:oak_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:spruce_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:birch_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:jungle_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:acacia_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cherry_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:dark_oak_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pale_oak_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:poplar_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bamboo_pressure_plate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:oak_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:spruce_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:birch_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:jungle_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:acacia_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:cherry_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:dark_oak_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:pale_oak_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:mangrove_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:poplar_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:bamboo_door fuel 200 100 100 1.0 2.0 2.0
+I minecraft:oak_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:spruce_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:birch_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:jungle_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:acacia_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cherry_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:dark_oak_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pale_oak_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:poplar_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bamboo_trapdoor fuel 300 150 150 1.0 2.0 2.0
+I minecraft:oak_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:spruce_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:birch_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:jungle_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:acacia_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cherry_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:dark_oak_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pale_oak_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:mangrove_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:poplar_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:bamboo_fence_gate fuel 300 150 150 1.0 2.0 2.0
+I minecraft:saddle slot saddle asset 37 allowed horse,skeleton_horse,zombie_horse,donkey,mule,pig,strider,camel,camel_husk,nautilus,zombie_nautilus equip_sound entity.horse.saddle swappable equip_on_interact
+I minecraft:white_harness slot body asset 42 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:orange_harness slot body asset 30 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:magenta_harness slot body asset 27 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:light_blue_harness slot body asset 21 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:yellow_harness slot body asset 44 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:lime_harness slot body asset 25 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:pink_harness slot body asset 32 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:gray_harness slot body asset 15 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:light_gray_harness slot body asset 23 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:cyan_harness slot body asset 10 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:purple_harness slot body asset 34 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:blue_harness slot body asset 4 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:brown_harness slot body asset 6 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:green_harness slot body asset 17 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:red_harness slot body asset 36 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:black_harness slot body asset 2 allowed happy_ghast equip_sound entity.happy_ghast.equip swappable equip_on_interact
+I minecraft:carrot_on_a_stick damage 25 break_sound entity.item.break
+I minecraft:warped_fungus_on_a_stick damage 100 break_sound entity.item.break
+I minecraft:elytra damage 432 slot chest asset 12 glider equip_sound item.armor.equip_elytra no_hurt_damage swappable break_sound entity.item.break
+I minecraft:oak_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:oak_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:spruce_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:spruce_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:birch_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:birch_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:jungle_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:jungle_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:acacia_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:acacia_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:cherry_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:cherry_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:dark_oak_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:dark_oak_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:pale_oak_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:pale_oak_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:mangrove_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:mangrove_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:poplar_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:poplar_chest_boat fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:bamboo_raft fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:bamboo_chest_raft fuel 1200 600 600 1.0 2.0 2.0
+I minecraft:turtle_helmet damage 275 enchantable 9 slot head asset 40 equip_sound item.armor.equip_turtle swappable break_sound entity.item.break
+M minecraft:turtle_helmet minecraft:armor 0 2.0 head
+M minecraft:turtle_helmet minecraft:armor_toughness 0 0.0 head
+P minecraft:turtle_helmet minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:respiration minecraft:aqua_affinity minecraft:unbreaking
+I minecraft:wolf_armor damage 64 slot body asset 0 allowed wolf equip_sound item.armor.equip_wolf swappable break_sound item.wolf_armor.break
+M minecraft:wolf_armor minecraft:armor 0 11.0 body
+M minecraft:wolf_armor minecraft:armor_toughness 0 0.0 body
+I minecraft:flint_and_steel damage 64 break_sound entity.item.break
+I minecraft:bowl fuel 100 50 50 1.0 2.0 2.0
+I minecraft:apple use 32 food eat,1,- nutrition 4 2.4 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/medium
+I minecraft:bow damage 384 enchantable 1 use 72000 projectile_range 15 break_sound entity.item.break fuel 300 150 150 1.0 2.0 2.0
+P minecraft:bow minecraft:unbreaking minecraft:power minecraft:punch minecraft:flame minecraft:infinity
+I minecraft:coal fuel 1600 800 800 1.0 2.0 2.0
+I minecraft:charcoal fuel 1600 800 800 1.0 2.0 2.0
+I minecraft:netherite_ingot resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball
+I minecraft:netherite_scrap resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball
+I minecraft:wooden_sword damage 59 enchantable 15 tool weapon 1 tool_damage 2 break_sound entity.item.break fuel 200 100 100 1.0 2.0 2.0
+M minecraft:wooden_sword minecraft:attack_damage 0 3.0 mainhand
+M minecraft:wooden_sword minecraft:attack_speed 0 -2.4000000953674316 mainhand
+P minecraft:wooden_sword minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:sweeping_edge minecraft:unbreaking
+I minecraft:wooden_shovel damage 59 enchantable 15 tool weapon 2 tool_damage 1 break_sound entity.item.break fuel 200 100 100 1.0 2.0 2.0
+M minecraft:wooden_shovel minecraft:attack_damage 0 1.5 mainhand
+M minecraft:wooden_shovel minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:wooden_shovel minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:wooden_pickaxe damage 59 enchantable 15 tool weapon 2 tool_damage 1 break_sound entity.item.break fuel 200 100 100 1.0 2.0 2.0
+M minecraft:wooden_pickaxe minecraft:attack_damage 0 1.0 mainhand
+M minecraft:wooden_pickaxe minecraft:attack_speed 0 -2.799999952316284 mainhand
+P minecraft:wooden_pickaxe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:wooden_axe damage 59 enchantable 15 tool weapon 2 disable_blocking 5.0 tool_damage 1 break_sound entity.item.break fuel 200 100 100 1.0 2.0 2.0
+M minecraft:wooden_axe minecraft:attack_damage 0 6.0 mainhand
+M minecraft:wooden_axe minecraft:attack_speed 0 -3.200000047683716 mainhand
+P minecraft:wooden_axe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:wooden_hoe damage 59 enchantable 15 tool weapon 2 tool_damage 1 break_sound entity.item.break fuel 200 100 100 1.0 2.0 2.0
+M minecraft:wooden_hoe minecraft:attack_damage 0 0.0 mainhand
+M minecraft:wooden_hoe minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:wooden_hoe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:copper_sword damage 190 enchantable 13 tool weapon 1 tool_damage 2 break_sound entity.item.break
+M minecraft:copper_sword minecraft:attack_damage 0 4.0 mainhand
+M minecraft:copper_sword minecraft:attack_speed 0 -2.4000000953674316 mainhand
+P minecraft:copper_sword minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:sweeping_edge minecraft:unbreaking
+I minecraft:copper_shovel damage 190 enchantable 13 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:copper_shovel minecraft:attack_damage 0 2.5 mainhand
+M minecraft:copper_shovel minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:copper_shovel minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:copper_pickaxe damage 190 enchantable 13 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:copper_pickaxe minecraft:attack_damage 0 2.0 mainhand
+M minecraft:copper_pickaxe minecraft:attack_speed 0 -2.799999952316284 mainhand
+P minecraft:copper_pickaxe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:copper_axe damage 190 enchantable 13 tool weapon 2 disable_blocking 5.0 tool_damage 1 break_sound entity.item.break
+M minecraft:copper_axe minecraft:attack_damage 0 8.0 mainhand
+M minecraft:copper_axe minecraft:attack_speed 0 -3.200000047683716 mainhand
+P minecraft:copper_axe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:copper_hoe damage 190 enchantable 13 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:copper_hoe minecraft:attack_damage 0 0.0 mainhand
+M minecraft:copper_hoe minecraft:attack_speed 0 -2.0 mainhand
+P minecraft:copper_hoe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:stone_sword damage 131 enchantable 5 tool weapon 1 tool_damage 2 break_sound entity.item.break
+M minecraft:stone_sword minecraft:attack_damage 0 4.0 mainhand
+M minecraft:stone_sword minecraft:attack_speed 0 -2.4000000953674316 mainhand
+P minecraft:stone_sword minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:sweeping_edge minecraft:unbreaking
+I minecraft:stone_shovel damage 131 enchantable 5 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:stone_shovel minecraft:attack_damage 0 2.5 mainhand
+M minecraft:stone_shovel minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:stone_shovel minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:stone_pickaxe damage 131 enchantable 5 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:stone_pickaxe minecraft:attack_damage 0 2.0 mainhand
+M minecraft:stone_pickaxe minecraft:attack_speed 0 -2.799999952316284 mainhand
+P minecraft:stone_pickaxe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:stone_axe damage 131 enchantable 5 tool weapon 2 disable_blocking 5.0 tool_damage 1 break_sound entity.item.break
+M minecraft:stone_axe minecraft:attack_damage 0 8.0 mainhand
+M minecraft:stone_axe minecraft:attack_speed 0 -3.200000047683716 mainhand
+P minecraft:stone_axe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:stone_hoe damage 131 enchantable 5 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:stone_hoe minecraft:attack_damage 0 0.0 mainhand
+M minecraft:stone_hoe minecraft:attack_speed 0 -2.0 mainhand
+P minecraft:stone_hoe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:golden_sword damage 32 enchantable 22 tool weapon 1 tool_damage 2 break_sound entity.item.break
+M minecraft:golden_sword minecraft:attack_damage 0 3.0 mainhand
+M minecraft:golden_sword minecraft:attack_speed 0 -2.4000000953674316 mainhand
+P minecraft:golden_sword minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:sweeping_edge minecraft:unbreaking
+I minecraft:golden_shovel damage 32 enchantable 22 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:golden_shovel minecraft:attack_damage 0 1.5 mainhand
+M minecraft:golden_shovel minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:golden_shovel minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:golden_pickaxe damage 32 enchantable 22 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:golden_pickaxe minecraft:attack_damage 0 1.0 mainhand
+M minecraft:golden_pickaxe minecraft:attack_speed 0 -2.799999952316284 mainhand
+P minecraft:golden_pickaxe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:golden_axe damage 32 enchantable 22 tool weapon 2 disable_blocking 5.0 tool_damage 1 break_sound entity.item.break
+M minecraft:golden_axe minecraft:attack_damage 0 6.0 mainhand
+M minecraft:golden_axe minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:golden_axe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:golden_hoe damage 32 enchantable 22 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:golden_hoe minecraft:attack_damage 0 0.0 mainhand
+M minecraft:golden_hoe minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:golden_hoe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:iron_sword damage 250 enchantable 14 tool weapon 1 tool_damage 2 break_sound entity.item.break
+M minecraft:iron_sword minecraft:attack_damage 0 5.0 mainhand
+M minecraft:iron_sword minecraft:attack_speed 0 -2.4000000953674316 mainhand
+P minecraft:iron_sword minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:sweeping_edge minecraft:unbreaking
+I minecraft:iron_shovel damage 250 enchantable 14 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:iron_shovel minecraft:attack_damage 0 3.5 mainhand
+M minecraft:iron_shovel minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:iron_shovel minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:iron_pickaxe damage 250 enchantable 14 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:iron_pickaxe minecraft:attack_damage 0 3.0 mainhand
+M minecraft:iron_pickaxe minecraft:attack_speed 0 -2.799999952316284 mainhand
+P minecraft:iron_pickaxe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:iron_axe damage 250 enchantable 14 tool weapon 2 disable_blocking 5.0 tool_damage 1 break_sound entity.item.break
+M minecraft:iron_axe minecraft:attack_damage 0 8.0 mainhand
+M minecraft:iron_axe minecraft:attack_speed 0 -3.0999999046325684 mainhand
+P minecraft:iron_axe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:iron_hoe damage 250 enchantable 14 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:iron_hoe minecraft:attack_damage 0 0.0 mainhand
+M minecraft:iron_hoe minecraft:attack_speed 0 -1.0 mainhand
+P minecraft:iron_hoe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:diamond_sword damage 1561 enchantable 10 tool weapon 1 tool_damage 2 break_sound entity.item.break
+M minecraft:diamond_sword minecraft:attack_damage 0 6.0 mainhand
+M minecraft:diamond_sword minecraft:attack_speed 0 -2.4000000953674316 mainhand
+P minecraft:diamond_sword minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:sweeping_edge minecraft:unbreaking
+I minecraft:diamond_shovel damage 1561 enchantable 10 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:diamond_shovel minecraft:attack_damage 0 4.5 mainhand
+M minecraft:diamond_shovel minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:diamond_shovel minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:diamond_pickaxe damage 1561 enchantable 10 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:diamond_pickaxe minecraft:attack_damage 0 4.0 mainhand
+M minecraft:diamond_pickaxe minecraft:attack_speed 0 -2.799999952316284 mainhand
+P minecraft:diamond_pickaxe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:diamond_axe damage 1561 enchantable 10 tool weapon 2 disable_blocking 5.0 tool_damage 1 break_sound entity.item.break
+M minecraft:diamond_axe minecraft:attack_damage 0 8.0 mainhand
+M minecraft:diamond_axe minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:diamond_axe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:diamond_hoe damage 1561 enchantable 10 tool weapon 2 tool_damage 1 break_sound entity.item.break
+M minecraft:diamond_hoe minecraft:attack_damage 0 0.0 mainhand
+M minecraft:diamond_hoe minecraft:attack_speed 0 0.0 mainhand
+P minecraft:diamond_hoe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:netherite_sword damage 2031 enchantable 15 tool weapon 1 tool_damage 2 resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_sword minecraft:attack_damage 0 7.0 mainhand
+M minecraft:netherite_sword minecraft:attack_speed 0 -2.4000000953674316 mainhand
+P minecraft:netherite_sword minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:sweeping_edge minecraft:unbreaking
+I minecraft:netherite_shovel damage 2031 enchantable 15 tool weapon 2 tool_damage 1 resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_shovel minecraft:attack_damage 0 5.5 mainhand
+M minecraft:netherite_shovel minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:netherite_shovel minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:netherite_pickaxe damage 2031 enchantable 15 tool weapon 2 tool_damage 1 resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_pickaxe minecraft:attack_damage 0 5.0 mainhand
+M minecraft:netherite_pickaxe minecraft:attack_speed 0 -2.799999952316284 mainhand
+P minecraft:netherite_pickaxe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:netherite_axe damage 2031 enchantable 15 tool weapon 2 disable_blocking 5.0 tool_damage 1 resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_axe minecraft:attack_damage 0 9.0 mainhand
+M minecraft:netherite_axe minecraft:attack_speed 0 -3.0 mainhand
+P minecraft:netherite_axe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:netherite_hoe damage 2031 enchantable 15 tool weapon 2 tool_damage 1 resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_hoe minecraft:attack_damage 0 0.0 mainhand
+M minecraft:netherite_hoe minecraft:attack_speed 0 0.0 mainhand
+P minecraft:netherite_hoe minecraft:efficiency minecraft:silk_touch minecraft:unbreaking minecraft:fortune
+I minecraft:stick fuel 100 50 50 1.0 2.0 2.0
+I minecraft:mushroom_stew use 32 food eat,1,minecraft:bowl nutrition 6 7.2000003 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:wheat_seeds compost compostable/low
+I minecraft:wheat compost compostable/medium
+I minecraft:bread use 32 food eat,1,- nutrition 5 6.0 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/medium_high
+I minecraft:leather_helmet damage 55 enchantable 15 slot head asset 19 equip_sound item.armor.equip_leather swappable break_sound entity.item.break
+M minecraft:leather_helmet minecraft:armor 0 1.0 head
+M minecraft:leather_helmet minecraft:armor_toughness 0 0.0 head
+P minecraft:leather_helmet minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:respiration minecraft:aqua_affinity minecraft:unbreaking
+I minecraft:leather_chestplate damage 80 enchantable 15 slot chest asset 19 equip_sound item.armor.equip_leather swappable break_sound entity.item.break
+M minecraft:leather_chestplate minecraft:armor 0 3.0 chest
+M minecraft:leather_chestplate minecraft:armor_toughness 0 0.0 chest
+P minecraft:leather_chestplate minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:thorns minecraft:unbreaking
+I minecraft:leather_leggings damage 75 enchantable 15 slot legs asset 19 equip_sound item.armor.equip_leather swappable break_sound entity.item.break
+M minecraft:leather_leggings minecraft:armor 0 2.0 legs
+M minecraft:leather_leggings minecraft:armor_toughness 0 0.0 legs
+P minecraft:leather_leggings minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:unbreaking
+I minecraft:leather_boots damage 65 enchantable 15 slot feet asset 19 equip_sound item.armor.equip_leather swappable break_sound entity.item.break
+M minecraft:leather_boots minecraft:armor 0 1.0 feet
+M minecraft:leather_boots minecraft:armor_toughness 0 0.0 feet
+P minecraft:leather_boots minecraft:protection minecraft:fire_protection minecraft:feather_falling minecraft:blast_protection minecraft:projectile_protection minecraft:depth_strider minecraft:unbreaking
+I minecraft:copper_helmet damage 121 enchantable 8 slot head asset 8 equip_sound item.armor.equip_copper swappable break_sound entity.item.break
+M minecraft:copper_helmet minecraft:armor 0 2.0 head
+M minecraft:copper_helmet minecraft:armor_toughness 0 0.0 head
+P minecraft:copper_helmet minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:respiration minecraft:aqua_affinity minecraft:unbreaking
+I minecraft:copper_chestplate damage 176 enchantable 8 slot chest asset 8 equip_sound item.armor.equip_copper swappable break_sound entity.item.break
+M minecraft:copper_chestplate minecraft:armor 0 4.0 chest
+M minecraft:copper_chestplate minecraft:armor_toughness 0 0.0 chest
+P minecraft:copper_chestplate minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:thorns minecraft:unbreaking
+I minecraft:copper_leggings damage 165 enchantable 8 slot legs asset 8 equip_sound item.armor.equip_copper swappable break_sound entity.item.break
+M minecraft:copper_leggings minecraft:armor 0 3.0 legs
+M minecraft:copper_leggings minecraft:armor_toughness 0 0.0 legs
+P minecraft:copper_leggings minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:unbreaking
+I minecraft:copper_boots damage 143 enchantable 8 slot feet asset 8 equip_sound item.armor.equip_copper swappable break_sound entity.item.break
+M minecraft:copper_boots minecraft:armor 0 1.0 feet
+M minecraft:copper_boots minecraft:armor_toughness 0 0.0 feet
+P minecraft:copper_boots minecraft:protection minecraft:fire_protection minecraft:feather_falling minecraft:blast_protection minecraft:projectile_protection minecraft:depth_strider minecraft:unbreaking
+I minecraft:chainmail_helmet damage 165 enchantable 12 slot head asset 7 equip_sound item.armor.equip_chain swappable break_sound entity.item.break
+M minecraft:chainmail_helmet minecraft:armor 0 2.0 head
+M minecraft:chainmail_helmet minecraft:armor_toughness 0 0.0 head
+P minecraft:chainmail_helmet minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:respiration minecraft:aqua_affinity minecraft:unbreaking
+I minecraft:chainmail_chestplate damage 240 enchantable 12 slot chest asset 7 equip_sound item.armor.equip_chain swappable break_sound entity.item.break
+M minecraft:chainmail_chestplate minecraft:armor 0 5.0 chest
+M minecraft:chainmail_chestplate minecraft:armor_toughness 0 0.0 chest
+P minecraft:chainmail_chestplate minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:thorns minecraft:unbreaking
+I minecraft:chainmail_leggings damage 225 enchantable 12 slot legs asset 7 equip_sound item.armor.equip_chain swappable break_sound entity.item.break
+M minecraft:chainmail_leggings minecraft:armor 0 4.0 legs
+M minecraft:chainmail_leggings minecraft:armor_toughness 0 0.0 legs
+P minecraft:chainmail_leggings minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:unbreaking
+I minecraft:chainmail_boots damage 195 enchantable 12 slot feet asset 7 equip_sound item.armor.equip_chain swappable break_sound entity.item.break
+M minecraft:chainmail_boots minecraft:armor 0 1.0 feet
+M minecraft:chainmail_boots minecraft:armor_toughness 0 0.0 feet
+P minecraft:chainmail_boots minecraft:protection minecraft:fire_protection minecraft:feather_falling minecraft:blast_protection minecraft:projectile_protection minecraft:depth_strider minecraft:unbreaking
+I minecraft:iron_helmet damage 165 enchantable 9 slot head asset 18 equip_sound item.armor.equip_iron swappable break_sound entity.item.break
+M minecraft:iron_helmet minecraft:armor 0 2.0 head
+M minecraft:iron_helmet minecraft:armor_toughness 0 0.0 head
+P minecraft:iron_helmet minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:respiration minecraft:aqua_affinity minecraft:unbreaking
+I minecraft:iron_chestplate damage 240 enchantable 9 slot chest asset 18 equip_sound item.armor.equip_iron swappable break_sound entity.item.break
+M minecraft:iron_chestplate minecraft:armor 0 6.0 chest
+M minecraft:iron_chestplate minecraft:armor_toughness 0 0.0 chest
+P minecraft:iron_chestplate minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:thorns minecraft:unbreaking
+I minecraft:iron_leggings damage 225 enchantable 9 slot legs asset 18 equip_sound item.armor.equip_iron swappable break_sound entity.item.break
+M minecraft:iron_leggings minecraft:armor 0 5.0 legs
+M minecraft:iron_leggings minecraft:armor_toughness 0 0.0 legs
+P minecraft:iron_leggings minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:unbreaking
+I minecraft:iron_boots damage 195 enchantable 9 slot feet asset 18 equip_sound item.armor.equip_iron swappable break_sound entity.item.break
+M minecraft:iron_boots minecraft:armor 0 2.0 feet
+M minecraft:iron_boots minecraft:armor_toughness 0 0.0 feet
+P minecraft:iron_boots minecraft:protection minecraft:fire_protection minecraft:feather_falling minecraft:blast_protection minecraft:projectile_protection minecraft:depth_strider minecraft:unbreaking
+I minecraft:diamond_helmet damage 363 enchantable 10 slot head asset 11 equip_sound item.armor.equip_diamond swappable break_sound entity.item.break
+M minecraft:diamond_helmet minecraft:armor 0 3.0 head
+M minecraft:diamond_helmet minecraft:armor_toughness 0 2.0 head
+P minecraft:diamond_helmet minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:respiration minecraft:aqua_affinity minecraft:unbreaking
+I minecraft:diamond_chestplate damage 528 enchantable 10 slot chest asset 11 equip_sound item.armor.equip_diamond swappable break_sound entity.item.break
+M minecraft:diamond_chestplate minecraft:armor 0 8.0 chest
+M minecraft:diamond_chestplate minecraft:armor_toughness 0 2.0 chest
+P minecraft:diamond_chestplate minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:thorns minecraft:unbreaking
+I minecraft:diamond_leggings damage 495 enchantable 10 slot legs asset 11 equip_sound item.armor.equip_diamond swappable break_sound entity.item.break
+M minecraft:diamond_leggings minecraft:armor 0 6.0 legs
+M minecraft:diamond_leggings minecraft:armor_toughness 0 2.0 legs
+P minecraft:diamond_leggings minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:unbreaking
+I minecraft:diamond_boots damage 429 enchantable 10 slot feet asset 11 equip_sound item.armor.equip_diamond swappable break_sound entity.item.break
+M minecraft:diamond_boots minecraft:armor 0 3.0 feet
+M minecraft:diamond_boots minecraft:armor_toughness 0 2.0 feet
+P minecraft:diamond_boots minecraft:protection minecraft:fire_protection minecraft:feather_falling minecraft:blast_protection minecraft:projectile_protection minecraft:depth_strider minecraft:unbreaking
+I minecraft:golden_helmet damage 77 enchantable 25 slot head asset 13 equip_sound item.armor.equip_gold swappable break_sound entity.item.break
+M minecraft:golden_helmet minecraft:armor 0 2.0 head
+M minecraft:golden_helmet minecraft:armor_toughness 0 0.0 head
+P minecraft:golden_helmet minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:respiration minecraft:aqua_affinity minecraft:unbreaking
+I minecraft:golden_chestplate damage 112 enchantable 25 slot chest asset 13 equip_sound item.armor.equip_gold swappable break_sound entity.item.break
+M minecraft:golden_chestplate minecraft:armor 0 5.0 chest
+M minecraft:golden_chestplate minecraft:armor_toughness 0 0.0 chest
+P minecraft:golden_chestplate minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:thorns minecraft:unbreaking
+I minecraft:golden_leggings damage 105 enchantable 25 slot legs asset 13 equip_sound item.armor.equip_gold swappable break_sound entity.item.break
+M minecraft:golden_leggings minecraft:armor 0 3.0 legs
+M minecraft:golden_leggings minecraft:armor_toughness 0 0.0 legs
+P minecraft:golden_leggings minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:unbreaking
+I minecraft:golden_boots damage 91 enchantable 25 slot feet asset 13 equip_sound item.armor.equip_gold swappable break_sound entity.item.break
+M minecraft:golden_boots minecraft:armor 0 1.0 feet
+M minecraft:golden_boots minecraft:armor_toughness 0 0.0 feet
+P minecraft:golden_boots minecraft:protection minecraft:fire_protection minecraft:feather_falling minecraft:blast_protection minecraft:projectile_protection minecraft:depth_strider minecraft:unbreaking
+I minecraft:netherite_helmet damage 407 enchantable 15 slot head asset 28 equip_sound item.armor.equip_netherite swappable resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_helmet minecraft:armor 0 3.0 head
+M minecraft:netherite_helmet minecraft:armor_toughness 0 3.0 head
+M minecraft:netherite_helmet minecraft:knockback_resistance 0 0.10000000149011612 head
+P minecraft:netherite_helmet minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:respiration minecraft:aqua_affinity minecraft:unbreaking
+I minecraft:netherite_chestplate damage 592 enchantable 15 slot chest asset 28 equip_sound item.armor.equip_netherite swappable resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_chestplate minecraft:armor 0 8.0 chest
+M minecraft:netherite_chestplate minecraft:armor_toughness 0 3.0 chest
+M minecraft:netherite_chestplate minecraft:knockback_resistance 0 0.10000000149011612 chest
+P minecraft:netherite_chestplate minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:thorns minecraft:unbreaking
+I minecraft:netherite_leggings damage 555 enchantable 15 slot legs asset 28 equip_sound item.armor.equip_netherite swappable resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_leggings minecraft:armor 0 6.0 legs
+M minecraft:netherite_leggings minecraft:armor_toughness 0 3.0 legs
+M minecraft:netherite_leggings minecraft:knockback_resistance 0 0.10000000149011612 legs
+P minecraft:netherite_leggings minecraft:protection minecraft:fire_protection minecraft:blast_protection minecraft:projectile_protection minecraft:unbreaking
+I minecraft:netherite_boots damage 481 enchantable 15 slot feet asset 28 equip_sound item.armor.equip_netherite swappable resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_boots minecraft:armor 0 3.0 feet
+M minecraft:netherite_boots minecraft:armor_toughness 0 3.0 feet
+M minecraft:netherite_boots minecraft:knockback_resistance 0 0.10000000149011612 feet
+P minecraft:netherite_boots minecraft:protection minecraft:fire_protection minecraft:feather_falling minecraft:blast_protection minecraft:projectile_protection minecraft:depth_strider minecraft:unbreaking
+I minecraft:porkchop use 32 food eat,1,- nutrition 3 1.8000001 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:cooked_porkchop use 32 food eat,1,- nutrition 8 12.8 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:golden_apple use 32 food eat,1,- consume status:1.0:regeneration/100/1:absorption/2400/0 nutrition 4 9.6 1 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:enchanted_golden_apple use 32 food eat,1,- consume status:1.0:regeneration/400/1:resistance/6000/0:fire_resistance/6000/0:absorption/2400/3 nutrition 4 9.6 1 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:oak_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:spruce_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:birch_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:jungle_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:acacia_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:cherry_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:dark_oak_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:pale_oak_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:mangrove_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:poplar_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:bamboo_sign fuel 200 100 100 1.0 2.0 2.0
+I minecraft:oak_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:spruce_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:birch_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:jungle_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:acacia_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:cherry_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:dark_oak_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:pale_oak_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:mangrove_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:poplar_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:bamboo_hanging_sign fuel 800 400 400 1.0 2.0 2.0
+I minecraft:lava_bucket fuel 20000 10000 10000 1.0 2.0 2.0
+I minecraft:milk_bucket use 32 consumable drink,0,minecraft:bucket consume clear_all_effects consume_time 1.6 consume_sound entity.generic.drink
+I minecraft:pufferfish_bucket nutrition 1 0.2 0
+I minecraft:salmon_bucket nutrition 2 0.4 0
+I minecraft:cod_bucket nutrition 2 0.4 0
+I minecraft:tropical_fish_bucket nutrition 1 0.2 0
+I minecraft:dried_kelp_block fuel 4001 2000 2000 1.0 2.0 2.0 compost compostable/low_medium
+I minecraft:book enchantable 1
+I minecraft:bundle use 200
+I minecraft:white_bundle use 200
+I minecraft:orange_bundle use 200
+I minecraft:magenta_bundle use 200
+I minecraft:light_blue_bundle use 200
+I minecraft:yellow_bundle use 200
+I minecraft:lime_bundle use 200
+I minecraft:pink_bundle use 200
+I minecraft:gray_bundle use 200
+I minecraft:light_gray_bundle use 200
+I minecraft:cyan_bundle use 200
+I minecraft:purple_bundle use 200
+I minecraft:blue_bundle use 200
+I minecraft:brown_bundle use 200
+I minecraft:green_bundle use 200
+I minecraft:red_bundle use 200
+I minecraft:black_bundle use 200
+I minecraft:white_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:orange_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:magenta_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:light_blue_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:yellow_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:lime_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:pink_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:gray_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:light_gray_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:cyan_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:purple_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:blue_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:brown_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:green_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:red_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:black_cushion fuel 50 25 25 1.0 2.0 2.0
+I minecraft:fishing_rod damage 64 enchantable 1 break_sound entity.item.break fuel 300 150 150 1.0 2.0 2.0
+P minecraft:fishing_rod minecraft:unbreaking minecraft:luck_of_the_sea minecraft:lure
+I minecraft:spyglass use 1200
+I minecraft:cod use 32 food eat,1,- nutrition 2 0.4 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:salmon use 32 food eat,1,- nutrition 2 0.4 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:tropical_fish use 32 food eat,1,- nutrition 1 0.2 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:pufferfish use 32 food eat,1,- consume status:1.0:poison/1200/1:hunger/300/2:nausea/300/0 nutrition 1 0.2 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:cooked_cod use 32 food eat,1,- nutrition 5 6.0 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:cooked_salmon use 32 food eat,1,- nutrition 6 9.6 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:cocoa_beans compost compostable/medium
+I minecraft:cake compost compostable/always_add_one
+I minecraft:straw_bed compost compostable/medium_high
+I minecraft:cookie use 32 food eat,1,- nutrition 2 0.4 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/medium_high
+I minecraft:shears damage 238 tool tool_damage 1 break_sound entity.item.break
+I minecraft:melon_slice use 32 food eat,1,- nutrition 2 1.2 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/low_medium
+I minecraft:dried_kelp use 16 food eat,1,- nutrition 1 0.6 0 consume_time 0.8 consume_sound entity.generic.eat compost compostable/low
+I minecraft:pumpkin_seeds compost compostable/low
+I minecraft:melon_seeds compost compostable/low
+I minecraft:beef use 32 food eat,1,- nutrition 3 1.8000001 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:cooked_beef use 32 food eat,1,- nutrition 8 12.8 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:chicken use 32 food eat,1,- consume status:0.3:hunger/600/0 nutrition 2 1.2 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:cooked_chicken use 32 food eat,1,- nutrition 6 7.2000003 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:rotten_flesh use 32 food eat,1,- consume status:0.8:hunger/600/0 nutrition 4 0.8 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:ender_pearl cooldown 1.0
+I minecraft:blaze_rod fuel 2400 1200 1200 1.0 2.0 2.0
+I minecraft:nether_wart compost compostable/medium
+I minecraft:potion use 32 consumable drink,0,minecraft:glass_bottle consume_time 1.6 consume_sound entity.generic.drink
+I minecraft:spider_eye use 32 food eat,1,- consume status:1.0:poison/100/0 nutrition 2 3.2 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:wind_charge cooldown 0.5
+I minecraft:mace damage 500 enchantable 15 tool weapon 1 tool_damage 2 break_sound entity.item.break
+M minecraft:mace minecraft:attack_damage 0 5.0 mainhand
+M minecraft:mace minecraft:attack_speed 0 -3.4000000953674316 mainhand
+P minecraft:mace minecraft:unbreaking minecraft:density minecraft:breach
+I minecraft:carrot use 32 food eat,1,- nutrition 3 3.6000001 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/medium
+I minecraft:potato use 32 food eat,1,- nutrition 1 0.6 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/medium
+I minecraft:baked_potato use 32 food eat,1,- nutrition 5 6.0 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/medium_high
+I minecraft:poisonous_potato use 32 food eat,1,- consume status:0.6:poison/100/0 nutrition 2 1.2 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:golden_carrot use 32 food eat,1,- nutrition 6 14.400001 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:skeleton_skull slot head equip_sound item.armor.equip_generic
+M minecraft:skeleton_skull minecraft:waypoint_transmit_range 2 -1.0 head
+I minecraft:wither_skeleton_skull slot head equip_sound item.armor.equip_generic
+M minecraft:wither_skeleton_skull minecraft:waypoint_transmit_range 2 -1.0 head
+I minecraft:player_head slot head equip_sound item.armor.equip_generic
+M minecraft:player_head minecraft:waypoint_transmit_range 2 -1.0 head
+I minecraft:zombie_head slot head equip_sound item.armor.equip_generic
+M minecraft:zombie_head minecraft:waypoint_transmit_range 2 -1.0 head
+I minecraft:creeper_head slot head equip_sound item.armor.equip_generic
+M minecraft:creeper_head minecraft:waypoint_transmit_range 2 -1.0 head
+I minecraft:dragon_head slot head equip_sound item.armor.equip_generic
+M minecraft:dragon_head minecraft:waypoint_transmit_range 2 -1.0 head
+I minecraft:piglin_head slot head equip_sound item.armor.equip_generic
+M minecraft:piglin_head minecraft:waypoint_transmit_range 2 -1.0 head
+I minecraft:nether_star resists fireworks,explosion,player_explosion,bad_respawn_point
+I minecraft:pumpkin_pie use 32 food eat,1,- nutrition 8 4.8 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/always_add_one
+I minecraft:rabbit use 32 food eat,1,- nutrition 3 1.8000001 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:cooked_rabbit use 32 food eat,1,- nutrition 5 6.0 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:rabbit_stew use 32 food eat,1,minecraft:bowl nutrition 10 12.0 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:copper_horse_armor slot body asset 8 allowed horse,zombie_horse equip_sound entity.horse.armor no_hurt_damage swappable
+M minecraft:copper_horse_armor minecraft:armor 0 4.0 body
+M minecraft:copper_horse_armor minecraft:armor_toughness 0 0.0 body
+I minecraft:iron_horse_armor slot body asset 18 allowed horse,zombie_horse equip_sound entity.horse.armor no_hurt_damage swappable
+M minecraft:iron_horse_armor minecraft:armor 0 5.0 body
+M minecraft:iron_horse_armor minecraft:armor_toughness 0 0.0 body
+I minecraft:golden_horse_armor slot body asset 13 allowed horse,zombie_horse equip_sound entity.horse.armor no_hurt_damage swappable
+M minecraft:golden_horse_armor minecraft:armor 0 7.0 body
+M minecraft:golden_horse_armor minecraft:armor_toughness 0 0.0 body
+I minecraft:diamond_horse_armor slot body asset 11 allowed horse,zombie_horse equip_sound entity.horse.armor no_hurt_damage swappable
+M minecraft:diamond_horse_armor minecraft:armor 0 11.0 body
+M minecraft:diamond_horse_armor minecraft:armor_toughness 0 2.0 body
+I minecraft:netherite_horse_armor slot body asset 28 allowed horse,zombie_horse equip_sound entity.horse.armor no_hurt_damage swappable resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball
+M minecraft:netherite_horse_armor minecraft:armor 0 19.0 body
+M minecraft:netherite_horse_armor minecraft:armor_toughness 0 3.0 body
+M minecraft:netherite_horse_armor minecraft:knockback_resistance 0 0.10000000149011612 body
+I minecraft:leather_horse_armor slot body asset 19 allowed horse,zombie_horse equip_sound entity.horse.armor no_hurt_damage swappable
+M minecraft:leather_horse_armor minecraft:armor 0 3.0 body
+M minecraft:leather_horse_armor minecraft:armor_toughness 0 0.0 body
+I minecraft:mutton use 32 food eat,1,- nutrition 2 1.2 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:cooked_mutton use 32 food eat,1,- nutrition 6 9.6 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:white_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:orange_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:magenta_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:light_blue_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:yellow_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:lime_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:pink_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:gray_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:light_gray_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cyan_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:purple_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:blue_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:brown_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:green_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:red_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:black_banner fuel 300 150 150 1.0 2.0 2.0
+I minecraft:chorus_fruit use 32 cooldown 1.0 food eat,1,- consume teleport_randomly:16.0:1 nutrition 4 2.4 1 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:torchflower_seeds compost compostable/low
+I minecraft:pitcher_pod compost compostable/low
+I minecraft:beetroot use 32 food eat,1,- nutrition 1 1.2 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/medium
+I minecraft:beetroot_seeds compost compostable/low
+I minecraft:beetroot_soup use 32 food eat,1,minecraft:bowl nutrition 6 7.2000003 0 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:shield damage 336 slot offhand use 72000 blocks 0.25 1.0 3.0 1.0 1.0 bypasses_shield item.shield.block item.shield.break 1 90.0 - 0.0 1.0 equip_sound item.armor.equip_generic break_sound item.shield.break
+I minecraft:wooden_spear damage 59 enchantable 15 use 72000 damage_type minecraft:spear reach 1.0 2.25 margin 0.125 kinetic 10 15 100 14.0 0.0 200 5.1 0.0 300 0.0 4.6 0.7 kinetic_feel 0.38 item.spear_wood.use item.spear_wood.hit piercing 1 0 item.spear_wood.attack item.spear_wood.hit min_charge 1.0 reach_player 2.0 4.5 2.0 6.5 use_effects 1 0 1.0 attack_swing 2 13 weapon 1 break_sound entity.item.break fuel 200 100 100 1.0 2.0 2.0
+M minecraft:wooden_spear minecraft:attack_damage 0 0.0 mainhand
+M minecraft:wooden_spear minecraft:attack_speed 0 -2.4615384340286255 mainhand
+P minecraft:wooden_spear minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:unbreaking minecraft:lunge
+I minecraft:stone_spear damage 131 enchantable 5 use 72000 damage_type minecraft:spear reach 1.0 2.25 margin 0.125 kinetic 10 14 90 13.0 0.0 180 5.1 0.0 275 0.0 4.6 0.82 kinetic_feel 0.38 item.spear.use item.spear.hit piercing 1 0 item.spear.attack item.spear.hit min_charge 1.0 reach_player 2.0 4.5 2.0 6.5 use_effects 1 0 1.0 attack_swing 2 15 weapon 1 break_sound entity.item.break
+M minecraft:stone_spear minecraft:attack_damage 0 1.0 mainhand
+M minecraft:stone_spear minecraft:attack_speed 0 -2.666666626930237 mainhand
+P minecraft:stone_spear minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:unbreaking minecraft:lunge
+I minecraft:copper_spear damage 190 enchantable 13 use 72000 damage_type minecraft:spear reach 1.0 2.25 margin 0.125 kinetic 10 13 80 12.0 0.0 165 5.1 0.0 250 0.0 4.6 0.82 kinetic_feel 0.38 item.spear.use item.spear.hit piercing 1 0 item.spear.attack item.spear.hit min_charge 1.0 reach_player 2.0 4.5 2.0 6.5 use_effects 1 0 1.0 attack_swing 2 17 weapon 1 break_sound entity.item.break
+M minecraft:copper_spear minecraft:attack_damage 0 1.0 mainhand
+M minecraft:copper_spear minecraft:attack_speed 0 -2.8235294818878174 mainhand
+P minecraft:copper_spear minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:unbreaking minecraft:lunge
+I minecraft:iron_spear damage 250 enchantable 14 use 72000 damage_type minecraft:spear reach 1.0 2.25 margin 0.125 kinetic 10 12 50 11.0 0.0 135 5.1 0.0 225 0.0 4.6 0.95 kinetic_feel 0.38 item.spear.use item.spear.hit piercing 1 0 item.spear.attack item.spear.hit min_charge 1.0 reach_player 2.0 4.5 2.0 6.5 use_effects 1 0 1.0 attack_swing 2 19 weapon 1 break_sound entity.item.break
+M minecraft:iron_spear minecraft:attack_damage 0 2.0 mainhand
+M minecraft:iron_spear minecraft:attack_speed 0 -2.9473683834075928 mainhand
+P minecraft:iron_spear minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:unbreaking minecraft:lunge
+I minecraft:golden_spear damage 32 enchantable 22 use 72000 damage_type minecraft:spear reach 1.0 2.25 margin 0.125 kinetic 10 14 70 13.0 0.0 170 5.1 0.0 275 0.0 4.6 0.7 kinetic_feel 0.38 item.spear.use item.spear.hit piercing 1 0 item.spear.attack item.spear.hit min_charge 1.0 reach_player 2.0 4.5 2.0 6.5 use_effects 1 0 1.0 attack_swing 2 19 weapon 1 break_sound entity.item.break
+M minecraft:golden_spear minecraft:attack_damage 0 0.0 mainhand
+M minecraft:golden_spear minecraft:attack_speed 0 -2.9473683834075928 mainhand
+P minecraft:golden_spear minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:unbreaking minecraft:lunge
+I minecraft:diamond_spear damage 1561 enchantable 10 use 72000 damage_type minecraft:spear reach 1.0 2.25 margin 0.125 kinetic 10 10 60 10.0 0.0 130 5.1 0.0 200 0.0 4.6 1.075 kinetic_feel 0.38 item.spear.use item.spear.hit piercing 1 0 item.spear.attack item.spear.hit min_charge 1.0 reach_player 2.0 4.5 2.0 6.5 use_effects 1 0 1.0 attack_swing 2 21 weapon 1 break_sound entity.item.break
+M minecraft:diamond_spear minecraft:attack_damage 0 3.0 mainhand
+M minecraft:diamond_spear minecraft:attack_speed 0 -3.0476189851760864 mainhand
+P minecraft:diamond_spear minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:unbreaking minecraft:lunge
+I minecraft:netherite_spear damage 2031 enchantable 15 use 72000 damage_type minecraft:spear reach 1.0 2.25 margin 0.125 kinetic 10 8 50 9.0 0.0 110 5.1 0.0 175 0.0 4.6 1.2 kinetic_feel 0.38 item.spear.use item.spear.hit piercing 1 0 item.spear.attack item.spear.hit min_charge 1.0 reach_player 2.0 4.5 2.0 6.5 use_effects 1 0 1.0 attack_swing 2 23 weapon 1 resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball break_sound entity.item.break
+M minecraft:netherite_spear minecraft:attack_damage 0 4.0 mainhand
+M minecraft:netherite_spear minecraft:attack_speed 0 -3.13043475151062 mainhand
+P minecraft:netherite_spear minecraft:sharpness minecraft:smite minecraft:bane_of_arthropods minecraft:knockback minecraft:fire_aspect minecraft:looting minecraft:unbreaking minecraft:lunge
+I minecraft:trident damage 250 enchantable 1 use 72000 tool weapon 1 tool_damage 2 break_sound entity.item.break
+M minecraft:trident minecraft:attack_damage 0 8.0 mainhand
+M minecraft:trident minecraft:attack_speed 0 -2.9000000953674316 mainhand
+P minecraft:trident minecraft:unbreaking minecraft:loyalty minecraft:impaling minecraft:riptide minecraft:channeling
+I minecraft:iron_nautilus_armor slot body asset 18 allowed nautilus,zombie_nautilus equip_sound item.armor.equip_nautilus no_hurt_damage swappable equip_on_interact
+M minecraft:iron_nautilus_armor minecraft:armor 0 5.0 body
+M minecraft:iron_nautilus_armor minecraft:armor_toughness 0 0.0 body
+I minecraft:golden_nautilus_armor slot body asset 13 allowed nautilus,zombie_nautilus equip_sound item.armor.equip_nautilus no_hurt_damage swappable equip_on_interact
+M minecraft:golden_nautilus_armor minecraft:armor 0 7.0 body
+M minecraft:golden_nautilus_armor minecraft:armor_toughness 0 0.0 body
+I minecraft:diamond_nautilus_armor slot body asset 11 allowed nautilus,zombie_nautilus equip_sound item.armor.equip_nautilus no_hurt_damage swappable equip_on_interact
+M minecraft:diamond_nautilus_armor minecraft:armor 0 11.0 body
+M minecraft:diamond_nautilus_armor minecraft:armor_toughness 0 2.0 body
+I minecraft:netherite_nautilus_armor slot body asset 28 allowed nautilus,zombie_nautilus equip_sound item.armor.equip_nautilus no_hurt_damage swappable equip_on_interact resists in_fire,campfire,on_fire,lava,hot_floor,sulfur_cube_hot,unattributed_fireball,fireball
+M minecraft:netherite_nautilus_armor minecraft:armor 0 19.0 body
+M minecraft:netherite_nautilus_armor minecraft:armor_toughness 0 3.0 body
+M minecraft:netherite_nautilus_armor minecraft:knockback_resistance 0 0.10000000149011612 body
+I minecraft:copper_nautilus_armor slot body asset 8 allowed nautilus,zombie_nautilus equip_sound item.armor.equip_nautilus no_hurt_damage swappable equip_on_interact
+M minecraft:copper_nautilus_armor minecraft:armor 0 4.0 body
+M minecraft:copper_nautilus_armor minecraft:armor_toughness 0 0.0 body
+I minecraft:crossbow damage 465 enchantable 1 use 72000 release 1 projectile_range 8 break_sound entity.item.break fuel 300 150 150 1.0 2.0 2.0
+P minecraft:crossbow minecraft:unbreaking minecraft:multishot minecraft:quick_charge minecraft:piercing
+I minecraft:suspicious_stew use 32 food eat,1,minecraft:bowl nutrition 6 7.2000003 1 consume_time 1.6 consume_sound entity.generic.eat
+I minecraft:loom fuel 300 150 150 1.0 2.0 2.0
+I minecraft:goat_horn use 140
+I minecraft:composter fuel 300 150 150 1.0 2.0 2.0
+I minecraft:barrel fuel 300 150 150 1.0 2.0 2.0
+I minecraft:cartography_table fuel 300 150 150 1.0 2.0 2.0
+I minecraft:fletching_table fuel 300 150 150 1.0 2.0 2.0
+I minecraft:smithing_table fuel 300 150 150 1.0 2.0 2.0
+I minecraft:sweet_berries use 32 food eat,1,- nutrition 2 0.4 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/low
+I minecraft:glow_berries use 32 food eat,1,- nutrition 2 0.4 0 consume_time 1.6 consume_sound entity.generic.eat compost compostable/low
+I minecraft:shroomlight compost compostable/medium
+I minecraft:honey_bottle use 40 food drink,0,minecraft:glass_bottle consume remove_effects:poison nutrition 6 1.2 1 consume_time 2.0 consume_sound item.honey_bottle.drink
+I minecraft:brush damage 64 use 200 break_sound entity.item.break
+I minecraft:ominous_bottle use 32 consumable drink,0,- consume play_sound:item.ominous_bottle.dispose consume_time 1.6 consume_sound entity.generic.drink ominous 0

@@ -1,0 +1,271 @@
+// MIMIC ENGINE's launcher, the mod's whole Java half: the program embedded in this jar is written out under the game directory -
+// <gameDir>/mimic-engine/bin/, the one folder of ours, each file checked against the jar's manifest by size and SHA-256 and written again
+// where it differs (a new version refreshes the files it changed, in the same folder: nothing piles up) - and started with the game's own
+// paths (the jar, the asset store, the game directory, the player's name), then waited for:
+//   exit 0  the window was closed: the JVM ends, and the launcher comes back;
+//   exit 2  "Title screen": run() returns, and vanilla starts in its own window;
+//   else    a failure of ours (or the exe missing, or not writable): a message box naming it, then a failure exit.
+// Its files' copies and the exe's start are tried as the program's own save writes are (ten tries, waits between): a scanner holding the
+// exe just written refuses its start a moment, and a launch must not fail for that. A file another running copy of the program holds (an
+// older version's exe still open from another game) is refused all ten times: then the plain failure says so.
+// Never vanilla on a failure of ours: an error is shown, not hidden.
+// THE ONE PLATFORM: the program is 64-bit Windows' (x64); on any other system platform() says so and vanilla starts.
+// Testable without Fabric: main(--game-dir DIR --jar JAR --assets DIR --asset-index ID --version V [--username NAME] [--test MODE])
+// runs the same code with the paths given; -Dmimic.engine.test=MODE (or --test) - title-shot=PATH makes the exe draw its title screen
+// hidden to PATH and exit, args=FLAGS starts it with its own flags, os=NAME/ARCH pretends another system - and the JVM ends whatever
+// happens, never vanilla: the end-to-end check (tools/mod_test.py).
+package mimicengine;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public final class Launch {
+    public static final String MOD_ID = "mimic-engine";
+    public static final String EXE = "MimicEngine.exe";
+    static final String RESOURCE_ROOT = "/mimic-engine/bin/";   // the embedded files, under this path in the jar
+    static final String MANIFEST = "files.txt";                 // "SHA256 SIZE PATH" a line, as the program's export writes it
+    static final String STAMP = "version.txt";                  // the version the folder was last written for
+    static final int EXIT_VANILLA = 2;
+
+    /** The game's paths, from Fabric Loader or the command line. */
+    public record Paths(Path gameDir, Path gameJar, Path assetsDir, String assetIndex, String username, String version) {}
+
+    private Launch() {}
+
+    /** THE ONE PLATFORM: true on 64-bit Windows (x64), the program's system. On any other the player is told - the log always, a message
+     *  box where there is a screen - and false: the caller returns and vanilla starts. The test mode os=NAME/ARCH pretends that system,
+     *  says it in the log alone (a test shows no window) and ends the JVM, so no vanilla window opens from a test either. */
+    public static boolean platform(String testMode) {
+        String os = System.getProperty("os.name", ""), arch = System.getProperty("os.arch", "");
+        boolean test = testMode != null && testMode.startsWith("os=");
+        if (test) {
+            String[] pretend = testMode.substring("os=".length()).split("/", 2);
+            os = pretend[0];
+            arch = pretend.length > 1 ? pretend[1] : arch;
+            log("the test's system: " + os + " (" + arch + "), pretended");
+        }
+        boolean ok = os.toLowerCase(Locale.ROOT).startsWith("windows") && (arch.equals("amd64") || arch.equals("x86_64"));
+        if (!ok) {
+            String message = "Mimic Engine runs on 64-bit Windows only (this computer is " + os + ", " + arch + ").\nThe normal game will start.";
+            log(message.replace("\n", " "));
+            if (!test) show(message, false);
+        }
+        if (test) {
+            log("the platform check's test: " + (ok ? "supported" : "not supported, vanilla would start") + "; the JVM ends here");
+            System.exit(0);
+        }
+        return ok;
+    }
+
+    /** The whole run. Returns only when vanilla should start; otherwise the JVM ends here. */
+    public static void run(Paths p, String testMode) {
+        try {
+            log("version " + p.version() + ", game directory " + p.gameDir() + ", jar " + p.gameJar() + ", assets " + p.assetsDir() + " index "
+                + p.assetIndex());
+            Path bin = p.gameDir().resolve(MOD_ID).resolve("bin");
+            extract(bin, p.version());
+            List<String> command = new ArrayList<>();
+            command.add(bin.resolve(EXE).toString());
+            command.add("--from-mod");
+            command.add("--jar");
+            command.add(p.gameJar().toString());
+            command.add("--assets");
+            command.add(p.assetsDir().toString());
+            command.add("--asset-index");
+            command.add(p.assetIndex());
+            command.add("--game-dir");
+            command.add(p.gameDir().toString());
+            if (p.username() != null && !p.username().isEmpty()) {
+                command.add("--username");
+                command.add(p.username());
+            }
+            boolean test = testMode != null && !testMode.isEmpty();
+            if (test) {
+                if (testMode.startsWith("title-shot=")) {
+                    command.add("--title-shot");
+                    command.add(testMode.substring("title-shot=".length()));
+                } else if (testMode.startsWith("args=")) {
+                    // the exe's own flags, as given (a hidden bench or test started the way the mod starts the exe)
+                    for (String arg : testMode.substring("args=".length()).trim().split("\\s+")) {
+                        if (!arg.isEmpty()) command.add(arg);
+                    }
+                } else {
+                    fail("an unknown test mode: " + testMode);
+                }
+            }
+            log("starting " + String.join(" ", command));
+            ProcessBuilder builder = new ProcessBuilder(command);
+            builder.directory(bin.toFile());
+            builder.inheritIO();
+            long t0 = System.nanoTime();
+            Process process = retried("the start of " + EXE, builder::start);   // (a scanner still reading the exe just written refuses its start a moment)
+            int code = process.waitFor();
+            log("the exe ended with exit code " + code + " after " + (System.nanoTime() - t0) / 1_000_000_000L + " s");
+            if (test) {
+                // the check's run ends here whatever happened: vanilla must never open a window from a test
+                System.exit(code == 0 ? 0 : 1);
+            }
+            if (code == 0) {
+                System.exit(0);
+            } else if (code == EXIT_VANILLA) {
+                log("Title screen: on into vanilla");
+                return;
+            } else {
+                fail("Mimic Engine ended with exit code " + code + ".\nIts output is in the game's log; its folder is\n" + bin);
+            }
+        } catch (Throwable t) {
+            fail("Mimic Engine could not start:\n" + t + "\n(the game's log has the details)");
+        }
+    }
+
+    /** The embedded files written out under bin where any differs from the jar's, each checked by size and SHA-256; the stamp names the
+     *  version written last. */
+    static void extract(Path bin, String version) throws Exception {
+        String manifest = readResource(RESOURCE_ROOT + MANIFEST);
+        if (manifest == null) throw new IOException("the mod jar has no " + RESOURCE_ROOT + MANIFEST + ": not built by tools/build.py");
+        int written = 0, checked = 0;
+        for (String line : manifest.split("\n")) {
+            line = line.trim();
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            String[] f = line.split(" ", 3);
+            if (f.length != 3) throw new IOException("a bad manifest line: " + line);
+            String sha = f[0], rel = f[2];
+            long size = Long.parseLong(f[1]);
+            Path target = bin.resolve(rel);
+            // (a file already there is kept only when its size AND its SHA-256 match the jar's - so a jar of another version, or of the same
+            // version with other files, refreshes exactly the files that changed; the hash of the whole set is some 30 MB, well under a tenth
+            // of a second)
+            if (Files.isRegularFile(target) && Files.size(target) == size && sha256(target).equalsIgnoreCase(sha)) {
+                ++checked;
+                continue;
+            }
+            Files.createDirectories(target.getParent());
+            if (Launch.class.getResource(RESOURCE_ROOT + rel) == null) throw new IllegalStateException("the mod jar lacks " + RESOURCE_ROOT + rel);
+            // (the copy over a file the system holds - a scanner reading the exe written before, the exe still running from another launch -
+            // tried as the program's save writes are: retried below, a fresh read of the jar's file each try)
+            retried("the copy of " + rel, () -> {
+                try (InputStream in = Launch.class.getResourceAsStream(RESOURCE_ROOT + rel)) {
+                    Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+                }
+                return null;
+            });
+            if (Files.size(target) != size) throw new IOException(rel + " was written " + Files.size(target) + " bytes, not " + size);
+            String got = sha256(target);
+            if (!got.equalsIgnoreCase(sha)) throw new IOException(rel + " was written with SHA-256 " + got + ", not " + sha);
+            ++written;
+        }
+        if (!Files.isRegularFile(bin.resolve(EXE))) throw new IOException("the manifest names no " + EXE);
+        Files.createDirectories(bin);
+        Files.writeString(bin.resolve(STAMP), version + "\n");
+        log("the program at " + bin + ": " + written + " files written, " + checked + " already there");
+    }
+
+    /** A step the outside world may refuse. */
+    interface Step<T> {
+        T run() throws IOException;
+    }
+
+    /** A STEP THE OUTSIDE WORLD MAY REFUSE FOR A MOMENT: tried as the program's own save writes are (ten tries, the count of the game's
+     *  Util.safeReplaceFile - and the wait between them 10, 20, 40, 80, 160 then 200 ms, some 1.1 s in all, as a scanner's hold on a file
+     *  just written lasts tens to hundreds of milliseconds). A try past the first said in the log; the last refusal thrown where none took
+     *  (the caller's plain failure, its box). An IOException alone is a refusal: anything else is ours, thrown at once. */
+    static <T> T retried(String what, Step<T> step) throws IOException, InterruptedException {
+        IOException first = null, last = null;
+        long waitMs = 10;
+        for (int attempt = 1; attempt <= 10; ++attempt) {
+            try {
+                T result = step.run();
+                if (attempt > 1) log(what + ": done at its try " + attempt + " (the first refused: " + first + ")");
+                return result;
+            } catch (IOException e) {
+                if (first == null) first = e;
+                last = e;
+                if (attempt == 10) break;
+                Thread.sleep(waitMs);
+                waitMs = Math.min(waitMs * 2, 200);
+            }
+        }
+        log(what + ": refused ten times, the last: " + last);
+        throw last;
+    }
+
+    static String sha256(Path file) throws Exception {
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        try (InputStream in = Files.newInputStream(file)) {
+            byte[] buffer = new byte[1 << 16];
+            for (int n; (n = in.read(buffer)) > 0;) digest.update(buffer, 0, n);
+        }
+        StringBuilder hex = new StringBuilder();
+        for (byte b : digest.digest()) hex.append(String.format("%02x", b));
+        return hex.toString();
+    }
+
+    static String readResource(String path) throws IOException {
+        try (InputStream in = Launch.class.getResourceAsStream(path)) {
+            return in == null ? null : new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
+    /** The launch arguments' value after `key`, or null. */
+    public static String argument(String[] args, String key) {
+        for (int i = 0; i + 1 < args.length; ++i)
+            if (args[i].equals(key)) return args[i + 1];
+        return null;
+    }
+
+    static void log(String message) {
+        System.out.println("[Mimic Engine] " + message);
+        System.out.flush();
+    }
+
+    /** A message where the player sees it: a message box when there is a screen. On macOS through its own alert (osascript): Swing there
+     *  needs the main thread, which the game's -XstartOnFirstThread holds, and would wait for ever. The caller has logged it already. */
+    static void show(String message, boolean error) {
+        try {
+            if (System.getProperty("os.name", "").toLowerCase(Locale.ROOT).startsWith("mac")) {
+                String text = message.replace("\\", "\\\\").replace("\"", "\\\"");
+                new ProcessBuilder("osascript", "-e", "display alert \"Mimic Engine\" message \"" + text + "\" as " + (error ? "critical" : "warning"))
+                    .inheritIO().start().waitFor();
+            } else if (!java.awt.GraphicsEnvironment.isHeadless()) {
+                javax.swing.JOptionPane.showMessageDialog(null, message, "Mimic Engine",
+                                                          error ? javax.swing.JOptionPane.ERROR_MESSAGE : javax.swing.JOptionPane.WARNING_MESSAGE);
+            }
+        } catch (Throwable ignored) {
+            // (no window system: the log has it)
+        }
+    }
+
+    /** A failure of ours: said plainly (a message box when there is a screen), then a failure exit. Never returns. */
+    public static void fail(String message) {
+        System.err.println("[Mimic Engine] FAULT: " + message.replace("\n", "\n    "));
+        System.err.flush();
+        show(message, true);
+        System.exit(1);
+    }
+
+    /** The command-line entry for the check: the same run with the paths given, without Fabric. */
+    public static void main(String[] args) {
+        String gameDir = argument(args, "--game-dir"), jar = argument(args, "--jar"), assets = argument(args, "--assets");
+        String index = argument(args, "--asset-index"), username = argument(args, "--username"), test = argument(args, "--test");
+        String version = argument(args, "--version");
+        if (test == null) test = System.getProperty("mimic.engine.test");
+        if (!platform(test)) {
+            System.out.println("[Mimic Engine] (would start vanilla now)");
+            return;
+        }
+        if (gameDir == null || jar == null || assets == null || index == null || version == null) {
+            System.err.println("usage: Launch --game-dir DIR --jar JAR --assets DIR --asset-index ID --version V [--username NAME] [--test MODE]");
+            System.exit(2);
+        }
+        run(new Paths(Path.of(gameDir), Path.of(jar), Path.of(assets), index, username == null ? "" : username, version), test);
+        System.out.println("[Mimic Engine] (would start vanilla now)");
+    }
+}

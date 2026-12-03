@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "mimic-engine",
+  "version": "${version}",
+  "name": "Mimic Engine",
+  "description": "Minecraft's world, drawn by a native engine. The title screen is ours: Singleplayer plays our world; Title screen starts vanilla.",
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "preLaunch": ["mimicengine.PreLaunch"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "26.3"
+  }
+}
