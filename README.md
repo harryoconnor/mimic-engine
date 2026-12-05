@@ -9,6 +9,7 @@ Engine starts in its place: its own program runs the world, draws it and plays i
 - **A graphics card with OpenGL 4.6**, and a processor with AVX2 (most made since 2015).
 - **Minecraft: Java Edition 26.3** with **Fabric Loader** 0.16 or later. Mimic Engine reads the game's own files from your install, so
   you need to own the game.
+- **A Minecraft account that owns Java Edition**, signed in to your launcher (see "Your account" below).
 
 ## Install
 
@@ -19,12 +20,29 @@ Engine starts in its place: its own program runs the world, draws it and plays i
 ## How it starts
 
 When the game launches, Mimic Engine shows its own title screen in place of vanilla's. Singleplayer and Multiplayer play in Mimic Engine.
-The **Title screen** button closes Mimic Engine and starts the normal game, as it would start without the mod. Closing Mimic Engine's window
-ends the game.
+The **V** button (Vanilla Minecraft, in the row of small buttons) closes Mimic Engine and starts the normal game, as it would start without
+the mod. Closing Mimic Engine's window ends the game.
 
 Everything Mimic Engine keeps is in one folder, `mimic-engine` in your game directory: the program (`mimic-engine/bin`, written out of the
 jar and refreshed when a new version needs it), your worlds, its options and your skins. It reads the game's options once, the first time,
 and never writes to the game's own saves or options.
+
+## Your account
+
+Mimic Engine plays with the account your launcher signed in. There is no separate login: the launcher's session is handed to the program (never
+written to a log or a command line), and the program checks it with Mojang's own services while the title screen shows:
+
+- **Ownership**: the account must own Minecraft: Java Edition (or have it through Game Pass). If it doesn't, or the launcher's sign-in isn't
+  accepted, the title screen says what's wrong when you press Singleplayer, Multiplayer or Minigames. The V button still starts the normal game.
+- **Your skin**: your account's skin and model (Classic or Slim) are worn automatically: in your hand, in third person, and for other players.
+  Change it the usual way, in the launcher; Mimic Engine picks it up the next time it starts.
+- **Offline play**: the first check needs the internet. After that Mimic Engine remembers your account on this computer and plays offline
+  too, like the launcher's offline mode. With internet, the check runs again in the background at each launch, so you never wait for it.
+- **Account settings**: if your Microsoft account doesn't allow multiplayer (family settings) or is banned from multiplayer, the Multiplayer
+  button is greyed out, as in the normal game.
+
+Mimic Engine contacts only Mojang's services (api.minecraftservices.com, textures.minecraft.net), the same ones the game uses. What it
+remembers is in `mimic-engine/account`.
 
 ## Multiplayer
 

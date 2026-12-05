@@ -1,7 +1,8 @@
 // MIMIC ENGINE's launcher, the mod's whole Java half: the program embedded in this jar is written out under the game directory -
 // <gameDir>/mimic-engine/bin/, the one folder of ours, each file checked against the jar's manifest by size and SHA-256 and written again
 // where it differs (a new version refreshes the files it changed, in the same folder: nothing piles up) - and started with the game's own
-// paths (the jar, the asset store, the game directory, the player's name), then waited for:
+// paths (the jar, the asset store, the game directory, the player's name and profile id) and the launcher's session (its access token in the
+// program's environment, never on a command line or in a log: the program checks the account with Mojang's services), then waited for:
 //   exit 0  the window was closed: the JVM ends, and the launcher comes back;
 //   exit 2  "Title screen": run() returns, and vanilla starts in its own window;
 //   else    a failure of ours (or the exe missing, or not writable): a message box naming it, then a failure exit.
@@ -35,8 +36,10 @@ public final class Launch {
     static final String STAMP = "version.txt";                  // the version the folder was last written for
     static final int EXIT_VANILLA = 2;
 
-    /** The game's paths, from Fabric Loader or the command line. */
-    public record Paths(Path gameDir, Path gameJar, Path assetsDir, String assetIndex, String username, String version) {}
+    static final String TOKEN_ENV = "MIMIC_ENGINE_ACCESS_TOKEN";   // THE ACCOUNT's token, the program's environment alone
+
+    /** The game's paths and the profile's name and id, from Fabric Loader or the command line (never the access token: a record says all it holds). */
+    public record Paths(Path gameDir, Path gameJar, Path assetsDir, String assetIndex, String username, String uuid, String version) {}
 
     private Launch() {}
 
@@ -65,8 +68,9 @@ public final class Launch {
         return ok;
     }
 
-    /** The whole run. Returns only when vanilla should start; otherwise the JVM ends here. */
-    public static void run(Paths p, String testMode) {
+    /** The whole run. Returns only when vanilla should start; otherwise the JVM ends here. `accessToken` the launcher's (null: none - the program
+     *  then refuses play, and says why). */
+    public static void run(Paths p, String accessToken, String testMode) {
         try {
             log("version " + p.version() + ", game directory " + p.gameDir() + ", jar " + p.gameJar() + ", assets " + p.assetsDir() + " index "
                 + p.assetIndex());
@@ -87,6 +91,10 @@ public final class Launch {
                 command.add("--username");
                 command.add(p.username());
             }
+            if (p.uuid() != null && !p.uuid().isEmpty()) {
+                command.add("--uuid");
+                command.add(p.uuid());
+            }
             boolean test = testMode != null && !testMode.isEmpty();
             if (test) {
                 if (testMode.startsWith("title-shot=")) {
@@ -105,6 +113,11 @@ public final class Launch {
             ProcessBuilder builder = new ProcessBuilder(command);
             builder.directory(bin.toFile());
             builder.inheritIO();
+            // THE ACCOUNT: the token in the program's environment (it reads it and clears it), never on the command line logged above
+            builder.environment().remove(TOKEN_ENV);
+            if (accessToken != null && !accessToken.isEmpty()) builder.environment().put(TOKEN_ENV, accessToken);
+            log(accessToken != null && !accessToken.isEmpty() ? "the launcher's session handed over (its token in the environment)"
+                                                              : "no session from the launcher: the program will say an account is needed");
             long t0 = System.nanoTime();
             Process process = retried("the start of " + EXE, builder::start);   // (a scanner still reading the exe just written refuses its start a moment)
             int code = process.waitFor();
@@ -255,17 +268,19 @@ public final class Launch {
     public static void main(String[] args) {
         String gameDir = argument(args, "--game-dir"), jar = argument(args, "--jar"), assets = argument(args, "--assets");
         String index = argument(args, "--asset-index"), username = argument(args, "--username"), test = argument(args, "--test");
-        String version = argument(args, "--version");
+        String version = argument(args, "--version"), uuid = argument(args, "--uuid");
         if (test == null) test = System.getProperty("mimic.engine.test");
         if (!platform(test)) {
             System.out.println("[Mimic Engine] (would start vanilla now)");
             return;
         }
         if (gameDir == null || jar == null || assets == null || index == null || version == null) {
-            System.err.println("usage: Launch --game-dir DIR --jar JAR --assets DIR --asset-index ID --version V [--username NAME] [--test MODE]");
+            System.err.println("usage: Launch --game-dir DIR --jar JAR --assets DIR --asset-index ID --version V [--username NAME] [--uuid ID] [--test MODE]"
+                               + " (the access token, where one is wanted, in the environment's " + TOKEN_ENV + ")");
             System.exit(2);
         }
-        run(new Paths(Path.of(gameDir), Path.of(jar), Path.of(assets), index, username == null ? "" : username, version), test);
+        run(new Paths(Path.of(gameDir), Path.of(jar), Path.of(assets), index, username == null ? "" : username, uuid == null ? "" : uuid, version),
+            System.getenv(TOKEN_ENV), test);
         System.out.println("[Mimic Engine] (would start vanilla now)");
     }
 }

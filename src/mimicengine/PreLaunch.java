@@ -18,13 +18,18 @@ public final class PreLaunch implements PreLaunchEntrypoint {
         String test = System.getProperty("mimic.engine.test");
         if (!Launch.platform(test)) return;   // (not 64-bit Windows: said, and on into vanilla)
         Launch.Paths paths;
+        String token;
         try {
-            paths = fromLoader(FabricLoader.getInstance());
+            FabricLoader loader = FabricLoader.getInstance();
+            paths = fromLoader(loader);
+            // THE ACCOUNT: the launcher's access token for the signed-in profile - handed to the program through its environment alone, never its
+            // command line or a log (the program checks the account with Mojang's services: its shell/account.h)
+            token = Launch.argument(loader.getLaunchArguments(false), "--accessToken");
         } catch (Throwable t) {
             Launch.fail("Mimic Engine could not find the game's paths:\n" + t);
             return;
         }
-        Launch.run(paths, test);
+        Launch.run(paths, token, test);
     }
 
     /** The game directory, the game jar, the asset store and the player's name, as the loader and the launch have them. */
@@ -46,10 +51,11 @@ public final class PreLaunch implements PreLaunchEntrypoint {
             }
         }
         if (gameJar == null) throw new IllegalStateException("no game jar: neither the minecraft mod's origin nor the classpath names one");
-        // the launch arguments the launcher composed (--assetsDir, --assetIndex, --username)
+        // the launch arguments the launcher composed (--assetsDir, --assetIndex, --username, --uuid)
         String[] args = loader.getLaunchArguments(false);
         String assets = Launch.argument(args, "--assetsDir"), index = Launch.argument(args, "--assetIndex"), username = Launch.argument(args, "--username");
+        String uuid = Launch.argument(args, "--uuid");
         if (assets == null || index == null) throw new IllegalStateException("the launch arguments name no --assetsDir and --assetIndex");
-        return new Launch.Paths(gameDir, gameJar, Path.of(assets).toAbsolutePath(), index, username == null ? "" : username, version);
+        return new Launch.Paths(gameDir, gameJar, Path.of(assets).toAbsolutePath(), index, username == null ? "" : username, uuid == null ? "" : uuid, version);
     }
 }
