@@ -24,7 +24,7 @@ The **V** button (Vanilla Minecraft, in the row of small buttons) closes Mimic E
 the mod. Closing Mimic Engine's window ends the game.
 
 Everything Mimic Engine keeps is in one folder, `mimic-engine` in your game directory: the program (`mimic-engine/bin`, written out of the
-jar and refreshed when a new version needs it), your worlds, its options and your skins. It reads the game's options once, the first time,
+jar and refreshed when a new version needs it), your worlds and its options. It reads the game's options once, the first time,
 and never writes to the game's own saves or options.
 
 ## Your account
