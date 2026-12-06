@@ -5,7 +5,8 @@ pre-launch entry point touches no Minecraft class), then zipped with fabric.mod.
 "# version" line, the program's own - and the prebuilt program under mimic-engine/bin/: program/ holds the exe, SDL3.dll, the Visual C++
 runtime's DLLs (app-local), the data folder, NOTICES.txt and the manifest files.txt ("SHA256 SIZE PATH" a line), which the mod checks each
 file against when it writes them out under the game directory (src/mimicengine/Launch.java). Every program file is held to the manifest
-first: a jar is never built from a program folder that does not match it. Drop the jar into a Fabric 26.3 profile's mods folder;
+first: a jar is never built from a program folder that does not match it. Drop the jar into the mods folder of a Fabric profile of the game
+fabric.mod.json names;
 tools/mod_test.py runs the whole path headless.
 """
 import glob
@@ -40,7 +41,7 @@ def javac():
 def loader_jar():
     found = glob.glob(os.path.join(MC, "libraries", "net", "fabricmc", "fabric-loader", "*", "fabric-loader-*.jar"))
     if not found:
-        sys.exit("no Fabric Loader jar under %s: install Fabric for 26.3 first" % os.path.join(MC, "libraries"))
+        sys.exit("no Fabric Loader jar under %s: install Fabric (any game version) first" % os.path.join(MC, "libraries"))
     return newest(found, key=lambda p: [int(x) if x.isdigit() else x for x in re.split(r"[.-]", os.path.basename(p)[len("fabric-loader-"):-4])])
 
 

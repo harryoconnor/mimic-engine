@@ -1,19 +1,19 @@
 # Mimic Engine
 
-Mimic Engine is a Fabric mod for Minecraft: Java Edition 26.3 that plays the game in its own native engine. When the game starts, Mimic
+Mimic Engine is a Fabric mod for Minecraft: Java Edition 26.4 that plays the game in its own native engine. When the game starts, Mimic
 Engine starts in its place: its own program runs the world, draws it and plays its sound, built to stay fast at long view distances.
 
 ## What you need
 
 - **Windows 10 or 11, 64-bit (x64).** Mac and Linux are not supported yet: on them the mod says so and the normal game starts.
 - **A graphics card with OpenGL 4.6**, and a processor with AVX2 (most made since 2015).
-- **Minecraft: Java Edition 26.3** with **Fabric Loader** 0.16 or later. Mimic Engine reads the game's own files from your install, so
+- **Minecraft: Java Edition 26.4** with **Fabric Loader** 0.16 or later. Mimic Engine reads the game's own files from your install, so
   you need to own the game.
 - **A Minecraft account that owns Java Edition**, signed in to your launcher (see "Your account" below).
 
 ## Install
 
-1. Install Fabric Loader for 26.3 (https://fabricmc.net/use/installer/).
+1. Install Fabric Loader for 26.4 (https://fabricmc.net/use/installer/).
 2. Put the `mimic-engine-VERSION.jar` into the Fabric profile's `mods` folder.
 3. Start the Fabric profile from the launcher.
 
@@ -82,10 +82,10 @@ Open an issue on this repository's Issues page. Please include:
 ## Building the jar
 
 The mod's Java source is in `src/`, and the prebuilt program in `program/` (its third-party notices in `program/NOTICES.txt`). With a JDK
-21 or later and Fabric Loader for 26.3 installed:
+21 or later (25 to run the game) and Fabric Loader installed:
 
     python tools/build.py              (build/mimic-engine-VERSION.jar)
-    python tools/mod_test.py           (the jar's whole path, headless: the title screen drawn to build/modtest/title.png)
+    python tools/mod_test.py [--mc DIR] (the jar's whole path, headless: the title screen drawn to build/modtest/title.png)
 
 ## Licence
 

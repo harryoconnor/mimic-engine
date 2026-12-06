@@ -1,13 +1,16 @@
-"""tools/mod_test.py [JAR] [--args "FLAGS"] [--os NAME/ARCH] : the mod's whole path, headless - the Fabric-loaded JVM, the pre-launch entry
-point, the program written out, the exe's title screen drawn hidden, the JVM's exit.
+"""tools/mod_test.py [JAR] [--args "FLAGS"] [--os NAME/ARCH] [--mc DIR] : the mod's whole path, headless - the Fabric-loaded JVM, the
+pre-launch entry point, the program written out, the exe's title screen drawn hidden, the JVM's exit.
 
-The launcher's own command line, composed as it composes it from the two version jsons (26.3's libraries and arguments, the Fabric
+The launcher's own command line, composed as it composes it from the two version jsons (GAME's libraries and arguments, the Fabric
 profile's loader libraries and main class), run with the JDK's java on a test game directory of our own (build/modtest/game, only our jar
 in its mods folder) and -Dmimic.engine.test=title-shot=PATH, which makes the mod pass --title-shot to the exe and end the JVM whatever
 happens - so no vanilla window can open. Passes when the JVM exits 0 and the PNG is there. --args FLAGS starts the exe with its own flags
 instead. --os NAME/ARCH (Linux/amd64, "Mac OS X/aarch64") pretends that system: passes when the mod says it runs on 64-bit Windows only,
 starts no program and ends the JVM (the test shows no window: the message is the log's). The first run remaps the game jar for Fabric
 (10-20 s, kept under the game directory's .fabric).
+
+--mc DIR: the folder laid out as the launcher's .minecraft that the version, its Fabric profile, the libraries and the assets are read
+from (read only) - by default the launcher's own; a release candidate the launcher has never run lives in such a folder of its own.
 """
 import glob
 import json
@@ -18,8 +21,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MC = os.path.join(os.environ["APPDATA"], ".minecraft")
-GAME = "26.3"
+MC = os.path.join(os.environ["APPDATA"], ".minecraft")   # (the launcher's - --mc names another)
+GAME = "26.4-rc-1"   # the game the mod is for (fabric.mod.json's minecraft dependency takes it): "26.4" at its release
 
 
 def java():
@@ -47,6 +50,9 @@ def maven_path(name):
 
 
 def main(args):
+    global MC
+    if "--mc" in args:
+        MC = os.path.abspath(args[args.index("--mc") + 1])
     jars = sorted(glob.glob(os.path.join(ROOT, "build", "mimic-engine-*.jar")), key=os.path.getmtime)
     jar = args[0] if args and not args[0].startswith("--") else (jars[-1] if jars else None)
     if not jar or not os.path.exists(jar):
