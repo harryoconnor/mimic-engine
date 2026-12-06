@@ -38,8 +38,11 @@ public final class Launch {
 
     static final String TOKEN_ENV = "MIMIC_ENGINE_ACCESS_TOKEN";   // THE ACCOUNT's token, the program's environment alone
 
-    /** The game's paths and the profile's name and id, from Fabric Loader or the command line (never the access token: a record says all it holds). */
-    public record Paths(Path gameDir, Path gameJar, Path assetsDir, String assetIndex, String username, String uuid, String version) {}
+    /** The game's paths and the profile's name and id, from Fabric Loader or the command line (never the access token: a record says all it holds); and the
+     *  launcher's two switches the game obeys (its --disableMultiplayer and --disableChat, Main's flags): multiplayer off, chat off - handed on to the program
+     *  as its --disable-multiplayer and --disable-chat, which it obeys as the game does. */
+    public record Paths(Path gameDir, Path gameJar, Path assetsDir, String assetIndex, String username, String uuid, String version, boolean disableMultiplayer,
+                        boolean disableChat) {}
 
     private Launch() {}
 
@@ -95,6 +98,9 @@ public final class Launch {
                 command.add("--uuid");
                 command.add(p.uuid());
             }
+            // THE LAUNCHER'S SWITCHES (a family's launcher, a server's own): never dropped - the program turns multiplayer or chat off as the game would
+            if (p.disableMultiplayer()) command.add("--disable-multiplayer");
+            if (p.disableChat()) command.add("--disable-chat");
             boolean test = testMode != null && !testMode.isEmpty();
             if (test) {
                 if (testMode.startsWith("title-shot=")) {
@@ -234,6 +240,13 @@ public final class Launch {
         return null;
     }
 
+    /** A value-less switch among the launch arguments (the game's --disableMultiplayer, --disableChat: joptsimple flags). */
+    public static boolean flag(String[] args, String key) {
+        for (String a : args)
+            if (a.equals(key)) return true;
+        return false;
+    }
+
     static void log(String message) {
         System.out.println("[Mimic Engine] " + message);
         System.out.flush();
@@ -276,10 +289,11 @@ public final class Launch {
         }
         if (gameDir == null || jar == null || assets == null || index == null || version == null) {
             System.err.println("usage: Launch --game-dir DIR --jar JAR --assets DIR --asset-index ID --version V [--username NAME] [--uuid ID] [--test MODE]"
-                               + " (the access token, where one is wanted, in the environment's " + TOKEN_ENV + ")");
+                               + " [--disableMultiplayer] [--disableChat] (the access token, where one is wanted, in the environment's " + TOKEN_ENV + ")");
             System.exit(2);
         }
-        run(new Paths(Path.of(gameDir), Path.of(jar), Path.of(assets), index, username == null ? "" : username, uuid == null ? "" : uuid, version),
+        run(new Paths(Path.of(gameDir), Path.of(jar), Path.of(assets), index, username == null ? "" : username, uuid == null ? "" : uuid, version,
+                      flag(args, "--disableMultiplayer"), flag(args, "--disableChat")),
             System.getenv(TOKEN_ENV), test);
         System.out.println("[Mimic Engine] (would start vanilla now)");
     }

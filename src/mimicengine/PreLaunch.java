@@ -51,11 +51,12 @@ public final class PreLaunch implements PreLaunchEntrypoint {
             }
         }
         if (gameJar == null) throw new IllegalStateException("no game jar: neither the minecraft mod's origin nor the classpath names one");
-        // the launch arguments the launcher composed (--assetsDir, --assetIndex, --username, --uuid)
+        // the launch arguments the launcher composed (--assetsDir, --assetIndex, --username, --uuid; the switches --disableMultiplayer and --disableChat)
         String[] args = loader.getLaunchArguments(false);
         String assets = Launch.argument(args, "--assetsDir"), index = Launch.argument(args, "--assetIndex"), username = Launch.argument(args, "--username");
         String uuid = Launch.argument(args, "--uuid");
         if (assets == null || index == null) throw new IllegalStateException("the launch arguments name no --assetsDir and --assetIndex");
-        return new Launch.Paths(gameDir, gameJar, Path.of(assets).toAbsolutePath(), index, username == null ? "" : username, uuid == null ? "" : uuid, version);
+        return new Launch.Paths(gameDir, gameJar, Path.of(assets).toAbsolutePath(), index, username == null ? "" : username, uuid == null ? "" : uuid, version,
+                                Launch.flag(args, "--disableMultiplayer"), Launch.flag(args, "--disableChat"));
     }
 }

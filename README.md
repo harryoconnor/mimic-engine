@@ -39,7 +39,10 @@ written to a log or a command line), and the program checks it with Mojang's own
 - **Offline play**: the first check needs the internet. After that Mimic Engine remembers your account on this computer and plays offline
   too, like the launcher's offline mode. With internet, the check runs again in the background at each launch, so you never wait for it.
 - **Account settings**: if your Microsoft account doesn't allow multiplayer (family settings) or is banned from multiplayer, the Multiplayer
-  button is greyed out, as in the normal game.
+  button is greyed out, as in the normal game. If it doesn't allow chat, other players' chat is hidden and you can't send messages on a
+  server (commands still work), as in the normal game. A suspension or a name or skin that isn't allowed is shown once when the game starts.
+- **Launcher settings**: a launcher that turns multiplayer or chat off for the game (its `--disableMultiplayer` and `--disableChat`) turns
+  them off in Mimic Engine too.
 
 Mimic Engine contacts only Mojang's services (api.minecraftservices.com, textures.minecraft.net), the same ones the game uses. What it
 remembers is in `mimic-engine/account`.
