@@ -44,13 +44,26 @@ written to a log or a command line), and the program checks it with Mojang's own
 - **Launcher settings**: a launcher that turns multiplayer or chat off for the game (its `--disableMultiplayer` and `--disableChat`) turns
   them off in Mimic Engine too.
 
-Mimic Engine contacts only Mojang's services (api.minecraftservices.com, textures.minecraft.net), the same ones the game uses. What it
-remembers is in `mimic-engine/account`.
+Mimic Engine contacts only Mojang's services (api.minecraftservices.com, sessionserver.mojang.com, api.mojang.com, textures.minecraft.net),
+the same ones the game uses. What it remembers is in `mimic-engine/account`.
 
 ## Multiplayer
 
 You can play with other Mimic Engine players on the same version: one hosts from a world, the others join. Mimic Engine cannot join
 vanilla servers, and vanilla players cannot join Mimic Engine games.
+
+It works like the normal game's own multiplayer:
+
+- **Accounts at the join**: a player joining is checked with Mojang's session service and known by their account, wearing their own skin
+  as Mojang signed it. The connection is encrypted. As with the normal game's Open to LAN, a player whose account can't be checked still
+  joins under an offline name - unless the host has banned someone or turned the whitelist on: then only checked accounts get in.
+- **Secure chat**: each message is signed with your account's key and checked by everyone who receives it. Not Secure and Modified marks,
+  and Options > Chat Settings > Only Show Secure Chat, work as in the normal game.
+- **Social Interactions** (P): hide a player's chat for this session. Players you have blocked on your Microsoft account are hidden too.
+- **Reporting**: report a player's chat, skin or name to Mojang from Social Interactions, as in the normal game.
+- **Your world as a server**: the host has the server's commands - `/op`, `/deop`, `/kick`, `/ban`, `/ban-ip`, `/banlist`, `/pardon`,
+  `/pardon-ip`, `/whitelist`, `/save-all`, `/save-on`, `/save-off`, `/setidletimeout` and `/stop`. The lists are kept in `mimic-engine`
+  in the game's own file formats, so a ban holds in every world you host.
 
 ## Windows warnings
 
