@@ -12,6 +12,6 @@
   },
   "depends": {
     "fabricloader": ">=0.16.0",
-    "minecraft": ">=26.4-rc.1 <26.5-"
+    "minecraft": ">=26.4 <26.5-"
   }
 }

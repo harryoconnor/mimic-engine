@@ -22,7 +22,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MC = os.path.join(os.environ["APPDATA"], ".minecraft")   # (the launcher's - --mc names another)
-GAME = "26.4-rc-1"   # the game the mod is for (fabric.mod.json's minecraft dependency takes it): "26.4" at its release
+GAME = "26.4"   # the game the mod is for (fabric.mod.json's minecraft dependency: 26.4 and its hotfixes, no release candidate, no 26.5 snapshot)
 
 
 def java():

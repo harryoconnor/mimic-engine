@@ -59,8 +59,8 @@ It works like the normal game's own multiplayer:
   joins under an offline name - unless the host has banned someone or turned the whitelist on: then only checked accounts get in.
 - **Secure chat**: each message is signed with your account's key and checked by everyone who receives it. Not Secure and Modified marks,
   and Options > Chat Settings > Only Show Secure Chat, work as in the normal game.
-- **Social Interactions** (P): hide a player's chat for this session. Players you have blocked on your Microsoft account are hidden too.
-- **Reporting**: report a player's chat, skin or name to Mojang from Social Interactions, as in the normal game.
+- **Other Players** (P): hide a player's chat for this session. Players you have blocked on your Microsoft account are hidden too.
+- **Reporting**: report a player's chat, skin or name to Mojang from Other Players, as in the normal game.
 - **Your world as a server**: the host has the server's commands - `/op`, `/deop`, `/kick`, `/ban`, `/ban-ip`, `/banlist`, `/pardon`,
   `/pardon-ip`, `/whitelist`, `/save-all`, `/save-on`, `/save-off`, `/setidletimeout` and `/stop`. The lists are kept in `mimic-engine`
   in the game's own file formats, so a ban holds in every world you host.
