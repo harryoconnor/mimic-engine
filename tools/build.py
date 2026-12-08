@@ -2,7 +2,8 @@
 
 The mod's Java half (src/) compiled with the JDK's javac against Fabric Loader's jar from the launcher's libraries (no Gradle, no Loom: a
 pre-launch entry point touches no Minecraft class), then zipped with fabric.mod.json - its version stamped from program/files.txt's
-"# version" line, the program's own - and the prebuilt program under mimic-engine/bin/: program/ holds the exe, SDL3.dll, the Visual C++
+"# version" line, the program's own (Mimic Engine's version and the game's it is made for, as "0.1+26.4": a release is named by both) -
+and the prebuilt program under mimic-engine/bin/: program/ holds the exe, SDL3.dll, the Visual C++
 runtime's DLLs (app-local), the data folder, NOTICES.txt and the manifest files.txt ("SHA256 SIZE PATH" a line), which the mod checks each
 file against when it writes them out under the game directory (src/mimicengine/Launch.java). Every program file is held to the manifest
 first: a jar is never built from a program folder that does not match it. Drop the jar into the mods folder of a Fabric profile of the game

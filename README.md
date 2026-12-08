@@ -14,7 +14,8 @@ Engine starts in its place: its own program runs the world, draws it and plays i
 ## Install
 
 1. Install Fabric Loader for 26.4 (https://fabricmc.net/use/installer/).
-2. Put the `mimic-engine-VERSION.jar` into the Fabric profile's `mods` folder.
+2. Put the Mimic Engine jar into the Fabric profile's `mods` folder. A release's name gives both versions: `mimic-engine-0.1+26.4.jar` is
+   Mimic Engine 0.1 for Minecraft 26.4. Use the one made for your game's version.
 3. Start the Fabric profile from the launcher.
 
 ## How it starts
@@ -84,7 +85,7 @@ Open an issue on this repository's Issues page. Please include:
 The mod's Java source is in `src/`, and the prebuilt program in `program/` (its third-party notices in `program/NOTICES.txt`). With a JDK
 21 or later (25 to run the game) and Fabric Loader installed:
 
-    python tools/build.py              (build/mimic-engine-VERSION.jar)
+    python tools/build.py              (build/mimic-engine-VERSION.jar - VERSION is Mimic Engine's and the game's, as 0.1+26.4)
     python tools/mod_test.py [--mc DIR] (the jar's whole path, headless: the title screen drawn to build/modtest/title.png)
 
 ## Licence
