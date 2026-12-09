@@ -1,4 +1,4 @@
-# every block's loot table (BlockBehaviour.getLootTable: its own blocks/NAME, or dropsLike's and overrideLootTable's; - none), as 26.3 builds them (tools/gamecam/GameCam.java mineDump)
+# every block's loot table (BlockBehaviour.getLootTable: its own blocks/NAME, or dropsLike's and overrideLootTable's; - none), as 26.4 builds them (tools/gamecam/GameCam.java mineDump)
 minecraft:air -
 minecraft:stone minecraft:blocks/stone
 minecraft:granite minecraft:blocks/granite
@@ -327,6 +327,10 @@ minecraft:stone_button minecraft:blocks/stone_button
 minecraft:snow minecraft:blocks/snow
 minecraft:ice minecraft:blocks/ice
 minecraft:snow_block minecraft:blocks/snow_block
+minecraft:snow_bricks minecraft:blocks/snow_bricks
+minecraft:snow_brick_slab minecraft:blocks/snow_brick_slab
+minecraft:snow_brick_stairs minecraft:blocks/snow_brick_stairs
+minecraft:snow_brick_wall minecraft:blocks/snow_brick_wall
 minecraft:cactus minecraft:blocks/cactus
 minecraft:cactus_flower minecraft:blocks/cactus_flower
 minecraft:clay minecraft:blocks/clay
@@ -610,6 +614,11 @@ minecraft:black_carpet minecraft:blocks/black_carpet
 minecraft:terracotta minecraft:blocks/terracotta
 minecraft:coal_block minecraft:blocks/coal_block
 minecraft:packed_ice minecraft:blocks/packed_ice
+minecraft:packed_ice_bricks minecraft:blocks/packed_ice_bricks
+minecraft:packed_ice_brick_slab minecraft:blocks/packed_ice_brick_slab
+minecraft:packed_ice_brick_stairs minecraft:blocks/packed_ice_brick_stairs
+minecraft:packed_ice_brick_wall minecraft:blocks/packed_ice_brick_wall
+minecraft:chiseled_packed_ice minecraft:blocks/chiseled_packed_ice
 minecraft:sunflower minecraft:blocks/sunflower
 minecraft:lilac minecraft:blocks/lilac
 minecraft:rose_bush minecraft:blocks/rose_bush
@@ -728,6 +737,7 @@ minecraft:end_gateway -
 minecraft:repeating_command_block -
 minecraft:chain_command_block -
 minecraft:frosted_ice minecraft:blocks/frosted_ice
+minecraft:brittle_ice minecraft:blocks/brittle_ice
 minecraft:magma_block minecraft:blocks/magma_block
 minecraft:nether_wart_block minecraft:blocks/nether_wart_block
 minecraft:red_nether_bricks minecraft:blocks/red_nether_bricks
@@ -1068,6 +1078,7 @@ minecraft:green_candle_cake minecraft:blocks/green_candle_cake
 minecraft:red_candle_cake minecraft:blocks/red_candle_cake
 minecraft:black_candle_cake minecraft:blocks/black_candle_cake
 minecraft:amethyst_block minecraft:blocks/amethyst_block
+minecraft:ice_crystal minecraft:blocks/ice_crystal
 minecraft:budding_amethyst minecraft:blocks/budding_amethyst
 minecraft:amethyst_cluster minecraft:blocks/amethyst_cluster
 minecraft:large_amethyst_bud minecraft:blocks/large_amethyst_bud
@@ -1115,6 +1126,18 @@ minecraft:cinnabar_brick_stairs minecraft:blocks/cinnabar_brick_stairs
 minecraft:cinnabar_brick_wall minecraft:blocks/cinnabar_brick_wall
 minecraft:chiseled_cinnabar minecraft:blocks/chiseled_cinnabar
 minecraft:calcite minecraft:blocks/calcite
+minecraft:calcite_pillar minecraft:blocks/calcite_pillar
+minecraft:calcite_slab minecraft:blocks/calcite_slab
+minecraft:calcite_stairs minecraft:blocks/calcite_stairs
+minecraft:calcite_wall minecraft:blocks/calcite_wall
+minecraft:polished_calcite minecraft:blocks/polished_calcite
+minecraft:polished_calcite_slab minecraft:blocks/polished_calcite_slab
+minecraft:polished_calcite_stairs minecraft:blocks/polished_calcite_stairs
+minecraft:polished_calcite_wall minecraft:blocks/polished_calcite_wall
+minecraft:polished_calcite_bricks minecraft:blocks/polished_calcite_bricks
+minecraft:polished_calcite_brick_slab minecraft:blocks/polished_calcite_brick_slab
+minecraft:polished_calcite_brick_stairs minecraft:blocks/polished_calcite_brick_stairs
+minecraft:polished_calcite_brick_wall minecraft:blocks/polished_calcite_brick_wall
 minecraft:tinted_glass minecraft:blocks/tinted_glass
 minecraft:powder_snow minecraft:blocks/powder_snow
 minecraft:sculk_sensor minecraft:blocks/sculk_sensor
@@ -1123,6 +1146,7 @@ minecraft:sculk minecraft:blocks/sculk
 minecraft:sculk_vein minecraft:blocks/sculk_vein
 minecraft:sculk_catalyst minecraft:blocks/sculk_catalyst
 minecraft:sculk_shrieker minecraft:blocks/sculk_shrieker
+minecraft:chiseled_soulshale minecraft:blocks/chiseled_soulshale
 minecraft:copper_block minecraft:blocks/copper_block
 minecraft:exposed_copper minecraft:blocks/exposed_copper
 minecraft:weathered_copper minecraft:blocks/weathered_copper
@@ -1222,6 +1246,7 @@ minecraft:waxed_exposed_lightning_rod minecraft:blocks/waxed_exposed_lightning_r
 minecraft:waxed_weathered_lightning_rod minecraft:blocks/waxed_weathered_lightning_rod
 minecraft:waxed_oxidized_lightning_rod minecraft:blocks/waxed_oxidized_lightning_rod
 minecraft:dripstone_block minecraft:blocks/dripstone_block
+minecraft:icicle minecraft:blocks/icicle
 minecraft:pointed_dripstone minecraft:blocks/pointed_dripstone
 minecraft:sulfur_spike minecraft:blocks/sulfur_spike
 minecraft:cave_vines minecraft:blocks/cave_vines

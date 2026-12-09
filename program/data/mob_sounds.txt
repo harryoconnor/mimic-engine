@@ -28,6 +28,7 @@ S ender_dragon HOSTILE 5.0 entity.ender_dragon.ambient entity.ender_dragon.hurt 
 S evoker HOSTILE 1.0 entity.evoker.ambient entity.evoker.hurt entity.evoker.death entity.hostile.swim entity.hostile.splash entity.generic.splash entity.hostile.small_fall entity.hostile.big_fall -
 S fox NEUTRAL 1.0 entity.fox.ambient entity.fox.hurt entity.fox.death entity.generic.swim entity.generic.splash entity.generic.splash entity.generic.small_fall entity.generic.big_fall -
 S frog NEUTRAL 1.0 entity.frog.ambient entity.frog.hurt entity.frog.death entity.generic.swim entity.generic.splash entity.generic.splash entity.generic.small_fall entity.generic.big_fall -
+S frostbite HOSTILE 1.0 entity.frostbite.ambient entity.frostbite.hurt entity.frostbite.death entity.hostile.swim entity.hostile.splash entity.generic.splash entity.hostile.small_fall entity.hostile.big_fall -
 S ghast HOSTILE 5.0 entity.ghast.ambient entity.ghast.hurt entity.ghast.death entity.generic.swim entity.generic.splash entity.generic.splash entity.generic.small_fall entity.generic.big_fall -
 S happy_ghast NEUTRAL 4.0 entity.happy_ghast.ambient entity.happy_ghast.hurt entity.happy_ghast.death entity.generic.swim entity.generic.splash entity.generic.splash entity.generic.small_fall entity.generic.big_fall 1.0
 S giant HOSTILE 1.0 - entity.hostile.hurt entity.hostile.death entity.hostile.swim entity.hostile.splash entity.generic.splash entity.hostile.small_fall entity.hostile.big_fall -
@@ -84,7 +85,7 @@ S warden HOSTILE 4.0 entity.warden.ambient entity.warden.hurt entity.warden.deat
 S witch HOSTILE 1.0 entity.witch.ambient entity.witch.hurt entity.witch.death entity.hostile.swim entity.hostile.splash entity.generic.splash entity.hostile.small_fall entity.hostile.big_fall -
 S wither HOSTILE 1.0 entity.wither.ambient entity.wither.hurt entity.wither.death entity.hostile.swim entity.hostile.splash entity.generic.splash entity.hostile.small_fall entity.hostile.big_fall -
 S wither_skeleton HOSTILE 1.0 entity.wither_skeleton.ambient entity.wither_skeleton.hurt entity.wither_skeleton.death entity.hostile.swim entity.hostile.splash entity.generic.splash entity.hostile.small_fall entity.hostile.big_fall -
-S wolf NEUTRAL 0.4 entity.wolf.pant entity.wolf.hurt entity.wolf.death entity.generic.swim entity.generic.splash entity.generic.splash entity.generic.small_fall entity.generic.big_fall -
+S wolf NEUTRAL 0.4 entity.wolf.ambient entity.wolf.hurt entity.wolf.death entity.generic.swim entity.generic.splash entity.generic.splash entity.generic.small_fall entity.generic.big_fall -
 S zoglin HOSTILE 1.0 entity.zoglin.ambient entity.zoglin.hurt entity.zoglin.death entity.hostile.swim entity.hostile.splash entity.generic.splash entity.hostile.small_fall entity.hostile.big_fall -
 S zombie HOSTILE 1.0 entity.zombie.ambient entity.zombie.hurt entity.zombie.death entity.hostile.swim entity.hostile.splash entity.generic.splash entity.hostile.small_fall entity.hostile.big_fall -
 S zombie_horse NEUTRAL 0.8 entity.zombie_horse.ambient entity.zombie_horse.hurt entity.zombie_horse.death entity.generic.swim entity.generic.splash entity.generic.splash entity.generic.small_fall entity.generic.big_fall -

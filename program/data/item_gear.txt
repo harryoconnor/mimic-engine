@@ -1,4 +1,4 @@
-# what a mob asks of an item and the enchantments a spawn can put on one, as 26.3 runs them (tools/gamecam/GameCam.java dumpGear)
+# what a mob asks of an item and the enchantments a spawn can put on one, as 26.4 runs them (tools/gamecam/GameCam.java dumpGear)
 E minecraft:protection 1 10 1 4 1 12 12 23 23 34 34 45
 E minecraft:fire_protection 1 5 1 4 10 18 18 26 26 34 34 42
 E minecraft:feather_falling 1 5 1 4 5 11 11 17 17 23 23 29

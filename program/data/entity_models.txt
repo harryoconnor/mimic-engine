@@ -1,4 +1,4 @@
-# the block entities' models of 26.3 (tools/gamecam/GameCam.java dumpModels): V layer facing part x y z u v nx ny nz
+# the block entities' models of 26.4 (tools/gamecam/GameCam.java dumpModels): V layer facing part x y z u v nx ny nz
 V chest south /bottom#0 0.9375 0.0 0.9375 0.4375 0.296875 0.0 -1.0 0.0
 V chest south /bottom#0 0.0625 0.0 0.9375 0.21875 0.296875 0.0 -1.0 0.0
 V chest south /bottom#0 0.0625 0.0 0.0625 0.21875 0.515625 0.0 -1.0 0.0

@@ -10,6 +10,18 @@ minecraft:deepslate 64
 minecraft:cobbled_deepslate 64
 minecraft:polished_deepslate 64
 minecraft:calcite 64
+minecraft:calcite_pillar 64
+minecraft:calcite_slab 64
+minecraft:calcite_stairs 64
+minecraft:calcite_wall 64
+minecraft:polished_calcite 64
+minecraft:polished_calcite_slab 64
+minecraft:polished_calcite_stairs 64
+minecraft:polished_calcite_wall 64
+minecraft:polished_calcite_bricks 64
+minecraft:polished_calcite_brick_slab 64
+minecraft:polished_calcite_brick_stairs 64
+minecraft:polished_calcite_brick_wall 64
 minecraft:tuff 64
 minecraft:tuff_slab 64
 minecraft:tuff_stairs 64
@@ -411,6 +423,10 @@ minecraft:cobblestone_stairs 64
 minecraft:snow 64
 minecraft:ice 64
 minecraft:snow_block 64
+minecraft:snow_bricks 64
+minecraft:snow_brick_stairs 64
+minecraft:snow_brick_slab 64
+minecraft:snow_brick_wall 64
 minecraft:cactus 64
 minecraft:cactus_flower 64
 minecraft:clay 64
@@ -505,6 +521,7 @@ minecraft:sculk 64
 minecraft:sculk_vein 64
 minecraft:sculk_catalyst 64
 minecraft:sculk_shrieker 64
+minecraft:chiseled_soulshale 64
 minecraft:enchanting_table 64
 minecraft:end_portal_frame 64
 minecraft:end_stone 64
@@ -596,6 +613,11 @@ minecraft:red_carpet 64
 minecraft:black_carpet 64
 minecraft:terracotta 64
 minecraft:packed_ice 64
+minecraft:packed_ice_bricks 64
+minecraft:packed_ice_brick_slab 64
+minecraft:packed_ice_brick_stairs 64
+minecraft:packed_ice_brick_wall 64
+minecraft:chiseled_packed_ice 64
 minecraft:dirt_path 64
 minecraft:sunflower 64
 minecraft:lilac 64
@@ -785,6 +807,7 @@ minecraft:dead_bubble_coral_fan 64
 minecraft:dead_fire_coral_fan 64
 minecraft:dead_horn_coral_fan 64
 minecraft:blue_ice 64
+minecraft:brittle_ice 64
 minecraft:conduit 64
 minecraft:polished_granite_stairs 64
 minecraft:smooth_red_sandstone_stairs 64
@@ -1131,6 +1154,7 @@ minecraft:water_bucket 1
 minecraft:lava_bucket 1
 minecraft:powder_snow_bucket 1
 minecraft:snowball 16
+minecraft:ice_ball 16
 minecraft:leather 64
 minecraft:milk_bucket 1
 minecraft:pufferfish_bucket 1
@@ -1324,6 +1348,7 @@ minecraft:wandering_trader_spawn_egg 64
 minecraft:bogged_spawn_egg 64
 minecraft:camel_husk_spawn_egg 64
 minecraft:drowned_spawn_egg 64
+minecraft:frostbite_spawn_egg 64
 minecraft:husk_spawn_egg 64
 minecraft:parched_spawn_egg 64
 minecraft:skeleton_spawn_egg 64
@@ -1466,6 +1491,7 @@ minecraft:music_disc_chirp 1
 minecraft:music_disc_creator 1
 minecraft:music_disc_creator_music_box 1
 minecraft:music_disc_far 1
+minecraft:music_disc_flurry 1
 minecraft:music_disc_lava_chicken 1
 minecraft:music_disc_mall 1
 minecraft:music_disc_mellohi 1
@@ -1569,6 +1595,8 @@ minecraft:small_amethyst_bud 64
 minecraft:medium_amethyst_bud 64
 minecraft:large_amethyst_bud 64
 minecraft:amethyst_cluster 64
+minecraft:ice_crystal 64
+minecraft:icicle 64
 minecraft:pointed_dripstone 64
 minecraft:sulfur_spike 64
 minecraft:ochre_froglight 64

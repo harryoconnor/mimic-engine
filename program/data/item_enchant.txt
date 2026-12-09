@@ -1,4 +1,4 @@
-# what the anvil, the smithing table and the tooltip ask of an item, as 26.3 builds it (tools/gamecam/GameCam.java dumpEnchantFacts):
+# what the anvil, the smithing table and the tooltip ask of an item, as 26.4 builds it (tools/gamecam/GameCam.java dumpEnchantFacts):
 #   R item rarity (its own RARITY, 1 uncommon 2 rare 3 epic: common is none), F item its REPAIRABLE's items, T item its PROVIDES_TRIM_MATERIAL
 R minecraft:heavy_core 3
 R minecraft:dragon_egg 3
@@ -132,6 +132,7 @@ R minecraft:music_disc_chirp 1
 R minecraft:music_disc_creator 2
 R minecraft:music_disc_creator_music_box 1
 R minecraft:music_disc_far 1
+R minecraft:music_disc_flurry 1
 R minecraft:music_disc_lava_chicken 2
 R minecraft:music_disc_mall 1
 R minecraft:music_disc_mellohi 1

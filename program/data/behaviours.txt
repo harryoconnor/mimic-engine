@@ -26,7 +26,7 @@ minecraft:activator_rail PoweredRailBlock:BaseRailBlock:Block:BlockBehaviour fnp
 minecraft:air AirBlock:Block:BlockBehaviour -
 minecraft:allium FlowerBlock:VegetationBlock:Block:BlockBehaviour s
 minecraft:amethyst_block AmethystBlock:Block:BlockBehaviour -
-minecraft:amethyst_cluster AmethystClusterBlock:AmethystBlock:Block:BlockBehaviour fs
+minecraft:amethyst_cluster AmethystClusterBlock:AbstractCrystalClusterBlock:Block:BlockBehaviour fs
 minecraft:ancient_debris Block:BlockBehaviour -
 minecraft:andesite Block:BlockBehaviour -
 minecraft:andesite_slab SlabBlock:Block:BlockBehaviour fs
@@ -141,6 +141,7 @@ minecraft:brick_slab SlabBlock:Block:BlockBehaviour fs
 minecraft:brick_stairs StairBlock:Block:BlockBehaviour fs
 minecraft:brick_wall WallBlock:Block:BlockBehaviour fs
 minecraft:bricks Block:BlockBehaviour -
+minecraft:brittle_ice BrittleIceBlock:CrackingIceBlock:IceBlock:HalfTransparentBlock:Block:BlockBehaviour r
 minecraft:brown_banner BannerBlock:AbstractBannerBlock:BaseEntityBlock:Block:BlockBehaviour s
 minecraft:brown_bed BedBlock:AbstractBedBlock:HorizontalDirectionalBlock:Block:BlockBehaviour s
 minecraft:brown_candle CandleBlock:AbstractCandleBlock:Block:BlockBehaviour fs
@@ -172,7 +173,11 @@ minecraft:cactus CactusBlock:Block:BlockBehaviour erst
 minecraft:cactus_flower CactusFlowerBlock:VegetationBlock:Block:BlockBehaviour s
 minecraft:cake CakeBlock:Block:BlockBehaviour s
 minecraft:calcite Block:BlockBehaviour -
-minecraft:calibrated_sculk_sensor CalibratedSculkSensorBlock:SculkSensorBlock:BaseEntityBlock:Block:BlockBehaviour fpst
+minecraft:calcite_pillar RotatedPillarBlock:Block:BlockBehaviour -
+minecraft:calcite_slab SlabBlock:Block:BlockBehaviour fs
+minecraft:calcite_stairs StairBlock:Block:BlockBehaviour fs
+minecraft:calcite_wall WallBlock:Block:BlockBehaviour fs
+minecraft:calibrated_sculk_sensor CalibratedSculkSensorBlock:SculkSensorBlock:DropExperienceEntityBlock:BaseEntityBlock:Block:BlockBehaviour fpst
 minecraft:campfire CampfireBlock:BaseEntityBlock:Block:BlockBehaviour efs
 minecraft:candle CandleBlock:AbstractCandleBlock:Block:BlockBehaviour fs
 minecraft:candle_cake CandleCakeBlock:AbstractCandleBlock:Block:BlockBehaviour s
@@ -209,11 +214,13 @@ minecraft:chiseled_cinnabar Block:BlockBehaviour -
 minecraft:chiseled_copper WeatheringCopperFullBlock:Block:BlockBehaviour r
 minecraft:chiseled_deepslate Block:BlockBehaviour -
 minecraft:chiseled_nether_bricks Block:BlockBehaviour -
+minecraft:chiseled_packed_ice Block:BlockBehaviour -
 minecraft:chiseled_polished_blackstone Block:BlockBehaviour -
 minecraft:chiseled_quartz_block Block:BlockBehaviour -
 minecraft:chiseled_red_sandstone Block:BlockBehaviour -
 minecraft:chiseled_resin_bricks Block:BlockBehaviour -
 minecraft:chiseled_sandstone Block:BlockBehaviour -
+minecraft:chiseled_soulshale Block:BlockBehaviour -
 minecraft:chiseled_stone_bricks Block:BlockBehaviour -
 minecraft:chiseled_sulfur Block:BlockBehaviour -
 minecraft:chiseled_tuff Block:BlockBehaviour -
@@ -374,7 +381,7 @@ minecraft:deepslate_emerald_ore DropExperienceBlock:Block:BlockBehaviour -
 minecraft:deepslate_gold_ore DropExperienceBlock:Block:BlockBehaviour -
 minecraft:deepslate_iron_ore DropExperienceBlock:Block:BlockBehaviour -
 minecraft:deepslate_lapis_ore DropExperienceBlock:Block:BlockBehaviour -
-minecraft:deepslate_redstone_ore RedStoneOreBlock:Block:BlockBehaviour r
+minecraft:deepslate_redstone_ore RedStoneOreBlock:DropExperienceBlock:Block:BlockBehaviour r
 minecraft:deepslate_tile_slab SlabBlock:Block:BlockBehaviour fs
 minecraft:deepslate_tile_stairs StairBlock:Block:BlockBehaviour fs
 minecraft:deepslate_tile_wall WallBlock:Block:BlockBehaviour fs
@@ -437,7 +444,7 @@ minecraft:flower_pot FlowerPotBlock:Block:BlockBehaviour rs
 minecraft:flowering_azalea AzaleaBlock:VegetationBlock:Block:BlockBehaviour s
 minecraft:flowering_azalea_leaves UntintedParticleLeavesBlock:FallingParticlesLeavesBlock:LeavesBlock:Block:BlockBehaviour frst
 minecraft:frogspawn FrogspawnBlock:Block:BlockBehaviour epst
-minecraft:frosted_ice FrostedIceBlock:IceBlock:HalfTransparentBlock:Block:BlockBehaviour nprt
+minecraft:frosted_ice FrostedIceBlock:CrackingIceBlock:IceBlock:HalfTransparentBlock:Block:BlockBehaviour nprt
 minecraft:furnace FurnaceBlock:AbstractFurnaceBlock:BaseEntityBlock:Block:BlockBehaviour -
 minecraft:gilded_blackstone Block:BlockBehaviour -
 minecraft:glass TransparentBlock:HalfTransparentBlock:Block:BlockBehaviour -
@@ -502,6 +509,8 @@ minecraft:horn_coral_block CoralBlock:Block:BlockBehaviour st
 minecraft:horn_coral_fan CoralFanBlock:BaseCoralFanBlock:BaseCoralPlantTypeBlock:Block:BlockBehaviour fpst
 minecraft:horn_coral_wall_fan CoralWallFanBlock:BaseCoralWallFanBlock:BaseCoralFanBlock:BaseCoralPlantTypeBlock:Block:BlockBehaviour fpst
 minecraft:ice IceBlock:HalfTransparentBlock:Block:BlockBehaviour r
+minecraft:ice_crystal IceCrystalBlock:AbstractCrystalClusterBlock:Block:BlockBehaviour fs
+minecraft:icicle IcicleBlock:SpeleothemBlock:Block:BlockBehaviour frst
 minecraft:infested_chiseled_stone_bricks InfestedBlock:Block:BlockBehaviour -
 minecraft:infested_cobblestone InfestedBlock:Block:BlockBehaviour -
 minecraft:infested_cracked_stone_bricks InfestedBlock:Block:BlockBehaviour -
@@ -517,7 +526,7 @@ minecraft:iron_ore DropExperienceBlock:Block:BlockBehaviour -
 minecraft:iron_trapdoor TrapDoorBlock:HorizontalDirectionalBlock:Block:BlockBehaviour fns
 minecraft:jack_o_lantern CarvedPumpkinBlock:HorizontalDirectionalBlock:Block:BlockBehaviour p
 minecraft:jigsaw JigsawBlock:Block:BlockBehaviour -
-minecraft:jukebox JukeboxBlock:BaseEntityBlock:Block:BlockBehaviour -
+minecraft:jukebox JukeboxBlock:BaseEntityBlock:Block:BlockBehaviour ns
 minecraft:jungle_button ButtonBlock:FaceAttachedHorizontalDirectionalBlock:HorizontalDirectionalBlock:Block:BlockBehaviour est
 minecraft:jungle_door DoorBlock:Block:BlockBehaviour ns
 minecraft:jungle_fence FenceBlock:CrossCollisionBlock:Block:BlockBehaviour fs
@@ -542,7 +551,7 @@ minecraft:ladder LadderBlock:Block:BlockBehaviour fs
 minecraft:lantern LanternBlock:Block:BlockBehaviour fs
 minecraft:lapis_block Block:BlockBehaviour -
 minecraft:lapis_ore DropExperienceBlock:Block:BlockBehaviour -
-minecraft:large_amethyst_bud AmethystClusterBlock:AmethystBlock:Block:BlockBehaviour fs
+minecraft:large_amethyst_bud AmethystClusterBlock:AbstractCrystalClusterBlock:Block:BlockBehaviour fs
 minecraft:large_fern DoublePlantBlock:VegetationBlock:Block:BlockBehaviour s
 minecraft:lava LiquidBlock:Block:BlockBehaviour fnprst
 minecraft:lava_cauldron LavaCauldronBlock:AbstractCauldronBlock:Block:BlockBehaviour et
@@ -649,7 +658,7 @@ minecraft:mangrove_trapdoor TrapDoorBlock:HorizontalDirectionalBlock:Block:Block
 minecraft:mangrove_wall_hanging_sign WallHangingSignBlock:SignBlock:BaseEntityBlock:Block:BlockBehaviour fs
 minecraft:mangrove_wall_sign WallSignBlock:SignBlock:BaseEntityBlock:Block:BlockBehaviour fs
 minecraft:mangrove_wood RotatedPillarBlock:Block:BlockBehaviour -
-minecraft:medium_amethyst_bud AmethystClusterBlock:AmethystBlock:Block:BlockBehaviour fs
+minecraft:medium_amethyst_bud AmethystClusterBlock:AbstractCrystalClusterBlock:Block:BlockBehaviour fs
 minecraft:melon Block:BlockBehaviour -
 minecraft:melon_stem StemBlock:VegetationBlock:Block:BlockBehaviour rs
 minecraft:moss_block BonemealableFeaturePlacerBlock:Block:BlockBehaviour -
@@ -744,6 +753,10 @@ minecraft:oxidized_cut_copper_slab WeatheringCopperSlabBlock:SlabBlock:Block:Blo
 minecraft:oxidized_cut_copper_stairs WeatheringCopperStairBlock:StairBlock:Block:BlockBehaviour frs
 minecraft:oxidized_lightning_rod WeatheringLightningRodBlock:LightningRodBlock:RodBlock:DirectionalBlock:Block:BlockBehaviour fprst
 minecraft:packed_ice Block:BlockBehaviour -
+minecraft:packed_ice_brick_slab SlabBlock:Block:BlockBehaviour fs
+minecraft:packed_ice_brick_stairs StairBlock:Block:BlockBehaviour fs
+minecraft:packed_ice_brick_wall WallBlock:Block:BlockBehaviour fs
+minecraft:packed_ice_bricks Block:BlockBehaviour -
 minecraft:packed_mud Block:BlockBehaviour -
 minecraft:pale_hanging_moss HangingMossBlock:Block:BlockBehaviour st
 minecraft:pale_moss_block BonemealableFeaturePlacerBlock:Block:BlockBehaviour -
@@ -813,6 +826,14 @@ minecraft:polished_blackstone_pressure_plate PressurePlateBlock:BasePressurePlat
 minecraft:polished_blackstone_slab SlabBlock:Block:BlockBehaviour fs
 minecraft:polished_blackstone_stairs StairBlock:Block:BlockBehaviour fs
 minecraft:polished_blackstone_wall WallBlock:Block:BlockBehaviour fs
+minecraft:polished_calcite Block:BlockBehaviour -
+minecraft:polished_calcite_brick_slab SlabBlock:Block:BlockBehaviour fs
+minecraft:polished_calcite_brick_stairs StairBlock:Block:BlockBehaviour fs
+minecraft:polished_calcite_brick_wall WallBlock:Block:BlockBehaviour fs
+minecraft:polished_calcite_bricks Block:BlockBehaviour -
+minecraft:polished_calcite_slab SlabBlock:Block:BlockBehaviour fs
+minecraft:polished_calcite_stairs StairBlock:Block:BlockBehaviour fs
+minecraft:polished_calcite_wall WallBlock:Block:BlockBehaviour fs
 minecraft:polished_cinnabar Block:BlockBehaviour -
 minecraft:polished_cinnabar_slab SlabBlock:Block:BlockBehaviour fs
 minecraft:polished_cinnabar_stairs StairBlock:Block:BlockBehaviour fs
@@ -971,7 +992,7 @@ minecraft:red_wool_slab SlabBlock:Block:BlockBehaviour fs
 minecraft:red_wool_stairs StairBlock:Block:BlockBehaviour fs
 minecraft:redstone_block PoweredBlock:Block:BlockBehaviour -
 minecraft:redstone_lamp RedstoneLampBlock:Block:BlockBehaviour nt
-minecraft:redstone_ore RedStoneOreBlock:Block:BlockBehaviour r
+minecraft:redstone_ore RedStoneOreBlock:DropExperienceBlock:Block:BlockBehaviour r
 minecraft:redstone_torch RedstoneTorchBlock:BaseTorchBlock:Block:BlockBehaviour npst
 minecraft:redstone_wall_torch RedstoneWallTorchBlock:RedstoneTorchBlock:BaseTorchBlock:Block:BlockBehaviour npst
 minecraft:redstone_wire RedstoneWireBlock:Block:BlockBehaviour nps
@@ -994,9 +1015,9 @@ minecraft:sandstone_stairs StairBlock:Block:BlockBehaviour fs
 minecraft:sandstone_wall WallBlock:Block:BlockBehaviour fs
 minecraft:scaffolding ScaffoldingBlock:Block:BlockBehaviour fpst
 minecraft:sculk SculkBlock:DropExperienceBlock:Block:BlockBehaviour -
-minecraft:sculk_catalyst SculkCatalystBlock:BaseEntityBlock:Block:BlockBehaviour t
-minecraft:sculk_sensor SculkSensorBlock:BaseEntityBlock:Block:BlockBehaviour fpst
-minecraft:sculk_shrieker SculkShriekerBlock:BaseEntityBlock:Block:BlockBehaviour fst
+minecraft:sculk_catalyst SculkCatalystBlock:DropExperienceEntityBlock:BaseEntityBlock:Block:BlockBehaviour t
+minecraft:sculk_sensor SculkSensorBlock:DropExperienceEntityBlock:BaseEntityBlock:Block:BlockBehaviour fpst
+minecraft:sculk_shrieker SculkShriekerBlock:DropExperienceEntityBlock:BaseEntityBlock:Block:BlockBehaviour fst
 minecraft:sculk_vein SculkVeinBlock:MultifaceSpreadeableBlock:MultifaceBlock:Block:BlockBehaviour fs
 minecraft:sea_lantern Block:BlockBehaviour -
 minecraft:sea_pickle SeaPickleBlock:VegetationBlock:Block:BlockBehaviour fs
@@ -1009,7 +1030,7 @@ minecraft:shulker_box ShulkerBoxBlock:BaseEntityBlock:Block:BlockBehaviour -
 minecraft:skeleton_skull SkullBlock:AbstractSkullBlock:BaseEntityBlock:Block:BlockBehaviour n
 minecraft:skeleton_wall_skull WallSkullBlock:AbstractSkullBlock:BaseEntityBlock:Block:BlockBehaviour n
 minecraft:slime_block SlimeBlock:HalfTransparentBlock:Block:BlockBehaviour -
-minecraft:small_amethyst_bud AmethystClusterBlock:AmethystBlock:Block:BlockBehaviour fs
+minecraft:small_amethyst_bud AmethystClusterBlock:AbstractCrystalClusterBlock:Block:BlockBehaviour fs
 minecraft:small_dripleaf SmallDripleafBlock:DoublePlantBlock:VegetationBlock:Block:BlockBehaviour fs
 minecraft:smithing_table SmithingTableBlock:CraftingTableBlock:Block:BlockBehaviour -
 minecraft:smoker SmokerBlock:AbstractFurnaceBlock:BaseEntityBlock:Block:BlockBehaviour -
@@ -1028,6 +1049,10 @@ minecraft:smooth_stone_slab SlabBlock:Block:BlockBehaviour fs
 minecraft:sniffer_egg SnifferEggBlock:Block:BlockBehaviour pt
 minecraft:snow SnowLayerBlock:Block:BlockBehaviour rs
 minecraft:snow_block Block:BlockBehaviour -
+minecraft:snow_brick_slab SlabBlock:Block:BlockBehaviour fs
+minecraft:snow_brick_stairs StairBlock:Block:BlockBehaviour fs
+minecraft:snow_brick_wall WallBlock:Block:BlockBehaviour fs
+minecraft:snow_bricks Block:BlockBehaviour -
 minecraft:soul_campfire CampfireBlock:BaseEntityBlock:Block:BlockBehaviour efs
 minecraft:soul_fire SoulFireBlock:BaseFireBlock:Block:BlockBehaviour eps
 minecraft:soul_lantern LanternBlock:Block:BlockBehaviour fs

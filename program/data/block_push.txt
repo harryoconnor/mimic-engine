@@ -1,4 +1,4 @@
-# what a piston asks of a block in 26.3 (tools/gamecam/GameCam.java dumpPush): B name, getPistonPushReaction's ordinal (PUSH_PULL 0, PUSH 1, POPPED 2, IMMOVEABLE 3, IGNORE_ENTITY 4), hasBlockEntity, getDestroySpeed as bits
+# what a piston asks of a block in 26.4 (tools/gamecam/GameCam.java dumpPush): B name, getPistonPushReaction's ordinal (PUSH_PULL 0, PUSH 1, POPPED 2, IMMOVEABLE 3, IGNORE_ENTITY 4), hasBlockEntity, getDestroySpeed as bits
 B minecraft:air 0 0 0
 B minecraft:stone 0 0 3fc00000
 B minecraft:granite 0 0 3fc00000
@@ -327,6 +327,10 @@ B minecraft:stone_button 2 0 3f000000
 B minecraft:snow 2 0 3dcccccd
 B minecraft:ice 0 0 3f000000
 B minecraft:snow_block 0 0 3e4ccccd
+B minecraft:snow_bricks 0 0 3f19999a
+B minecraft:snow_brick_slab 0 0 3f19999a
+B minecraft:snow_brick_stairs 0 0 3f19999a
+B minecraft:snow_brick_wall 0 0 3f19999a
 B minecraft:cactus 2 0 3ecccccd
 B minecraft:cactus_flower 2 0 0
 B minecraft:clay 0 0 3f19999a
@@ -610,6 +614,11 @@ B minecraft:black_carpet 0 0 3dcccccd
 B minecraft:terracotta 0 0 3fa00000
 B minecraft:coal_block 0 0 40a00000
 B minecraft:packed_ice 0 0 3f000000
+B minecraft:packed_ice_bricks 0 0 3f000000
+B minecraft:packed_ice_brick_slab 0 0 3f000000
+B minecraft:packed_ice_brick_stairs 0 0 3f000000
+B minecraft:packed_ice_brick_wall 0 0 3f000000
+B minecraft:chiseled_packed_ice 0 0 3f000000
 B minecraft:sunflower 2 0 0
 B minecraft:lilac 2 0 0
 B minecraft:rose_bush 2 0 0
@@ -728,6 +737,7 @@ B minecraft:end_gateway 3 1 bf800000
 B minecraft:repeating_command_block 0 1 bf800000
 B minecraft:chain_command_block 0 1 bf800000
 B minecraft:frosted_ice 0 0 3f000000
+B minecraft:brittle_ice 2 0 3f000000
 B minecraft:magma_block 0 0 3f000000
 B minecraft:nether_wart_block 0 0 3f800000
 B minecraft:red_nether_bricks 0 0 40000000
@@ -1068,6 +1078,7 @@ B minecraft:green_candle_cake 2 0 3f000000
 B minecraft:red_candle_cake 2 0 3f000000
 B minecraft:black_candle_cake 2 0 3f000000
 B minecraft:amethyst_block 0 0 3fc00000
+B minecraft:ice_crystal 2 0 3fc00000
 B minecraft:budding_amethyst 2 0 3fc00000
 B minecraft:amethyst_cluster 2 0 3fc00000
 B minecraft:large_amethyst_bud 2 0 3fc00000
@@ -1115,6 +1126,18 @@ B minecraft:cinnabar_brick_stairs 0 0 3fc00000
 B minecraft:cinnabar_brick_wall 0 0 3fc00000
 B minecraft:chiseled_cinnabar 0 0 3fc00000
 B minecraft:calcite 0 0 3f400000
+B minecraft:calcite_pillar 0 0 3f400000
+B minecraft:calcite_slab 0 0 3f400000
+B minecraft:calcite_stairs 0 0 3f400000
+B minecraft:calcite_wall 0 0 3f400000
+B minecraft:polished_calcite 0 0 3f400000
+B minecraft:polished_calcite_slab 0 0 3f400000
+B minecraft:polished_calcite_stairs 0 0 3f400000
+B minecraft:polished_calcite_wall 0 0 3f400000
+B minecraft:polished_calcite_bricks 0 0 3f400000
+B minecraft:polished_calcite_brick_slab 0 0 3f400000
+B minecraft:polished_calcite_brick_stairs 0 0 3f400000
+B minecraft:polished_calcite_brick_wall 0 0 3f400000
 B minecraft:tinted_glass 0 0 3e99999a
 B minecraft:powder_snow 0 0 3e800000
 B minecraft:sculk_sensor 0 1 3fc00000
@@ -1123,6 +1146,7 @@ B minecraft:sculk 0 0 3e4ccccd
 B minecraft:sculk_vein 2 0 3e4ccccd
 B minecraft:sculk_catalyst 0 1 40400000
 B minecraft:sculk_shrieker 0 1 40400000
+B minecraft:chiseled_soulshale 0 0 40000000
 B minecraft:copper_block 0 0 40400000
 B minecraft:exposed_copper 0 0 40400000
 B minecraft:weathered_copper 0 0 40400000
@@ -1222,6 +1246,7 @@ B minecraft:waxed_exposed_lightning_rod 0 0 40400000
 B minecraft:waxed_weathered_lightning_rod 0 0 40400000
 B minecraft:waxed_oxidized_lightning_rod 0 0 40400000
 B minecraft:dripstone_block 0 0 3fc00000
+B minecraft:icicle 2 0 3f000000
 B minecraft:pointed_dripstone 2 0 3fc00000
 B minecraft:sulfur_spike 2 0 3fc00000
 B minecraft:cave_vines 2 0 0

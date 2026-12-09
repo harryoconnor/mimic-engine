@@ -1,4 +1,4 @@
-# what fire asks of a block in 26.3 (tools/gamecam/GameCam.java dumpFire): B name, FireBlock.igniteOdds, FireBlock.burnOdds (bootStrap's setFlammable; nought where WATERLOGGED)
+# what fire asks of a block in 26.4 (tools/gamecam/GameCam.java dumpFire): B name, FireBlock.igniteOdds, FireBlock.burnOdds (bootStrap's setFlammable; nought where WATERLOGGED)
 B minecraft:oak_planks 5 20
 B minecraft:spruce_planks 5 20
 B minecraft:birch_planks 5 20

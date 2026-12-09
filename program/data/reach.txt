@@ -130,7 +130,7 @@ HopperBlock	enpR	n:self(ENABLED) p:self(ENABLED) e:be(item pickup) R:none	reads:
 HugeMushroomBlock	s	s:self(face bit)	reads:1
 IceBlock	r	r:swap-self(water) or air-self(a dry dimension)	reads:0
 IronBarsBlock	fs	s:self(side bit)+sched(fluid)	reads:1
-JukeboxBlock	R	R:none	reads:0
+JukeboxBlock	nsR	n:self(PLAYLIST_MODE, 26.4) s:self(PLAYLIST_MODE, 26.4) R:none	reads:1
 KelpBlock	frst	s:swap-self(KELP_PLANT) or sched(1)+sched(fluid) t:air-self r:fixed(+1 up: kelp)	reads:1
 KelpPlantBlock	fst	s:swap-self(KELP) or sched(1)+sched(fluid) t:air-self	reads:1
 LadderBlock	fs	s:air-self+sched(fluid)	reads:1

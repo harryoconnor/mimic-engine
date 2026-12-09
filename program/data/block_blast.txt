@@ -1,4 +1,4 @@
-# what an explosion asks of a block in 26.3 (tools/gamecam/GameCam.java dumpBlast): B name, Block.getExplosionResistance as bits, Block.dropFromExplosion, the class it is of those that do something of their own, how many slots its block entity lets fall as it goes; F fluid, FluidState.getExplosionResistance as bits
+# what an explosion asks of a block in 26.4 (tools/gamecam/GameCam.java dumpBlast): B name, Block.getExplosionResistance as bits, Block.dropFromExplosion, the class it is of those that do something of their own, how many slots its block entity lets fall as it goes; F fluid, FluidState.getExplosionResistance as bits
 F water 42c80000
 F lava 42c80000
 B minecraft:air 0 1 - 0
@@ -329,6 +329,10 @@ B minecraft:stone_button 3f000000 1 button 0
 B minecraft:snow 3dcccccd 1 - 0
 B minecraft:ice 3f000000 1 - 0
 B minecraft:snow_block 3e4ccccd 1 - 0
+B minecraft:snow_bricks 3f19999a 1 - 0
+B minecraft:snow_brick_slab 3f19999a 1 - 0
+B minecraft:snow_brick_stairs 3f19999a 1 - 0
+B minecraft:snow_brick_wall 3f19999a 1 - 0
 B minecraft:cactus 3ecccccd 1 - 0
 B minecraft:cactus_flower 0 1 - 0
 B minecraft:clay 3f19999a 1 - 0
@@ -612,6 +616,11 @@ B minecraft:black_carpet 3dcccccd 1 - 0
 B minecraft:terracotta 40866666 1 - 0
 B minecraft:coal_block 40c00000 1 - 0
 B minecraft:packed_ice 3f000000 1 - 0
+B minecraft:packed_ice_bricks 3f000000 1 - 0
+B minecraft:packed_ice_brick_slab 3f000000 1 - 0
+B minecraft:packed_ice_brick_stairs 3f000000 1 - 0
+B minecraft:packed_ice_brick_wall 3f000000 1 - 0
+B minecraft:chiseled_packed_ice 3f000000 1 - 0
 B minecraft:sunflower 0 1 - 0
 B minecraft:lilac 0 1 - 0
 B minecraft:rose_bush 0 1 - 0
@@ -730,6 +739,7 @@ B minecraft:end_gateway 4a5bba00 1 - 0
 B minecraft:repeating_command_block 4a5bba00 1 - 0
 B minecraft:chain_command_block 4a5bba00 1 - 0
 B minecraft:frosted_ice 3f000000 1 - 0
+B minecraft:brittle_ice 3f000000 1 - 0
 B minecraft:magma_block 3f000000 1 - 0
 B minecraft:nether_wart_block 3f800000 1 - 0
 B minecraft:red_nether_bricks 40c00000 1 - 0
@@ -1070,6 +1080,7 @@ B minecraft:green_candle_cake 3f000000 1 candle 0
 B minecraft:red_candle_cake 3f000000 1 candle 0
 B minecraft:black_candle_cake 3f000000 1 candle 0
 B minecraft:amethyst_block 3fc00000 1 - 0
+B minecraft:ice_crystal 3fc00000 1 - 0
 B minecraft:budding_amethyst 3fc00000 1 - 0
 B minecraft:amethyst_cluster 3fc00000 1 - 0
 B minecraft:large_amethyst_bud 3fc00000 1 - 0
@@ -1117,6 +1128,18 @@ B minecraft:cinnabar_brick_stairs 40c00000 1 - 0
 B minecraft:cinnabar_brick_wall 40c00000 1 - 0
 B minecraft:chiseled_cinnabar 40c00000 1 - 0
 B minecraft:calcite 3f400000 1 - 0
+B minecraft:calcite_pillar 3f400000 1 - 0
+B minecraft:calcite_slab 3f400000 1 - 0
+B minecraft:calcite_stairs 3f400000 1 - 0
+B minecraft:calcite_wall 3f400000 1 - 0
+B minecraft:polished_calcite 3f400000 1 - 0
+B minecraft:polished_calcite_slab 3f400000 1 - 0
+B minecraft:polished_calcite_stairs 3f400000 1 - 0
+B minecraft:polished_calcite_wall 3f400000 1 - 0
+B minecraft:polished_calcite_bricks 3f400000 1 - 0
+B minecraft:polished_calcite_brick_slab 3f400000 1 - 0
+B minecraft:polished_calcite_brick_stairs 3f400000 1 - 0
+B minecraft:polished_calcite_brick_wall 3f400000 1 - 0
 B minecraft:tinted_glass 3e99999a 1 - 0
 B minecraft:powder_snow 3e800000 1 - 0
 B minecraft:sculk_sensor 3fc00000 1 - 0
@@ -1125,6 +1148,7 @@ B minecraft:sculk 3e4ccccd 1 - 0
 B minecraft:sculk_vein 3e4ccccd 1 - 0
 B minecraft:sculk_catalyst 40400000 1 - 0
 B minecraft:sculk_shrieker 40400000 1 - 0
+B minecraft:chiseled_soulshale 40c00000 1 - 0
 B minecraft:copper_block 40c00000 1 - 0
 B minecraft:exposed_copper 40c00000 1 - 0
 B minecraft:weathered_copper 40c00000 1 - 0
@@ -1224,6 +1248,7 @@ B minecraft:waxed_exposed_lightning_rod 40c00000 1 - 0
 B minecraft:waxed_weathered_lightning_rod 40c00000 1 - 0
 B minecraft:waxed_oxidized_lightning_rod 40c00000 1 - 0
 B minecraft:dripstone_block 3f800000 1 - 0
+B minecraft:icicle 3f000000 1 - 0
 B minecraft:pointed_dripstone 40400000 1 - 0
 B minecraft:sulfur_spike 40400000 1 - 0
 B minecraft:cave_vines 0 1 - 0

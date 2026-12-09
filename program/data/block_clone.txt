@@ -1,4 +1,4 @@
-# what pick block gives of each block's default state, as 26.3 has it (tools/gamecam/GameCam.java dumpBlockClone): BLOCK ITEM COUNT
+# what pick block gives of each block's default state, as 26.4 has it (tools/gamecam/GameCam.java dumpBlockClone): BLOCK ITEM COUNT
 minecraft:air - 0
 minecraft:stone minecraft:stone 1
 minecraft:granite minecraft:granite 1
@@ -327,6 +327,10 @@ minecraft:stone_button minecraft:stone_button 1
 minecraft:snow minecraft:snow 1
 minecraft:ice minecraft:ice 1
 minecraft:snow_block minecraft:snow_block 1
+minecraft:snow_bricks minecraft:snow_bricks 1
+minecraft:snow_brick_slab minecraft:snow_brick_slab 1
+minecraft:snow_brick_stairs minecraft:snow_brick_stairs 1
+minecraft:snow_brick_wall minecraft:snow_brick_wall 1
 minecraft:cactus minecraft:cactus 1
 minecraft:cactus_flower minecraft:cactus_flower 1
 minecraft:clay minecraft:clay 1
@@ -610,6 +614,11 @@ minecraft:black_carpet minecraft:black_carpet 1
 minecraft:terracotta minecraft:terracotta 1
 minecraft:coal_block minecraft:coal_block 1
 minecraft:packed_ice minecraft:packed_ice 1
+minecraft:packed_ice_bricks minecraft:packed_ice_bricks 1
+minecraft:packed_ice_brick_slab minecraft:packed_ice_brick_slab 1
+minecraft:packed_ice_brick_stairs minecraft:packed_ice_brick_stairs 1
+minecraft:packed_ice_brick_wall minecraft:packed_ice_brick_wall 1
+minecraft:chiseled_packed_ice minecraft:chiseled_packed_ice 1
 minecraft:sunflower minecraft:sunflower 1
 minecraft:lilac minecraft:lilac 1
 minecraft:rose_bush minecraft:rose_bush 1
@@ -728,6 +737,7 @@ minecraft:end_gateway - 0
 minecraft:repeating_command_block minecraft:repeating_command_block 1
 minecraft:chain_command_block minecraft:chain_command_block 1
 minecraft:frosted_ice - 0
+minecraft:brittle_ice minecraft:brittle_ice 1
 minecraft:magma_block minecraft:magma_block 1
 minecraft:nether_wart_block minecraft:nether_wart_block 1
 minecraft:red_nether_bricks minecraft:red_nether_bricks 1
@@ -1068,6 +1078,7 @@ minecraft:green_candle_cake minecraft:cake 1
 minecraft:red_candle_cake minecraft:cake 1
 minecraft:black_candle_cake minecraft:cake 1
 minecraft:amethyst_block minecraft:amethyst_block 1
+minecraft:ice_crystal minecraft:ice_crystal 1
 minecraft:budding_amethyst minecraft:budding_amethyst 1
 minecraft:amethyst_cluster minecraft:amethyst_cluster 1
 minecraft:large_amethyst_bud minecraft:large_amethyst_bud 1
@@ -1115,6 +1126,18 @@ minecraft:cinnabar_brick_stairs minecraft:cinnabar_brick_stairs 1
 minecraft:cinnabar_brick_wall minecraft:cinnabar_brick_wall 1
 minecraft:chiseled_cinnabar minecraft:chiseled_cinnabar 1
 minecraft:calcite minecraft:calcite 1
+minecraft:calcite_pillar minecraft:calcite_pillar 1
+minecraft:calcite_slab minecraft:calcite_slab 1
+minecraft:calcite_stairs minecraft:calcite_stairs 1
+minecraft:calcite_wall minecraft:calcite_wall 1
+minecraft:polished_calcite minecraft:polished_calcite 1
+minecraft:polished_calcite_slab minecraft:polished_calcite_slab 1
+minecraft:polished_calcite_stairs minecraft:polished_calcite_stairs 1
+minecraft:polished_calcite_wall minecraft:polished_calcite_wall 1
+minecraft:polished_calcite_bricks minecraft:polished_calcite_bricks 1
+minecraft:polished_calcite_brick_slab minecraft:polished_calcite_brick_slab 1
+minecraft:polished_calcite_brick_stairs minecraft:polished_calcite_brick_stairs 1
+minecraft:polished_calcite_brick_wall minecraft:polished_calcite_brick_wall 1
 minecraft:tinted_glass minecraft:tinted_glass 1
 minecraft:powder_snow minecraft:powder_snow_bucket 1
 minecraft:sculk_sensor minecraft:sculk_sensor 1
@@ -1123,6 +1146,7 @@ minecraft:sculk minecraft:sculk 1
 minecraft:sculk_vein minecraft:sculk_vein 1
 minecraft:sculk_catalyst minecraft:sculk_catalyst 1
 minecraft:sculk_shrieker minecraft:sculk_shrieker 1
+minecraft:chiseled_soulshale minecraft:chiseled_soulshale 1
 minecraft:copper_block minecraft:copper_block 1
 minecraft:exposed_copper minecraft:exposed_copper 1
 minecraft:weathered_copper minecraft:weathered_copper 1
@@ -1222,6 +1246,7 @@ minecraft:waxed_exposed_lightning_rod minecraft:waxed_exposed_lightning_rod 1
 minecraft:waxed_weathered_lightning_rod minecraft:waxed_weathered_lightning_rod 1
 minecraft:waxed_oxidized_lightning_rod minecraft:waxed_oxidized_lightning_rod 1
 minecraft:dripstone_block minecraft:dripstone_block 1
+minecraft:icicle minecraft:icicle 1
 minecraft:pointed_dripstone minecraft:pointed_dripstone 1
 minecraft:sulfur_spike minecraft:sulfur_spike 1
 minecraft:cave_vines minecraft:glow_berries 1

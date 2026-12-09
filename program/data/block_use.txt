@@ -1,4 +1,4 @@
-# what using a block asks of its class, as 26.3 has it (tools/gamecam/GameCam.java dumpBlockUse): KIND ID HAND OPEN CLOSE [TICKS [ARROWS]]; plate ID SENSITIVITY ON OFF PRESSED_TIME MAX_WEIGHT (BasePressurePlateBlock: everything, mobs or weighted)
+# what using a block asks of its class, as 26.4 has it (tools/gamecam/GameCam.java dumpBlockUse): KIND ID HAND OPEN CLOSE [TICKS [ARROWS]]; plate ID SENSITIVITY ON OFF PRESSED_TIME MAX_WEIGHT (BasePressurePlateBlock: everything, mobs or weighted)
 door minecraft:oak_door 1 block.wooden_door.open block.wooden_door.close
 plate minecraft:stone_pressure_plate mobs block.stone_pressure_plate.click_on block.stone_pressure_plate.click_off 20 0
 door minecraft:iron_door 0 block.iron_door.open block.iron_door.close

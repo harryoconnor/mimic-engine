@@ -1,4 +1,4 @@
-# every item's DataComponents.TOOL as 26.3 builds it (tools/gamecam/GameCam.java mineDump): T item, its default_mining_speed's float bits, damage_per_block,
+# every item's DataComponents.TOOL as 26.4 builds it (tools/gamecam/GameCam.java mineDump): T item, its default_mining_speed's float bits, damage_per_block,
 # can_destroy_blocks_in_creative; then each rule in order, R its blocks (#tag or names joined by commas), its speed's float bits or -, its correct_for_drops 1, 0 or -
 T minecraft:wooden_sword 3f800000 2 0
 R minecraft:cobweb 41700000 1

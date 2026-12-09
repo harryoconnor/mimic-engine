@@ -56,7 +56,7 @@ BeeGoToKnownFlowerGoal BaseBeeGoal
 BeeGrowCropGoal BaseBeeGoal
 BeeHurtByOtherGoal HurtByTargetGoal
 BeeLocateHiveGoal BaseBeeGoal
-BeeLookControl LookControl
+BeeLookControl StandardLookControl
 BeePollinateGoal BaseBeeGoal
 BeeWanderGoal Goal
 BegGoal Goal
@@ -75,7 +75,7 @@ BreezeWindCharge AbstractWindCharge
 Camel AbstractHorse LastPoseTick
 CamelBodyRotationControl BodyRotationControl
 CamelHusk Camel
-CamelLookControl LookControl
+CamelLookControl StandardLookControl
 CamelMoveControl MoveControl
 CamelPanic AnimalPanic
 Cat TamableAnimal sound_variant CollarColor variant
@@ -101,7 +101,7 @@ Cow AbstractCow sound_variant variant
 Creaking Monster home_pos
 CreakingBodyRotationControl BodyRotationControl
 CreakingJumpControl JumpControl
-CreakingLookControl LookControl
+CreakingLookControl StandardLookControl
 CreakingMoveControl MoveControl
 CreakingPathNavigation GroundPathNavigation
 Creeper Monster powered Fuse ExplosionRadius ignited
@@ -195,7 +195,7 @@ FoxFloatGoal FloatGoal
 FoxFollowParentGoal FollowParentGoal
 FoxGroupData AgeableMobGroupData
 FoxLookAtPlayerGoal LookAtPlayerGoal
-FoxLookControl LookControl
+FoxLookControl StandardLookControl
 FoxMeleeAttackGoal MeleeAttackGoal
 FoxMoveControl MoveControl
 FoxPanicGoal PanicGoal
@@ -204,9 +204,10 @@ FoxSearchForItemsGoal Goal
 FoxStrollThroughVillageGoal StrollThroughVillageGoal
 Frog Animal variant
 FrogAttackablesSensor NearestVisibleLivingEntitySensor
-FrogLookControl LookControl
+FrogLookControl StandardLookControl
 FrogNodeEvaluator AmphibiousNodeEvaluator
 FrogPathNavigation AmphibiousPathNavigation
+Frostbite RangedZombie
 Ghast Mob ExplosionPower
 GhastLookGoal Goal
 GhastMoveControl MoveControl
@@ -228,7 +229,7 @@ HangingEntity BlockAttachedEntity
 HappyGhast Animal still_timeout
 HappyGhastBodyRotationControl BodyRotationControl
 HappyGhastFloatGoal FloatGoal
-HappyGhastLookControl LookControl
+HappyGhastLookControl StandardLookControl
 HarvestFarmland Behavior
 Hoglin Animal IsImmuneToZombification TimeInOverworld CannotBeHunted
 HoglinSpecificSensor Sensor
@@ -240,6 +241,7 @@ HurtBySensor Sensor
 HurtByTargetGoal TargetGoal
 Husk Zombie
 HuskGroupData ZombieGroupData
+IceBall ThrowableBallProjectile
 Illusioner SpellcasterIllager
 IllusionerBlindnessSpellGoal SpellcasterUseSpellGoal
 IllusionerMirrorSpellGoal SpellcasterUseSpellGoal
@@ -252,6 +254,7 @@ ItemDisplay Display item item_display
 ItemEntity Entity Health Age PickupDelay Owner Item Thrower
 ItemFrame HangingEntity Item ItemRotation ItemDropChance Facing Invisible Fixed
 ItemGoal Goal
+ItemSteerable Saddleable
 JumpGoal Goal
 JumpOnBed Behavior
 LandOnOwnersShoulderGoal Goal
@@ -276,6 +279,7 @@ LookAndFollowTradingPlayerSink Behavior
 LookAtPlayerGoal Goal
 LookAtTargetSink Behavior
 LookAtTradingPlayerGoal LookAtPlayerGoal
+LookControl Control
 MagmaCube AbstractCubeMob
 Mannequin Avatar profile hidden_layers main_hand pose immovable description hide_description
 Marker Entity
@@ -349,11 +353,11 @@ PhantomAttackPlayerTargetGoal Goal
 PhantomAttackStrategyGoal Goal
 PhantomBodyRotationControl BodyRotationControl
 PhantomCircleAroundAnchorGoal PhantomMoveTargetGoal
-PhantomLookControl LookControl
+PhantomLookControl StandardLookControl
 PhantomMoveControl MoveControl
 PhantomMoveTargetGoal Goal
 PhantomSweepAttackGoal PhantomMoveTargetGoal
-Pig Animal sound_variant variant
+Pig Animal sound_variant variant item_based_steering
 Piglin AbstractPiglin IsBaby CannotHunt Inventory
 PiglinBrute AbstractPiglin
 PiglinBruteSpecificSensor Sensor
@@ -401,6 +405,9 @@ RangedAttackGoal Goal
 RangedAttribute Attribute
 RangedBowAttackGoal Goal
 RangedCrossbowAttackGoal Goal
+RangedZombie Zombie
+RangedZombieMeleeAttackGoal ZombieAttackGoal
+RangedZombieRangedAttackGoal RangedAttackGoal
 Ravager Raider AttackTick StunTick RoarTick
 RemoveBlockGoal MoveToBlockGoal
 ResetUniversalAngerTargetGoal Goal
@@ -426,7 +433,7 @@ ShulkerAttackGoal Goal
 ShulkerBodyRotationControl BodyRotationControl
 ShulkerBullet Projectile Target Dir Steps TXD TYD TZD
 ShulkerDefenseAttackGoal NearestAttackableTargetGoal
-ShulkerLookControl LookControl
+ShulkerLookControl StandardLookControl
 ShulkerNearestAttackGoal NearestAttackableTargetGoal
 ShulkerPeekGoal Goal
 Silverfish Monster
@@ -442,12 +449,12 @@ Slide Behavior
 SlideToTargetSink MoveToTargetSink
 Slime AbstractCubeMob
 SmallFireball Fireball
-SmoothSwimmingLookControl LookControl
+SmoothSwimmingLookControl StandardLookControl
 SmoothSwimmingMoveControl MoveControl
 Sniffer Animal
 Sniffing Behavior
 SnowGolem AbstractGolem Pumpkin
-Snowball ThrowableItemProjectile
+Snowball ThrowableBallProjectile
 SonicBoom Behavior
 SpawnCondition SelectorCondition
 SpearApproach Behavior
@@ -469,12 +476,12 @@ Step Mutable
 SteppedInterpolationHandler AbstractInterpolationHandler
 SteppedInterpolationTracker NoOpInterpolationHandler
 Stray AbstractSkeleton
-Strider Animal
+Strider Animal item_based_steering
 StriderGoToLavaGoal MoveToBlockGoal
 StriderPathNavigation GroundPathNavigation
 StrollThroughVillageGoal Goal
 SulfurCube AbstractCubeMob pickup_timer from_bucket fuse
-SulfurCubeLookControl LookControl
+SulfurCubeLookControl StandardLookControl
 SulfurCubeMobMoveControl CubeMobMoveControl
 SulfurCubeSearchForItemsGoal Goal
 SulfurCubeTemptGoal ForNonPathfinders
@@ -487,6 +494,7 @@ TargetGoal Goal
 TemptGoal Goal
 TemptingSensor Sensor
 TextDisplay Display text line_width background text_opacity alignment shadow see_through default_background
+ThrowableBallProjectile ThrowableItemProjectile
 ThrowableItemProjectile ThrowableProjectile Item
 ThrowableProjectile Projectile
 ThrownEgg ThrowableItemProjectile
@@ -555,7 +563,7 @@ WorkAtComposter WorkAtPoi
 WorkAtPoi Behavior
 WrappedGoal Goal
 Zoglin Monster IsBaby
-Zombie Monster IsBaby CanBreakDoors InWaterTime DrownedConversionTime
+Zombie Monster IsBaby CanBreakDoors InWaterTime DrownedConversionTime FreezingTime FrostbiteConversionTime
 ZombieAttackGoal MeleeAttackGoal
 ZombieAttackTurtleEggGoal RemoveBlockGoal
 ZombieHorse AbstractHorse

@@ -1,4 +1,4 @@
-# CreativeModeTabs as 26.3 builds them for a player with no operator's permissions (tools/gamecam/GameCam.java dumpCreativeTabs; plans/playable.md L2)
+# CreativeModeTabs as 26.4 builds them for a player with no operator's permissions (tools/gamecam/GameCam.java dumpCreativeTabs; plans/playable.md L2)
 T minecraft:building_blocks CATEGORY TOP 0 0 1 1 minecraft:textures/gui/container/creative_inventory/tab_items.png	minecraft:bricks	1	Building Blocks
 I	minecraft:oak_log	1
 I	minecraft:oak_wood	1
@@ -311,6 +311,31 @@ I	minecraft:sulfur_bricks	1
 I	minecraft:sulfur_brick_stairs	1
 I	minecraft:sulfur_brick_slab	1
 I	minecraft:sulfur_brick_wall	1
+I	minecraft:packed_ice	1
+I	minecraft:packed_ice_bricks	1
+I	minecraft:packed_ice_brick_stairs	1
+I	minecraft:packed_ice_brick_slab	1
+I	minecraft:packed_ice_brick_wall	1
+I	minecraft:chiseled_packed_ice	1
+I	minecraft:snow	1
+I	minecraft:snow_block	1
+I	minecraft:snow_bricks	1
+I	minecraft:snow_brick_stairs	1
+I	minecraft:snow_brick_slab	1
+I	minecraft:snow_brick_wall	1
+I	minecraft:calcite	1
+I	minecraft:calcite_pillar	1
+I	minecraft:calcite_stairs	1
+I	minecraft:calcite_slab	1
+I	minecraft:calcite_wall	1
+I	minecraft:polished_calcite	1
+I	minecraft:polished_calcite_stairs	1
+I	minecraft:polished_calcite_slab	1
+I	minecraft:polished_calcite_wall	1
+I	minecraft:polished_calcite_bricks	1
+I	minecraft:polished_calcite_brick_stairs	1
+I	minecraft:polished_calcite_brick_slab	1
+I	minecraft:polished_calcite_brick_wall	1
 I	minecraft:sea_lantern	1
 I	minecraft:prismarine	1
 I	minecraft:prismarine_stairs	1
@@ -786,6 +811,31 @@ S	minecraft:sulfur_bricks	1
 S	minecraft:sulfur_brick_stairs	1
 S	minecraft:sulfur_brick_slab	1
 S	minecraft:sulfur_brick_wall	1
+S	minecraft:packed_ice	1
+S	minecraft:packed_ice_bricks	1
+S	minecraft:packed_ice_brick_stairs	1
+S	minecraft:packed_ice_brick_slab	1
+S	minecraft:packed_ice_brick_wall	1
+S	minecraft:chiseled_packed_ice	1
+S	minecraft:snow	1
+S	minecraft:snow_block	1
+S	minecraft:snow_bricks	1
+S	minecraft:snow_brick_stairs	1
+S	minecraft:snow_brick_slab	1
+S	minecraft:snow_brick_wall	1
+S	minecraft:calcite	1
+S	minecraft:calcite_pillar	1
+S	minecraft:calcite_stairs	1
+S	minecraft:calcite_slab	1
+S	minecraft:calcite_wall	1
+S	minecraft:polished_calcite	1
+S	minecraft:polished_calcite_stairs	1
+S	minecraft:polished_calcite_slab	1
+S	minecraft:polished_calcite_wall	1
+S	minecraft:polished_calcite_bricks	1
+S	minecraft:polished_calcite_brick_stairs	1
+S	minecraft:polished_calcite_brick_slab	1
+S	minecraft:polished_calcite_brick_wall	1
 S	minecraft:sea_lantern	1
 S	minecraft:prismarine	1
 S	minecraft:prismarine_stairs	1
@@ -1526,6 +1576,9 @@ I	minecraft:red_sandstone	1
 I	minecraft:ice	1
 I	minecraft:packed_ice	1
 I	minecraft:blue_ice	1
+I	minecraft:brittle_ice	1
+I	minecraft:icicle	1
+I	minecraft:ice_crystal	1
 I	minecraft:snow_block	1
 I	minecraft:snow	1
 I	minecraft:moss_block	1
@@ -1780,6 +1833,9 @@ S	minecraft:red_sandstone	1
 S	minecraft:ice	1
 S	minecraft:packed_ice	1
 S	minecraft:blue_ice	1
+S	minecraft:brittle_ice	1
+S	minecraft:icicle	1
+S	minecraft:ice_crystal	1
 S	minecraft:snow_block	1
 S	minecraft:snow	1
 S	minecraft:moss_block	1
@@ -3039,6 +3095,31 @@ I	minecraft:sulfur_bricks	1
 I	minecraft:sulfur_brick_stairs	1
 I	minecraft:sulfur_brick_slab	1
 I	minecraft:sulfur_brick_wall	1
+I	minecraft:packed_ice	1
+I	minecraft:packed_ice_bricks	1
+I	minecraft:packed_ice_brick_stairs	1
+I	minecraft:packed_ice_brick_slab	1
+I	minecraft:packed_ice_brick_wall	1
+I	minecraft:chiseled_packed_ice	1
+I	minecraft:snow	1
+I	minecraft:snow_block	1
+I	minecraft:snow_bricks	1
+I	minecraft:snow_brick_stairs	1
+I	minecraft:snow_brick_slab	1
+I	minecraft:snow_brick_wall	1
+I	minecraft:calcite	1
+I	minecraft:calcite_pillar	1
+I	minecraft:calcite_stairs	1
+I	minecraft:calcite_slab	1
+I	minecraft:calcite_wall	1
+I	minecraft:polished_calcite	1
+I	minecraft:polished_calcite_stairs	1
+I	minecraft:polished_calcite_slab	1
+I	minecraft:polished_calcite_wall	1
+I	minecraft:polished_calcite_bricks	1
+I	minecraft:polished_calcite_brick_stairs	1
+I	minecraft:polished_calcite_brick_slab	1
+I	minecraft:polished_calcite_brick_wall	1
 I	minecraft:sea_lantern	1
 I	minecraft:prismarine	1
 I	minecraft:prismarine_stairs	1
@@ -3495,16 +3576,15 @@ I	minecraft:gravel	1
 I	minecraft:sand	1
 I	minecraft:red_sand	1
 I	minecraft:ice	1
-I	minecraft:packed_ice	1
 I	minecraft:blue_ice	1
-I	minecraft:snow_block	1
-I	minecraft:snow	1
+I	minecraft:brittle_ice	1
+I	minecraft:icicle	1
+I	minecraft:ice_crystal	1
 I	minecraft:moss_block	1
 I	minecraft:moss_carpet	1
 I	minecraft:pale_moss_block	1
 I	minecraft:pale_moss_carpet	1
 I	minecraft:pale_hanging_moss	1
-I	minecraft:calcite	1
 I	minecraft:dripstone_block	1
 I	minecraft:pointed_dripstone	1
 I	minecraft:sulfur_spike	1
@@ -4071,6 +4151,7 @@ I	minecraft:music_disc_pigstep	1
 I	minecraft:music_disc_tears	1
 I	minecraft:music_disc_lava_chicken	1
 I	minecraft:music_disc_bounce	1
+I	minecraft:music_disc_flurry	1
 I	minecraft:wooden_sword	1
 I	minecraft:stone_sword	1
 I	minecraft:copper_sword	1
@@ -4131,6 +4212,7 @@ I	minecraft:diamond_nautilus_armor	1
 I	minecraft:netherite_nautilus_armor	1
 I	minecraft:totem_of_undying	1
 I	minecraft:snowball	1
+I	minecraft:ice_ball	1
 I	minecraft:egg	1
 I	minecraft:brown_egg	1
 I	minecraft:blue_egg	1
@@ -4184,6 +4266,8 @@ I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:wind_cha
 I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:infested"}
+I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 I	minecraft:apple	1
 I	minecraft:golden_apple	1
 I	minecraft:enchanted_golden_apple	1
@@ -4284,6 +4368,8 @@ I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:wind_charged"}
 I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:water"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:mundane"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:thick"}
@@ -4330,6 +4416,8 @@ I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:wind_ch
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:water"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:mundane"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:thick"}
@@ -4376,6 +4464,8 @@ I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:wind
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 I	minecraft:coal	1
 I	minecraft:charcoal	1
 I	minecraft:emerald	1
@@ -4688,6 +4778,7 @@ I	minecraft:wandering_trader_spawn_egg	1
 I	minecraft:bogged_spawn_egg	1
 I	minecraft:camel_husk_spawn_egg	1
 I	minecraft:drowned_spawn_egg	1
+I	minecraft:frostbite_spawn_egg	1
 I	minecraft:husk_spawn_egg	1
 I	minecraft:parched_spawn_egg	1
 I	minecraft:skeleton_spawn_egg	1
@@ -5039,6 +5130,31 @@ S	minecraft:sulfur_bricks	1
 S	minecraft:sulfur_brick_stairs	1
 S	minecraft:sulfur_brick_slab	1
 S	minecraft:sulfur_brick_wall	1
+S	minecraft:packed_ice	1
+S	minecraft:packed_ice_bricks	1
+S	minecraft:packed_ice_brick_stairs	1
+S	minecraft:packed_ice_brick_slab	1
+S	minecraft:packed_ice_brick_wall	1
+S	minecraft:chiseled_packed_ice	1
+S	minecraft:snow	1
+S	minecraft:snow_block	1
+S	minecraft:snow_bricks	1
+S	minecraft:snow_brick_stairs	1
+S	minecraft:snow_brick_slab	1
+S	minecraft:snow_brick_wall	1
+S	minecraft:calcite	1
+S	minecraft:calcite_pillar	1
+S	minecraft:calcite_stairs	1
+S	minecraft:calcite_slab	1
+S	minecraft:calcite_wall	1
+S	minecraft:polished_calcite	1
+S	minecraft:polished_calcite_stairs	1
+S	minecraft:polished_calcite_slab	1
+S	minecraft:polished_calcite_wall	1
+S	minecraft:polished_calcite_bricks	1
+S	minecraft:polished_calcite_brick_stairs	1
+S	minecraft:polished_calcite_brick_slab	1
+S	minecraft:polished_calcite_brick_wall	1
 S	minecraft:sea_lantern	1
 S	minecraft:prismarine	1
 S	minecraft:prismarine_stairs	1
@@ -5495,16 +5611,15 @@ S	minecraft:gravel	1
 S	minecraft:sand	1
 S	minecraft:red_sand	1
 S	minecraft:ice	1
-S	minecraft:packed_ice	1
 S	minecraft:blue_ice	1
-S	minecraft:snow_block	1
-S	minecraft:snow	1
+S	minecraft:brittle_ice	1
+S	minecraft:icicle	1
+S	minecraft:ice_crystal	1
 S	minecraft:moss_block	1
 S	minecraft:moss_carpet	1
 S	minecraft:pale_moss_block	1
 S	minecraft:pale_moss_carpet	1
 S	minecraft:pale_hanging_moss	1
-S	minecraft:calcite	1
 S	minecraft:dripstone_block	1
 S	minecraft:pointed_dripstone	1
 S	minecraft:sulfur_spike	1
@@ -6071,6 +6186,7 @@ S	minecraft:music_disc_pigstep	1
 S	minecraft:music_disc_tears	1
 S	minecraft:music_disc_lava_chicken	1
 S	minecraft:music_disc_bounce	1
+S	minecraft:music_disc_flurry	1
 S	minecraft:wooden_sword	1
 S	minecraft:stone_sword	1
 S	minecraft:copper_sword	1
@@ -6131,6 +6247,7 @@ S	minecraft:diamond_nautilus_armor	1
 S	minecraft:netherite_nautilus_armor	1
 S	minecraft:totem_of_undying	1
 S	minecraft:snowball	1
+S	minecraft:ice_ball	1
 S	minecraft:egg	1
 S	minecraft:brown_egg	1
 S	minecraft:blue_egg	1
@@ -6184,6 +6301,8 @@ S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:wind_cha
 S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:infested"}
+S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 S	minecraft:apple	1
 S	minecraft:golden_apple	1
 S	minecraft:enchanted_golden_apple	1
@@ -6284,6 +6403,8 @@ S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:wind_charged"}
 S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:water"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:mundane"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:thick"}
@@ -6330,6 +6451,8 @@ S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:wind_ch
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:water"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:mundane"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:thick"}
@@ -6376,6 +6499,8 @@ S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:wind
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 S	minecraft:coal	1
 S	minecraft:charcoal	1
 S	minecraft:emerald	1
@@ -6688,6 +6813,7 @@ S	minecraft:wandering_trader_spawn_egg	1
 S	minecraft:bogged_spawn_egg	1
 S	minecraft:camel_husk_spawn_egg	1
 S	minecraft:drowned_spawn_egg	1
+S	minecraft:frostbite_spawn_egg	1
 S	minecraft:husk_spawn_egg	1
 S	minecraft:parched_spawn_egg	1
 S	minecraft:skeleton_spawn_egg	1
@@ -6887,6 +7013,7 @@ I	minecraft:music_disc_pigstep	1
 I	minecraft:music_disc_tears	1
 I	minecraft:music_disc_lava_chicken	1
 I	minecraft:music_disc_bounce	1
+I	minecraft:music_disc_flurry	1
 S	minecraft:wooden_shovel	1
 S	minecraft:wooden_pickaxe	1
 S	minecraft:wooden_axe	1
@@ -7045,6 +7172,7 @@ S	minecraft:music_disc_pigstep	1
 S	minecraft:music_disc_tears	1
 S	minecraft:music_disc_lava_chicken	1
 S	minecraft:music_disc_bounce	1
+S	minecraft:music_disc_flurry	1
 T minecraft:combat CATEGORY BOTTOM 1 0 1 1 minecraft:textures/gui/container/creative_inventory/tab_items.png	minecraft:netherite_sword	1	Combat
 I	minecraft:wooden_sword	1
 I	minecraft:stone_sword	1
@@ -7115,6 +7243,7 @@ I	minecraft:totem_of_undying	1
 I	minecraft:tnt	1
 I	minecraft:end_crystal	1
 I	minecraft:snowball	1
+I	minecraft:ice_ball	1
 I	minecraft:egg	1
 I	minecraft:brown_egg	1
 I	minecraft:blue_egg	1
@@ -7172,6 +7301,8 @@ I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:wind_cha
 I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:infested"}
+I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+I	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 S	minecraft:wooden_sword	1
 S	minecraft:stone_sword	1
 S	minecraft:copper_sword	1
@@ -7241,6 +7372,7 @@ S	minecraft:totem_of_undying	1
 S	minecraft:tnt	1
 S	minecraft:end_crystal	1
 S	minecraft:snowball	1
+S	minecraft:ice_ball	1
 S	minecraft:egg	1
 S	minecraft:brown_egg	1
 S	minecraft:blue_egg	1
@@ -7298,6 +7430,8 @@ S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:wind_cha
 S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:infested"}
+S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+S	minecraft:tipped_arrow	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 T minecraft:food_and_drinks CATEGORY BOTTOM 2 0 1 1 minecraft:textures/gui/container/creative_inventory/tab_items.png	minecraft:golden_apple	1	Food & Drinks
 I	minecraft:apple	1
 I	minecraft:golden_apple	1
@@ -7402,6 +7536,8 @@ I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:wind_charged"}
 I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+I	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:water"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:mundane"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:thick"}
@@ -7448,6 +7584,8 @@ I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:wind_ch
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+I	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:water"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:mundane"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:thick"}
@@ -7494,6 +7632,8 @@ I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:wind
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+I	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 S	minecraft:apple	1
 S	minecraft:golden_apple	1
 S	minecraft:enchanted_golden_apple	1
@@ -7597,6 +7737,8 @@ S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:wind_charged"}
 S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+S	minecraft:potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:water"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:mundane"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:thick"}
@@ -7643,6 +7785,8 @@ S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:wind_ch
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+S	minecraft:splash_potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:water"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:mundane"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:thick"}
@@ -7689,6 +7833,8 @@ S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:wind
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:weaving"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:oozing"}
 S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:infested"}
+S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:freezing"}
+S	minecraft:lingering_potion	1	minecraft:potion_contents={potion:"minecraft:long_freezing"}
 T minecraft:ingredients CATEGORY BOTTOM 3 0 1 1 minecraft:textures/gui/container/creative_inventory/tab_items.png	minecraft:iron_ingot	1	Ingredients
 I	minecraft:coal	1
 I	minecraft:charcoal	1
@@ -7717,6 +7863,7 @@ I	minecraft:bone_meal	1
 I	minecraft:string	1
 I	minecraft:feather	1
 I	minecraft:snowball	1
+I	minecraft:ice_ball	1
 I	minecraft:egg	1
 I	minecraft:brown_egg	1
 I	minecraft:blue_egg	1
@@ -7911,6 +8058,7 @@ S	minecraft:bone_meal	1
 S	minecraft:string	1
 S	minecraft:feather	1
 S	minecraft:snowball	1
+S	minecraft:ice_ball	1
 S	minecraft:egg	1
 S	minecraft:brown_egg	1
 S	minecraft:blue_egg	1
@@ -8213,6 +8361,7 @@ I	minecraft:wandering_trader_spawn_egg	1
 I	minecraft:bogged_spawn_egg	1
 I	minecraft:camel_husk_spawn_egg	1
 I	minecraft:drowned_spawn_egg	1
+I	minecraft:frostbite_spawn_egg	1
 I	minecraft:husk_spawn_egg	1
 I	minecraft:parched_spawn_egg	1
 I	minecraft:skeleton_spawn_egg	1
@@ -8302,6 +8451,7 @@ S	minecraft:wandering_trader_spawn_egg	1
 S	minecraft:bogged_spawn_egg	1
 S	minecraft:camel_husk_spawn_egg	1
 S	minecraft:drowned_spawn_egg	1
+S	minecraft:frostbite_spawn_egg	1
 S	minecraft:husk_spawn_egg	1
 S	minecraft:parched_spawn_egg	1
 S	minecraft:skeleton_spawn_egg	1
