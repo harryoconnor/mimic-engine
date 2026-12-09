@@ -3,6 +3,7 @@
 The mod's Java half (src/) compiled with the JDK's javac against Fabric Loader's jar from the launcher's libraries (no Gradle, no Loom: a
 pre-launch entry point touches no Minecraft class), then zipped with fabric.mod.json - its version stamped from program/files.txt's
 "# version" line, the program's own (Mimic Engine's version and the game's it is made for, as "0.1+26.4": a release is named by both) -
+the icon it names (icon.png, the exe's own, put beside the program by its export) as assets/mimic-engine/icon.png,
 and the prebuilt program under mimic-engine/bin/: program/ holds the exe, SDL3.dll, the Visual C++
 runtime's DLLs (app-local), the data folder, NOTICES.txt and the manifest files.txt ("SHA256 SIZE PATH" a line), which the mod checks each
 file against when it writes them out under the game directory (src/mimicengine/Launch.java). Every program file is held to the manifest
@@ -102,10 +103,15 @@ def main(args):
     if r.stderr.strip():
         print(r.stderr.strip())
 
-    # the staging tree: the classes, fabric.mod.json stamped, the program under mimic-engine/bin/
+    # the staging tree: the classes, fabric.mod.json stamped, the icon it names, the program under mimic-engine/bin/
     shutil.copytree(classes, stage, dirs_exist_ok=True)
     manifest_json = open(os.path.join(ROOT, "fabric.mod.json"), encoding="utf-8").read().replace("${version}", ver)
     open(os.path.join(stage, "fabric.mod.json"), "w", encoding="utf-8", newline="\n").write(manifest_json)
+    icon = os.path.join(ROOT, "icon.png")
+    if not os.path.isfile(icon):
+        sys.exit("no icon.png: the program's export puts the exe's own icon beside it")
+    os.makedirs(os.path.join(stage, "assets", "mimic-engine"))
+    shutil.copy2(icon, os.path.join(stage, "assets", "mimic-engine", "icon.png"))
     shutil.copytree(PROGRAM, os.path.join(stage, "mimic-engine", "bin"))
 
     # the jar

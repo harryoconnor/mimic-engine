@@ -6,6 +6,7 @@
   "description": "Minecraft's world, drawn by a native engine. The title screen is ours: Singleplayer plays our world; Title screen starts vanilla.",
   "authors": ["harryoconnor"],
   "license": "All-Rights-Reserved",
+  "icon": "assets/mimic-engine/icon.png",
   "environment": "client",
   "entrypoints": {
     "preLaunch": ["mimicengine.PreLaunch"]
