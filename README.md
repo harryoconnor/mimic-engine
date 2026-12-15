@@ -3,6 +3,27 @@
 Mimic Engine is a Fabric mod for Minecraft: Java Edition 26.4 that plays the game in its own native engine. When the game starts, Mimic
 Engine starts in its place: its own program runs the world, draws it and plays its sound, built to stay fast at long view distances.
 
+**Download:** the latest jar is on the [Releases page](https://github.com/harryoconnor/mimic-engine/releases/latest).
+
+## What it does
+
+- **See much further.** In **Options > Mimic Engine Settings... > View Distance**, the Render Distance goes far past the game's 32 chunks:
+  up to 2,048 chunks, and with the **Horizon** on, out to **The World's Edge** - the whole world, as far as its border. The **Far Lands**
+  draw distant land in less and less detail so a long view stays fast, and the Horizon fills the view past the land generated so far with
+  a quick sketch of the world worked out from its seed, replaced by real land as it is generated.
+- **Round Planet.** A switch in the same settings curves the world down into a planet, with its size on a slider.
+- **Minigames**, from the title screen's Minigames button. Each is a fresh world, or a quick trial:
+  - **Elytra Mode**: the elytra worn, a rocket that is never used up, a spyglass and the Dimension Swap to hop between the Overworld,
+    the Nether and the End.
+  - **Mob Thrower**: Elytra Mode with an egg that throws mobs - any kind, 1 to 100,000 where it breaks.
+  - **Redstone Lab**: Elytra Mode with an egg that builds redstone machines of any size.
+  - **Mob Collage**: Elytra Mode with an egg that lays a picture out on the ground as up to 100,000 mobs.
+  - **Projection Mode**: Elytra Mode with a World Lens that bends the world - Round Planet, Hollow World, Tube World, Fold, Swirl, Ripples,
+    Towering and Möbius - and a Bend Dial: hold right-click and drag the mouse to change the bend as you fly.
+  - **Creeper Chaos**: survival with a silly number of creepers, everywhere, day and night. Beat the game.
+  - **Mob Multiplier**: survival with every mob the game brings, as many times over as you like, up to 10,000.
+- **Multiplayer** with other Mimic Engine players (see "Multiplayer" below).
+
 ## What you need
 
 - **Windows 10 or 11, 64-bit (x64).** Mac and Linux are not supported yet: on them the mod says so and the normal game starts.
@@ -14,8 +35,9 @@ Engine starts in its place: its own program runs the world, draws it and plays i
 ## Install
 
 1. Install Fabric Loader for 26.4 (https://fabricmc.net/use/installer/).
-2. Put the Mimic Engine jar into the Fabric profile's `mods` folder. A release's name gives both versions: `mimic-engine-0.1+26.4.jar` is
-   Mimic Engine 0.1 for Minecraft 26.4. Use the one made for your game's version.
+2. Download the jar from the [Releases page](https://github.com/harryoconnor/mimic-engine/releases/latest) and put it into the Fabric
+   profile's `mods` folder. A release's name gives both versions: `mimic-engine-0.1.5+26.4.jar` is Mimic Engine 0.1.5 for Minecraft 26.4.
+   Use the one made for your game's version.
 3. Start the Fabric profile from the launcher.
 
 ## How it starts
@@ -77,7 +99,7 @@ Open an issue on this repository's Issues page. Please include:
 
 - what you did, what you expected, and what happened instead;
 - the Mimic Engine version (bottom left of its title screen), your graphics card and your Windows version;
-- a log if you can: turn on **Options > Engine Settings... > Logging**, make the bug happen again, and attach
+- a log if you can: turn on **Options > Mimic Engine Settings... > Logging**, make the bug happen again, and attach
   `mimic-engine/logs/latest.txt` from your game directory. If the game closed with an error, the launcher's log of that run helps too.
 
 ## Building the jar

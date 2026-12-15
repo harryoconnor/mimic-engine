@@ -3,7 +3,7 @@
   "id": "mimic-engine",
   "version": "${version}",
   "name": "Mimic Engine",
-  "description": "Minecraft's world, drawn by a native engine. The title screen is ours: Singleplayer plays our world; Title screen starts vanilla.",
+  "description": "Plays Minecraft in its own native engine, built to stay fast at long view distances. Its title screen replaces vanilla's: the V button starts the normal game.",
   "authors": ["harryoconnor"],
   "license": "All-Rights-Reserved",
   "icon": "assets/mimic-engine/icon.png",
