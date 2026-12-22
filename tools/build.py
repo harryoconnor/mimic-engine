@@ -23,7 +23,20 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROGRAM = os.path.join(ROOT, "program")
 MANIFEST = "files.txt"
-MC = os.path.join(os.environ["APPDATA"], ".minecraft")
+
+
+def mc_dirs():
+    dirs = []
+    if "APPDATA" in os.environ:
+        dirs.append(os.path.join(os.environ["APPDATA"], ".minecraft"))
+    home = os.path.expanduser("~")
+    dirs.extend([
+        os.path.join(home, ".minecraft"),
+        os.path.join(home, ".local", "share", "PrismLauncher"),
+        os.path.join(home, ".var", "app", "org.prismlauncher.PrismLauncher", "data", "PrismLauncher"),
+        os.path.join(home, "Library", "Application Support", "minecraft"),
+    ])
+    return [d for d in dirs if os.path.isdir(d)]
 
 
 def newest(paths, key=None):
@@ -34,16 +47,31 @@ def newest(paths, key=None):
 
 
 def javac():
-    found = glob.glob("C:/Program Files/Eclipse Adoptium/jdk-*/bin/javac.exe") + glob.glob("C:/Program Files/Java/jdk*/bin/javac.exe")
+    found = []
+    if os.environ.get("JAVA_HOME"):
+        for name in ("javac.exe", "javac"):
+            p = os.path.join(os.environ["JAVA_HOME"], "bin", name)
+            if os.path.isfile(p):
+                found.append(p)
+    which = shutil.which("javac")
+    if which:
+        found.append(which)
+    found += glob.glob("C:/Program Files/Eclipse Adoptium/jdk-*/bin/javac.exe")
+    found += glob.glob("C:/Program Files/Java/jdk*/bin/javac.exe")
+    found += glob.glob("/usr/lib/jvm/*/bin/javac")
+    for d in mc_dirs():
+        found += glob.glob(os.path.join(d, "java", "*", "bin", "javac"))
     if not found:
-        sys.exit("no javac found (a JDK 21 or later under Program Files)")
+        sys.exit("no javac found (install a JDK 21 or later, or set JAVA_HOME)")
     return newest(found, key=lambda p: p)
 
 
 def loader_jar():
-    found = glob.glob(os.path.join(MC, "libraries", "net", "fabricmc", "fabric-loader", "*", "fabric-loader-*.jar"))
+    found = []
+    for d in mc_dirs():
+        found += glob.glob(os.path.join(d, "libraries", "net", "fabricmc", "fabric-loader", "*", "fabric-loader-*.jar"))
     if not found:
-        sys.exit("no Fabric Loader jar under %s: install Fabric (any game version) first" % os.path.join(MC, "libraries"))
+        sys.exit("no Fabric Loader jar found under Minecraft/Prism libraries: install Fabric (any game version) first")
     return newest(found, key=lambda p: [int(x) if x.isdigit() else x for x in re.split(r"[.-]", os.path.basename(p)[len("fabric-loader-"):-4])])
 
 

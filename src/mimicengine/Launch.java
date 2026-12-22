@@ -10,7 +10,8 @@
 // exe just written refuses its start a moment, and a launch must not fail for that. A file another running copy of the program holds (an
 // older version's exe still open from another game) is refused all ten times: then the plain failure says so.
 // Never vanilla on a failure of ours: an error is shown, not hidden.
-// THE ONE PLATFORM: the program is 64-bit Windows' (x64); on any other system platform() says so and vanilla starts.
+// THE PLATFORMS: the program is 64-bit Windows' (x64), and on 64-bit Linux it is started through Wine (override with -Dmimic.engine.wine
+// or MIMIC_ENGINE_WINE); on any other system (or Linux without Wine) platform() says so and vanilla starts.
 // Testable without Fabric: main(--game-dir DIR --jar JAR --assets DIR --asset-index ID --version V [--username NAME] [--test MODE])
 // runs the same code with the paths given; -Dmimic.engine.test=MODE (or --test) - title-shot=PATH makes the exe draw its title screen
 // hidden to PATH and exit, args=FLAGS starts it with its own flags, os=NAME/ARCH pretends another system - and the JVM ends whatever
@@ -37,6 +38,8 @@ public final class Launch {
     static final int EXIT_VANILLA = 2;
 
     static final String TOKEN_ENV = "MIMIC_ENGINE_ACCESS_TOKEN";   // THE ACCOUNT's token, the program's environment alone
+    static final String WINE_PROP = "mimic.engine.wine";           // optional Wine command override (system property)
+    static final String WINE_ENV = "MIMIC_ENGINE_WINE";            // optional Wine command override (environment variable)
 
     /** The game's paths and the profile's name and id, from Fabric Loader or the command line (never the access token: a record says all it holds); and the
      *  launcher's two switches the game obeys (its --disableMultiplayer and --disableChat, Main's flags): multiplayer off, chat off - handed on to the program
@@ -46,8 +49,82 @@ public final class Launch {
 
     private Launch() {}
 
-    /** THE ONE PLATFORM: true on 64-bit Windows (x64), the program's system. On any other the player is told - the log always, a message
-     *  box where there is a screen - and false: the caller returns and vanilla starts. The test mode os=NAME/ARCH pretends that system,
+    static boolean isWindows(String os) {
+        return os.toLowerCase(Locale.ROOT).startsWith("windows");
+    }
+
+    static boolean isLinux(String os) {
+        return os.toLowerCase(Locale.ROOT).startsWith("linux");
+    }
+
+    static boolean isX64(String arch) {
+        return arch.equals("amd64") || arch.equals("x86_64");
+    }
+
+    /** Finds an executable by name on PATH, or null if not found. */
+    static Path findOnPath(String name) {
+        String pathEnv = System.getenv("PATH");
+        if (pathEnv == null || pathEnv.isEmpty()) return null;
+        for (String dir : pathEnv.split(java.io.File.pathSeparator)) {
+            if (dir.isEmpty()) continue;
+            Path candidate = Path.of(dir, name);
+            if (Files.isRegularFile(candidate) && Files.isExecutable(candidate)) return candidate;
+        }
+        return null;
+    }
+
+    /** Resolves the Wine command prefix on Linux, or null if Wine is unavailable.
+     *  Checks -Dmimic.engine.wine, MIMIC_ENGINE_WINE, wine/wine64 on PATH, and flatpak-spawn --host wine inside Flatpak sandboxes. */
+    static List<String> wineCommand() {
+        String override = System.getProperty(WINE_PROP);
+        if (override == null || override.isBlank()) override = System.getenv(WINE_ENV);
+        if (override != null && !override.isBlank()) {
+            List<String> parts = new ArrayList<>();
+            for (String s : override.trim().split("\\s+"))
+                if (!s.isEmpty()) parts.add(s);
+            return parts.isEmpty() ? null : parts;
+        }
+        Path wine = findOnPath("wine");
+        if (wine == null) wine = findOnPath("wine64");
+        if (wine != null) return List.of(wine.toString());
+        if (Files.exists(Path.of("/.flatpak-info")) && findOnPath("flatpak-spawn") != null) {
+            try {
+                Process p = new ProcessBuilder("flatpak-spawn", "--host", "wine", "--version").redirectErrorStream(true).start();
+                if (p.waitFor() == 0) return List.of("flatpak-spawn", "--host", "wine");
+            } catch (Throwable ignored) {
+                // (flatpak-spawn unavailable or host wine missing)
+            }
+        }
+        return null;
+    }
+
+    /** Converts a host path to the path format expected by MimicEngine.exe (unchanged on Windows; converted via winepath -w or Z:\ fallback on Linux). */
+    static String targetPath(Path path, List<String> wineCmd) {
+        Path abs = path.toAbsolutePath();
+        if (wineCmd == null) return abs.toString();
+        try {
+            List<String> cmd = new ArrayList<>();
+            if (wineCmd.size() >= 2 && wineCmd.get(0).equals("flatpak-spawn") && wineCmd.get(1).equals("--host")) {
+                cmd.add("flatpak-spawn");
+                cmd.add("--host");
+                cmd.add("winepath");
+            } else {
+                Path wp = findOnPath("winepath");
+                cmd.add(wp != null ? wp.toString() : "winepath");
+            }
+            cmd.add("-w");
+            cmd.add(abs.toString());
+            Process p = new ProcessBuilder(cmd).redirectErrorStream(false).start();
+            String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+            if (p.waitFor() == 0 && !out.isEmpty()) return out;
+        } catch (Throwable ignored) {
+            // (fall back to Z:\ mapping below)
+        }
+        return "Z:" + abs.toString().replace('/', '\\');
+    }
+
+    /** Platform check: true on 64-bit Windows (x64) or 64-bit Linux (x64) with Wine available. On any other system the player is told - the log always,
+     *  a message box where there is a screen - and false: the caller returns and vanilla starts. The test mode os=NAME/ARCH pretends that system,
      *  says it in the log alone (a test shows no window) and ends the JVM, so no vanilla window opens from a test either. */
     public static boolean platform(String testMode) {
         String os = System.getProperty("os.name", ""), arch = System.getProperty("os.arch", "");
@@ -58,9 +135,21 @@ public final class Launch {
             arch = pretend.length > 1 ? pretend[1] : arch;
             log("the test's system: " + os + " (" + arch + "), pretended");
         }
-        boolean ok = os.toLowerCase(Locale.ROOT).startsWith("windows") && (arch.equals("amd64") || arch.equals("x86_64"));
+        boolean ok;
+        String message = null;
+        if (isWindows(os) && isX64(arch)) {
+            ok = true;
+        } else if (isLinux(os) && isX64(arch)) {
+            ok = wineCommand() != null;
+            if (!ok) {
+                message = "Mimic Engine on Linux requires Wine, which was not found on PATH.\n"
+                          + "Install wine (or set " + WINE_ENV + " / -D" + WINE_PROP + ").\nThe normal game will start.";
+            }
+        } else {
+            ok = false;
+            message = "Mimic Engine runs on 64-bit Windows (or 64-bit Linux with Wine) only (this computer is " + os + ", " + arch + ").\nThe normal game will start.";
+        }
         if (!ok) {
-            String message = "Mimic Engine runs on 64-bit Windows only (this computer is " + os + ", " + arch + ").\nThe normal game will start.";
             log(message.replace("\n", " "));
             if (!test) show(message, false);
         }
@@ -79,17 +168,20 @@ public final class Launch {
                 + p.assetIndex());
             Path bin = p.gameDir().resolve(MOD_ID).resolve("bin");
             extract(bin, p.version());
+            List<String> wineCmd = isLinux(System.getProperty("os.name", "")) ? wineCommand() : null;
+            if (wineCmd != null) log("using Wine: " + String.join(" ", wineCmd));
             List<String> command = new ArrayList<>();
-            command.add(bin.resolve(EXE).toString());
+            if (wineCmd != null) command.addAll(wineCmd);
+            command.add(targetPath(bin.resolve(EXE), wineCmd));
             command.add("--from-mod");
             command.add("--jar");
-            command.add(p.gameJar().toString());
+            command.add(targetPath(p.gameJar(), wineCmd));
             command.add("--assets");
-            command.add(p.assetsDir().toString());
+            command.add(targetPath(p.assetsDir(), wineCmd));
             command.add("--asset-index");
             command.add(p.assetIndex());
             command.add("--game-dir");
-            command.add(p.gameDir().toString());
+            command.add(targetPath(p.gameDir(), wineCmd));
             if (p.username() != null && !p.username().isEmpty()) {
                 command.add("--username");
                 command.add(p.username());
@@ -105,7 +197,7 @@ public final class Launch {
             if (test) {
                 if (testMode.startsWith("title-shot=")) {
                     command.add("--title-shot");
-                    command.add(testMode.substring("title-shot=".length()));
+                    command.add(targetPath(Path.of(testMode.substring("title-shot=".length())), wineCmd));
                 } else if (testMode.startsWith("args=")) {
                     // the exe's own flags, as given (a hidden bench or test started the way the mod starts the exe)
                     for (String arg : testMode.substring("args=".length()).trim().split("\\s+")) {
@@ -116,7 +208,13 @@ public final class Launch {
                 }
             }
             log("starting " + String.join(" ", command));
-            ProcessBuilder builder = new ProcessBuilder(command);
+            List<String> execCommand = new ArrayList<>(command);
+            // flatpak-spawn --host does not forward arbitrary environment variables unless passed via --env=
+            boolean isFlatpakSpawn = wineCmd != null && wineCmd.size() >= 2 && wineCmd.get(0).equals("flatpak-spawn") && wineCmd.get(1).equals("--host");
+            if (isFlatpakSpawn && accessToken != null && !accessToken.isEmpty()) {
+                execCommand.add(2, "--env=" + TOKEN_ENV + "=" + accessToken);
+            }
+            ProcessBuilder builder = new ProcessBuilder(execCommand);
             builder.directory(bin.toFile());
             builder.inheritIO();
             // THE ACCOUNT: the token in the program's environment (it reads it and clears it), never on the command line logged above
