@@ -553,6 +553,8 @@ public final class Launch {
                 + (tagBridged > 0 ? ", " + tagBridged + " tag files bridged to 26.4" : "")
                 + (tagCanonicalized > 0 ? ", " + tagCanonicalized + " tags canonicalised to the exe's lookup paths" : "")
                 + (itemDefsSynthesized > 0 ? ", " + itemDefsSynthesized + " item definitions synthesized for the modded items" : "")
+                + (refScanned > 0 ? ", " + refScanned + " data jsons scanned for id references (" + refTokens.size()
+                                  + " recorded in " + REFERENCED_ITEMS + " for the items' registration)" : "")
                 + ", namespaces " + modNamespaces.size() + ")")
             + " -> " + out);
         return out;
@@ -579,11 +581,23 @@ public final class Launch {
      *  data mentions) and the appended set is the intersection. probe_referenced.py measured 80,119 of 88,215 (90.8%)
      *  referenced over the recipe/tag/loot/worldgen families alone; the full-data scan keeps a few more (spawn eggs,
      *  enchantment/attribute references). The dropped ids belong to library-type namespaces whose items no data file
-     *  mentions (20 namespaces with zero references: blueprint, citadel, cyclopscore, dragonlib, ...). */
+     *  mentions (20 namespaces with zero references: blueprint, citadel, cyclopscore, dragonlib, ...). The record
+     *  (0.1.25) is read FIRST when it is there - the merge writes it beside the jar on every rebuild (see
+     *  REFERENCED_ITEMS) - and the jar's own data trees are scanned only as the fallback. */
     static final String ITEMS_MARKER = "# not-a-mimic-engine modded items (";
     /** An "ns:path" id token as it appears inside a data json (the quotes are part of the match - bare tokens in "values"
      *  arrays are quoted in both the 1.21.1 and the bridged 26.4 forms). */
     static final Pattern ITEM_ID_TOKEN = Pattern.compile("\"([a-z0-9_.\\-]+:[a-z0-9_./\\-]+)\"");
+    /** One data json's id-reference scan (0.1.24): every non-minecraft "ns:path" token the file mentions is recorded for
+     *  the items' registration's trim (see REFERENCED_ITEMS). Minecraft's own ids are already in the vanilla items.txt,
+     *  so recording them would only inflate the record. */
+    static void scanDataRefs(byte[] entry, Set<String> out) {
+        Matcher m = ITEM_ID_TOKEN.matcher(new String(entry, StandardCharsets.UTF_8));
+        while (m.find()) {
+            String t = m.group(1);
+            if (!t.startsWith("minecraft:")) out.add(t);
+        }
+    }
     static void modItemsBridge(Path jar, Path bin) throws IOException {
         Path itemsTxt = bin.resolve("data").resolve("items.txt");
         if (!Files.isRegularFile(itemsTxt)) {
@@ -592,6 +606,24 @@ public final class Launch {
         }
         Set<String> modded = new LinkedHashSet<>();
         Set<String> referenced = new HashSet<>();
+        // THE RECORD-FIRST REFERENCE SOURCE (0.1.25): the merge's own scan is used when its record is there (written
+        // beside the jar it describes on every rebuild - see REFERENCED_ITEMS) - the same tokens the self-scan below
+        // would collect, at no cost. The jar's data trees are scanned only when the record is missing or unreadable
+        // (a jar merged by an older build, a failed write).
+        Path record = jar.getParent() == null ? null : jar.getParent().resolve(REFERENCED_ITEMS);
+        boolean fromRecord = false;
+        if (record != null && Files.isRegularFile(record)) {
+            try {
+                for (String line : Files.readAllLines(record)) {
+                    String t = line.trim();
+                    if (!t.isEmpty()) referenced.add(t);
+                }
+                fromRecord = true;
+            } catch (IOException e) {
+                log("the referenced-items record could not be read (" + record + ": " + e
+                    + ") - the jar's data trees are scanned instead");
+            }
+        }
         try (ZipFile zf = new ZipFile(jar.toFile())) {
             for (Enumeration<? extends ZipEntry> en = zf.entries(); en.hasMoreElements();) {
                 ZipEntry ze = en.nextElement();
@@ -608,7 +640,7 @@ public final class Launch {
                     if (di >= 0 && (mi < 0 || di < mi)) rel = n.substring(di + 7, n.length() - 5);
                     else if (mi >= 0) rel = n.substring(mi + 13, n.length() - 5);
                     if (rel != null && !rel.isEmpty()) modded.add(ns + ":" + rel);
-                } else if (n.startsWith("data/")) {
+                } else if (n.startsWith("data/") && !fromRecord) {
                     String text;
                     try (var in = zf.getInputStream(ze)) {
                         text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
@@ -641,8 +673,10 @@ public final class Launch {
             if (have.add(id)) { out.append(id).append(" - 64 - -\n"); ++added; }
         Files.writeString(itemsTxt, out.toString());
         log("the modded items' registration: " + candidates + " modded item ids in " + jar.getFileName()
-            + ", " + modded.size() + " of them referenced by the pack's data, " + added
-            + " appended to " + itemsTxt + " (the registry now holds " + have.size() + " items)");
+            + ", " + modded.size() + " of them referenced by the pack's data"
+            + (fromRecord ? " (" + referenced.size() + " ids read from " + record.getFileName()
+                           + ", written by the merge's scan)" : "")
+            + ", " + added + " appended to " + itemsTxt + " (the registry now holds " + have.size() + " items)");
     }
 
     /** THE WER HANG-KILL EXCLUSION (0.1.24, the 0.1.23 Combo run's exit 1 with zero FATAL): Windows Error Reporting closes
