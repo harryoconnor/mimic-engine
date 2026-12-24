@@ -1,3 +1,13 @@
 # the jar, its classes and staging tree, and the mod test's game directory (tools/build.py, tools/mod_test.py)
 build/
 __pycache__/
+
+# test-run droppings from launching the mod inside the repo (mod_test.py, RenderTest, shader dumps)
+.mixin.out/
+config/
+create_radar_debug/
+defaultconfigs/
+essential/
+logs/
+tasks/
+forge-installer.jar.log

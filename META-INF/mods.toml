@@ -1,0 +1,50 @@
+# Not-A-Mimic-Engine on Forge: the twin of fabric.mod.json (same jar, same version stamp - tools/build.py writes all three).
+# The mod's whole Java half is the pre-game launch: the @Mod constructor runs when the loader constructs the mod,
+# before any game window - the same moment Fabric's preLaunch entry point runs - and starts the embedded program
+# with the game's own paths. The program plays the game; vanilla starts only on its "Title screen" exit (code 2).
+#   ${version}  stamped from program/files.txt's "# version" line at build time.
+#
+# ONE FILE, EVERY FORGE: loaderVersion "[1,)" - Forge 47 (1.20.1) reports javafml version 47, Forge 52 (1.21.1)
+# reports 52, and any older range (the first build's "[52,)") fails 1.20.1 with "Missing language javafml version
+# [52,) wanted ... found 47". The forge dependency is mandatory=false "[1,)": NeoForge 26.x also reads THIS file
+# when present (its jar ships both tomls) and its loader reports no "forge" modId at all, so a hard forge
+# dependency would break exactly the loader this file is shared with. NeoForge 26.x's own classification lives in
+# META-INF/neoforge.mods.toml (file-presence: a bare mods.toml jar is "a Forge mod" and skipped there).
+#
+# The modId is not_a_mimic_engine, NOT not-a-mimic-engine (fabric.mod.json's id): Forge validates it against ^[a-z][a-z0-9_]{1,63}$
+# (no hyphens) and rejects the whole jar otherwise; Fabric accepts both. @Mod in ForgePreLaunch matches this id.
+
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "not_a_mimic_engine"
+version = "${version}"
+displayName = "Not-A-Mimic-Engine"
+authors = "harryoconnor"
+description = '''
+Plays Minecraft in its own native engine, built to stay fast at long view distances.
+Its title screen replaces vanilla's: the V button starts the normal game.
+'''
+
+[[dependencies.not_a_mimic_engine]]
+modId = "forge"
+mandatory = false
+versionRange = "[1,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.not_a_mimic_engine]]
+modId = "neoforge"
+mandatory = false
+versionRange = "[1,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.not_a_mimic_engine]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,)"
+ordering = "NONE"
+side = "CLIENT"
