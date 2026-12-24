@@ -353,7 +353,8 @@ public final class Launch {
         Files.createDirectories(dir);
         Path tmp = dir.resolve(AUGMENTED + ".tmp");
         int copied = 0, replaced = 0, stale = 0;
-        int modAdded = 0, modSkipped = 0, trimBridged = 0, recipeBridged = 0, tagBridged = 0, tagCanonicalized = 0;
+        int modAdded = 0, modSkipped = 0, trimBridged = 0, recipeBridged = 0, tagBridged = 0, tagCanonicalized = 0,
+            itemDefsSynthesized = 0;
         Set<String> modNamespaces = new HashSet<>();
         try (ZipInputStream src = new ZipInputStream(Files.newInputStream(gameJar));
              ZipInputStream patchIn = new ZipInputStream(new ByteArrayInputStream(patch));
@@ -444,6 +445,37 @@ public final class Launch {
                 }
                 if (addedHere > 0) log("  merged from " + m.getFileName() + ": " + addedHere + " content paths");
             }
+            // THE ITEM DEFINITIONS' BRIDGE (0.1.21, Combo's item-registry FATAL surviving 0.1.20's tag work):
+            // the 26.4 engine registers an item ONLY from a definition at assets/<ns>/items/<id>.json of the shape
+            // {"model": {"type": "minecraft:model", "model": "<ns>:item/<path>"}} - the patch set's own 1,686
+            // vanilla definitions are exactly this - plus its built-in bin/data tables; a 1.21.1 mod jar ships
+            // assets/<ns>/models/item/<id>.json MODELS and NO definitions at all (probe: 0 assets/*/items/ in every
+            // namespace, allthemodium 211 models, irons_spellbooks 324, allthewizardgear 15), so every modded item
+            // was unregistered and the first recipe tag member stopped the launch: "the recipes were not read: an
+            // item of #allthewizardgear:allthemodium_smithing the registry has not got:
+            // allthemodium:allthemodium_upgrade_smithing_template" - which EXISTS in the jar (model, texture and a
+            // smithing recipe). For every merged non-vanilla model with no definition, a definition is synthesized
+            // pointing at the model that IS in the jar (the item id is the model's path - the convention both
+            // formats share), so the engine can register the item and resolve its appearance.
+            String modelMarker = "/models/item/";
+            for (String name : new ArrayList<>(written)) {
+                if (!name.startsWith("assets/") || !name.endsWith(".json")) continue;
+                int slash = name.indexOf('/', 7);
+                if (slash < 0 || slash == 7) continue;
+                String ns = name.substring(7, slash);
+                if (ns.equals("minecraft")) continue;   // the patch set's definitions are vanilla 26.4's own
+                int mi = name.indexOf(modelMarker, slash);
+                if (mi < 0) continue;
+                String rel = name.substring(mi + modelMarker.length(), name.length() - ".json".length());
+                if (rel.isEmpty()) continue;
+                String def = "assets/" + ns + "/items/" + rel + ".json";
+                if (!written.add(def)) continue;
+                dst.putNextEntry(new ZipEntry(def));
+                dst.write(("{\"model\": {\"type\": \"minecraft:model\", \"model\": \"" + ns + ":item/" + rel + "\"}}")
+                              .getBytes(StandardCharsets.UTF_8));
+                dst.closeEntry();
+                ++itemDefsSynthesized;
+            }
         }
         try {
             retried("the move of " + tmp, () -> {
@@ -469,6 +501,7 @@ public final class Launch {
                 + (recipeBridged > 0 ? ", " + recipeBridged + " recipes bridged to 26.4" : "")
                 + (tagBridged > 0 ? ", " + tagBridged + " tag files bridged to 26.4" : "")
                 + (tagCanonicalized > 0 ? ", " + tagCanonicalized + " tags canonicalised to the exe's lookup paths" : "")
+                + (itemDefsSynthesized > 0 ? ", " + itemDefsSynthesized + " item definitions synthesized for the modded items" : "")
                 + ", namespaces " + modNamespaces.size() + ")")
             + " -> " + out);
         return out;
