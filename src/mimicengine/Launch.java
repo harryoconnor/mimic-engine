@@ -63,6 +63,16 @@ public final class Launch {
     static final String PATCH_RESOURCE = "/not-a-mimic-engine/patch.jar";   // the 26.4 patch set: every 26.4 assets/ and data/ file, overwriting the game's
     static final String AUGMENTED = "game-augmented.jar";             // the game's jar + the patch set, under the mod's folder
     static final String AUGMENTED_STAMP = "game-augmented.txt";
+    /** THE REFERENCED-IDS RECORD (0.1.24): every non-minecraft id token the pack's data/ jsons mention, written beside the augmented
+     *  jar at every merge. The exe's items stage costs about 3.3 ms per items.txt entry (measured: >294 s for 89,901 items before
+     *  WER's hang auto-close killed the window), and the engine only ever FATALs on ids its data REFERENCES (recipe ingredients and
+     *  results, tag members, loot table items) - probe_referenced.py: 80,119 of the 88,215 bridge candidates are referenced, the
+     *  other 8,096 (bibliocraft and chipped variant ids mostly) are dead weight. modItemsBridge appends only the referenced ids,
+     *  cutting the items stage to roughly 265 s; the record is rebuilt with every merge (the stamp's version component forces one).
+     *  Its absence falls back to appending every candidate - never worse than 0.1.23. */
+    static final String REFERENCED_ITEMS = "referenced-items.txt";
+    /** An id token as data/ jsons write them: "namespace:path". */
+    static final Pattern DATA_ID_TOKEN = Pattern.compile("[a-z0-9_.\\-]+:[a-z0-9_./\\-]+");
     static final int EXIT_VANILLA = 2;
 
     static final String TOKEN_ENV = "MIMIC_ENGINE_ACCESS_TOKEN";   // THE ACCOUNT's token, the program's environment alone
@@ -168,6 +178,9 @@ public final class Launch {
             } catch (Throwable t) {
                 log("the settings bridge could not run (" + t + "): the render module's settings stand as they are");
             }
+            // THE WER HANG-KILL EXCLUSION (0.1.24, see werExclude): Windows closes apps whose window stops pumping messages
+            // for ~5 minutes - the 0.1.23 run's engine was killed this way mid items-stage, zero FATAL, exit 1 after 318 s
+            werExclude();
             List<String> command = new ArrayList<>();
             command.add(bin.resolve(EXE).toString());
             command.add("--from-mod");
@@ -368,8 +381,12 @@ public final class Launch {
         Path tmp = dir.resolve(AUGMENTED + ".tmp");
         int copied = 0, replaced = 0, stale = 0;
         int modAdded = 0, modSkipped = 0, trimBridged = 0, recipeBridged = 0, tagBridged = 0, tagCanonicalized = 0,
-            itemDefsSynthesized = 0;
+            itemDefsSynthesized = 0, refScanned = 0;
         Set<String> modNamespaces = new HashSet<>();
+        // THE DATA's id REFERENCE SCAN (0.1.24): every data/**.json written into the augmented jar is tokenized here, on its way in
+        // (the bytes are in memory already), and the non-minecraft id tokens are recorded beside the jar - the items' registration
+        // (modItemsBridge) appends only ids the pack's data actually references (see REFERENCED_ITEMS).
+        Set<String> refTokens = new HashSet<>();
         try (ZipInputStream src = new ZipInputStream(Files.newInputStream(gameJar));
              ZipInputStream patchIn = new ZipInputStream(new ByteArrayInputStream(patch));
              ZipOutputStream dst = new ZipOutputStream(Files.newOutputStream(tmp))) {
@@ -394,10 +411,15 @@ public final class Launch {
             }
             for (ZipEntry e; (e = patchIn.getNextEntry()) != null;) {
                 if (e.isDirectory()) continue;
+                byte[] entry = patchIn.readAllBytes();
                 dst.putNextEntry(new ZipEntry(e.getName()));
-                patchIn.transferTo(dst);
+                dst.write(entry);
                 dst.closeEntry();
                 written.add(e.getName());
+                if (e.getName().startsWith("data/") && e.getName().endsWith(".json")) {
+                    scanDataRefs(entry, refTokens);
+                    ++refScanned;
+                }
             }
             // THE MODS' MERGE: assets/ and data/ only (the program reads no classes), a shared path left to the
             // game's and the patch set's, the mods' own namespaces added whole. A mod jar that cannot be read is
@@ -445,6 +467,11 @@ public final class Launch {
                                 dst.closeEntry();
                                 ++tagCanonicalized;
                             }
+                        }
+                        // the reference scan sees the BRIDGED content (the ids survive every bridge unchanged)
+                        if (name.startsWith("data/") && name.endsWith(".json")) {
+                            scanDataRefs(entry, refTokens);
+                            ++refScanned;
                         }
                         dst.putNextEntry(new ZipEntry(name));
                         dst.write(entry);
@@ -506,6 +533,16 @@ public final class Launch {
             }
         }
         Files.writeString(stamp, want + "\n");
+        // THE REFERENCED-IDS RECORD (0.1.24): written with every merge, beside the jar it describes (the stamp's version
+        // component forces a rebuild - and a rewrite - together). A failure here only costs the trim: modItemsBridge
+        // falls back to appending every candidate, exactly as 0.1.23 did.
+        try {
+            StringBuilder refs = new StringBuilder();
+            for (String t : refTokens) refs.append(t).append('\n');
+            Files.writeString(dir.resolve(REFERENCED_ITEMS), refs.toString());
+        } catch (IOException e) {
+            log("the referenced-items record could not be written (" + e + "): the items' registration appends every candidate");
+        }
         log("the game's jar augmented: " + copied + " of the game's jar's entries kept (its " + replaced
             + " data/assets paths replaced by the 26.4 patch set, " + stale + " stale ones dropped) + the 26.4 patch set ("
             + patched.size() + " paths, " + missing.size() + " the game's jar does not have)"
@@ -534,8 +571,19 @@ public final class Launch {
      *  ("NAME BLOCK STACK ALSO PLACE": the item; the block it places or -; the most in one slot; other blocks this item
      *  stands for or -; the placing rule or -) - under a marker comment. The program's own refresh rewrites items.txt from
      *  the manifest on every launch (the appended file's SHA never matches the manifest's), so this runs after extract()
-     *  every launch; the marker cut keeps a stale appended section from doubling if a refresh ever skips the file. */
+     *  every launch; the marker cut keeps a stale appended section from doubling if a refresh ever skips the file.
+     *  THE TRIM (0.1.24, the 0.1.23 run's WER hang-kill): 88,215 appended ids put the items stage at ~5 minutes of
+     *  UI-thread compute - more than WER's ~295 s hang tolerance (see werExclude) - so only ids the pack's own data
+     *  actually references are appended: a second pass over the augmented jar's data trees collects every "ns:path"
+     *  token (recipes' ingredients and results, tag members, loot tables, worldgen placements, and everything else the
+     *  data mentions) and the appended set is the intersection. probe_referenced.py measured 80,119 of 88,215 (90.8%)
+     *  referenced over the recipe/tag/loot/worldgen families alone; the full-data scan keeps a few more (spawn eggs,
+     *  enchantment/attribute references). The dropped ids belong to library-type namespaces whose items no data file
+     *  mentions (20 namespaces with zero references: blueprint, citadel, cyclopscore, dragonlib, ...). */
     static final String ITEMS_MARKER = "# not-a-mimic-engine modded items (";
+    /** An "ns:path" id token as it appears inside a data json (the quotes are part of the match - bare tokens in "values"
+     *  arrays are quoted in both the 1.21.1 and the bridged 26.4 forms). */
+    static final Pattern ITEM_ID_TOKEN = Pattern.compile("\"([a-z0-9_.\\-]+:[a-z0-9_./\\-]+)\"");
     static void modItemsBridge(Path jar, Path bin) throws IOException {
         Path itemsTxt = bin.resolve("data").resolve("items.txt");
         if (!Files.isRegularFile(itemsTxt)) {
@@ -543,22 +591,38 @@ public final class Launch {
             return;
         }
         Set<String> modded = new LinkedHashSet<>();
+        Set<String> referenced = new HashSet<>();
         try (ZipFile zf = new ZipFile(jar.toFile())) {
-            for (Enumeration<? extends ZipEntry> e = zf.entries(); e.hasMoreElements();) {
-                String n = e.nextElement().getName();
-                if (!n.startsWith("assets/") || !n.endsWith(".json")) continue;
+            for (Enumeration<? extends ZipEntry> en = zf.entries(); en.hasMoreElements();) {
+                ZipEntry ze = en.nextElement();
+                String n = ze.getName();
+                if (!n.endsWith(".json")) continue;
                 int slash = n.indexOf('/', 7);
                 if (slash < 0 || slash == 7) continue;
                 String ns = n.substring(7, slash);
-                if (ns.equals("minecraft")) continue;   // the patch set's vanilla 26.4 definitions are already registered
-                int di = n.indexOf("/items/", slash);
-                int mi = n.indexOf("/models/item/", slash);
-                String rel = null;
-                if (di >= 0 && (mi < 0 || di < mi)) rel = n.substring(di + 7, n.length() - 5);
-                else if (mi >= 0) rel = n.substring(mi + 13, n.length() - 5);
-                if (rel != null && !rel.isEmpty()) modded.add(ns + ":" + rel);
+                if (n.startsWith("assets/")) {
+                    if (ns.equals("minecraft")) continue;   // the patch set's vanilla 26.4 definitions are already registered
+                    int di = n.indexOf("/items/", slash);
+                    int mi = n.indexOf("/models/item/", slash);
+                    String rel = null;
+                    if (di >= 0 && (mi < 0 || di < mi)) rel = n.substring(di + 7, n.length() - 5);
+                    else if (mi >= 0) rel = n.substring(mi + 13, n.length() - 5);
+                    if (rel != null && !rel.isEmpty()) modded.add(ns + ":" + rel);
+                } else if (n.startsWith("data/")) {
+                    String text;
+                    try (var in = zf.getInputStream(ze)) {
+                        text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                    }
+                    Matcher m = ITEM_ID_TOKEN.matcher(text);
+                    while (m.find()) referenced.add(m.group(1));
+                }
             }
         }
+        // THE TRIM (0.1.24): only the ids the pack's data references are registered - the ~8,000 unreferenced ones
+        // (library-namespace items no recipe, tag, loot table or worldgen file mentions) would each cost the exe's
+        // items stage ~3.3 ms of UI-thread compute for nothing (see the method's doc comment)
+        int candidates = modded.size();
+        modded.retainAll(referenced);
         List<String> lines = Files.readAllLines(itemsTxt);
         int markerAt = -1;
         for (int i = 0; i < lines.size(); i++)
@@ -576,8 +640,35 @@ public final class Launch {
         for (String id : modded)
             if (have.add(id)) { out.append(id).append(" - 64 - -\n"); ++added; }
         Files.writeString(itemsTxt, out.toString());
-        log("the modded items' registration: " + modded.size() + " modded item ids in " + jar.getFileName()
-            + ", " + added + " appended to " + itemsTxt + " (the registry now holds " + have.size() + " items)");
+        log("the modded items' registration: " + candidates + " modded item ids in " + jar.getFileName()
+            + ", " + modded.size() + " of them referenced by the pack's data, " + added
+            + " appended to " + itemsTxt + " (the registry now holds " + have.size() + " items)");
+    }
+
+    /** THE WER HANG-KILL EXCLUSION (0.1.24, the 0.1.23 Combo run's exit 1 with zero FATAL): Windows Error Reporting closes
+     *  an application whose window stops pumping messages for ~5 minutes - event 1002 AppHangB1 "stopped interacting with
+     *  Windows and was closed" - and that is exactly how the 0.1.23 run ended: the engine reached the title screen,
+     *  imported the world, started the loader's items stage (89,901 items, ~3.3 ms each = ~5 minutes of UI-thread
+     *  compute) and WER killed the unresponsive window at ~295 s - before --watchdog 900 could fire, with no FATAL of
+     *  the engine's own and no crash dump. The prebuilt exe computes on the UI thread (its watchdog needs the message
+     *  loop to fire too), so the only lever the mod has is to keep WER from closing the program at all:
+     *  ExcludedApplications "MimicEngine.exe" under the WER key. HKCU needs no admin; reg add -f is idempotent and
+     *  re-runs every launch (cost ~0). No timeout registry value extends the ~5-minute hang-kill itself (web-verified
+     *  2026-12-23: HungAppTimeout governs the shutdown/End-Task dialogs only, the Hangs key only configures hang
+     *  dumps, NHRTimes absent, and the per-app exclusion is the documented lever - MSDN WER Settings / WerAddExcludedApplication). */
+    static void werExclude() {
+        try {
+            Process p = new ProcessBuilder("reg.exe", "add",
+                    "HKCU\\Software\\Microsoft\\Windows\\Windows Error Reporting\\ExcludedApplications",
+                    "/v", EXE, "/t", "REG_SZ", "/d", "", "/f")
+                    .redirectErrorStream(true).start();
+            String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+            int code = p.waitFor();
+            log("the WER hang-kill exclusion: " + EXE + (code == 0 ? " excluded (reg add exit 0)"
+                    : " NOT excluded (reg add exit " + code + ": " + out + ")"));
+        } catch (Throwable t) {
+            log("the WER hang-kill exclusion could not be written (" + t + ") - a long loader stage may be hang-killed by Windows");
+        }
     }
 
     /** The instance's mod jars, in name order (the merge's conflict rule: the first jar holding a path wins, so the order is
