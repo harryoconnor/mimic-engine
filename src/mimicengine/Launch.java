@@ -139,6 +139,10 @@ public final class Launch {
             migrateOldFolder(p.gameDir());
             Path bin = p.gameDir().resolve(MOD_ID).resolve("bin");
             extract(bin, p.version());
+            // THE WER HANG-KILL EXCLUSION (0.1.25, see werExclude): moved AHEAD of the merge - WER hang-kills java.exe
+            // itself too (2026-12-23 22:39:50/52 paired AppHangB1 events killed BOTH concurrent JVMs mid-merge), so the
+            // exclusion must be in place BEFORE the ~7-minute merge runs, not only before the exe starts
+            werExclude();
             // THE GAME'S JAR AUGMENTED (see augment): the program reads 26.4 content, a 1.21.1 jar holds none of it
             Path gameJar = p.gameJar();
             try {
@@ -178,9 +182,6 @@ public final class Launch {
             } catch (Throwable t) {
                 log("the settings bridge could not run (" + t + "): the render module's settings stand as they are");
             }
-            // THE WER HANG-KILL EXCLUSION (0.1.24, see werExclude): Windows closes apps whose window stops pumping messages
-            // for ~5 minutes - the 0.1.23 run's engine was killed this way mid items-stage, zero FATAL, exit 1 after 318 s
-            werExclude();
             List<String> command = new ArrayList<>();
             command.add(bin.resolve(EXE).toString());
             command.add("--from-mod");
@@ -689,19 +690,28 @@ public final class Launch {
      *  ExcludedApplications "MimicEngine.exe" under the WER key. HKCU needs no admin; reg add -f is idempotent and
      *  re-runs every launch (cost ~0). No timeout registry value extends the ~5-minute hang-kill itself (web-verified
      *  2026-12-23: HungAppTimeout governs the shutdown/End-Task dialogs only, the Hangs key only configures hang
-     *  dumps, NHRTimes absent, and the per-app exclusion is the documented lever - MSDN WER Settings / WerAddExcludedApplication). */
+     *  dumps, NHRTimes absent, and the per-app exclusion is the documented lever - MSDN WER Settings / WerAddExcludedApplication).
+     *  0.1.25 EXTENDS THE EXCLUSION TO THE JVM: WER also kills java.exe - the 2026-12-23 22:39 paired run (two
+     *  concurrent JVMs, contention doubled the merge past ~6.7 min) produced TWO Application/1002 AppHangB1 events
+     *  at 22:39:50/52, both "java.exe version 25.0.5.1 stopped interacting with Windows", and neither JVM reached the
+     *  exe. The mod's own merge phase runs on modloading-worker-0 with the main thread parked (no message pump), so
+     *  on a slow or contended machine the MERGE itself - not just the exe's items stage - can be hang-killed. The
+     *  exclusion is therefore written for MimicEngine.exe, java.exe and javaw.exe, and run() calls it BEFORE augment(). */
     static void werExclude() {
-        try {
-            Process p = new ProcessBuilder("reg.exe", "add",
-                    "HKCU\\Software\\Microsoft\\Windows\\Windows Error Reporting\\ExcludedApplications",
-                    "/v", EXE, "/t", "REG_SZ", "/d", "", "/f")
-                    .redirectErrorStream(true).start();
-            String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
-            int code = p.waitFor();
-            log("the WER hang-kill exclusion: " + EXE + (code == 0 ? " excluded (reg add exit 0)"
-                    : " NOT excluded (reg add exit " + code + ": " + out + ")"));
-        } catch (Throwable t) {
-            log("the WER hang-kill exclusion could not be written (" + t + ") - a long loader stage may be hang-killed by Windows");
+        for (String app : new String[] {EXE, "java.exe", "javaw.exe"}) {
+            try {
+                Process p = new ProcessBuilder("reg.exe", "add",
+                        "HKCU\\Software\\Microsoft\\Windows\\Windows Error Reporting\\ExcludedApplications",
+                        "/v", app, "/t", "REG_SZ", "/d", "", "/f")
+                        .redirectErrorStream(true).start();
+                String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+                int code = p.waitFor();
+                log("the WER hang-kill exclusion: " + app + (code == 0 ? " excluded (reg add exit 0)"
+                        : " NOT excluded (reg add exit " + code + ": " + out + ")"));
+            } catch (Throwable t) {
+                log("the WER hang-kill exclusion for " + app + " could not be written (" + t
+                    + ") - a long loader stage may be hang-killed by Windows");
+            }
         }
     }
 
