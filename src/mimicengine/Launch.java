@@ -353,7 +353,7 @@ public final class Launch {
         Files.createDirectories(dir);
         Path tmp = dir.resolve(AUGMENTED + ".tmp");
         int copied = 0, replaced = 0, stale = 0;
-        int modAdded = 0, modSkipped = 0, trimBridged = 0, recipeBridged = 0;
+        int modAdded = 0, modSkipped = 0, trimBridged = 0, recipeBridged = 0, tagBridged = 0, tagCanonicalized = 0;
         Set<String> modNamespaces = new HashSet<>();
         try (ZipInputStream src = new ZipInputStream(Files.newInputStream(gameJar));
              ZipInputStream patchIn = new ZipInputStream(new ByteArrayInputStream(patch));
@@ -408,6 +408,29 @@ public final class Launch {
                             String bridged = recipeBridge(new String(entry, StandardCharsets.UTF_8));
                             if (bridged != null) { entry = bridged.getBytes(StandardCharsets.UTF_8); ++recipeBridged; }
                         }
+                        // THE TAGS' BRIDGE (0.1.19): a mod's 1.21.1-format tag json stops the 26.4-native exe
+                        // (see tagBridge) - its {"id": ...} value entries unwrapped to bare ids on their way in
+                        if (isTagJson(name)) {
+                            String bridged = tagBridge(new String(entry, StandardCharsets.UTF_8));
+                            if (bridged != null) { entry = bridged.getBytes(StandardCharsets.UTF_8); ++tagBridged; }
+                            // THE TAGS' CANONICALISATION (0.1.20, Combo's tag FATAL surviving 0.1.19's bridge):
+                            // the exe reads every tag from data/minecraft/tags/<type>/ with the tag id as the
+                            // file name - "data/minecraft/tags/item/acacia_logs.json" for minecraft:acacia_logs
+                            // (the patch set's own 241 item tags, zero colons) and
+                            // "data/minecraft/tags/item/allthewizardgear:allthemodium_smithing.json" for a
+                            // mod-namespace tag (the tag FATAL's own path) - and stops on the first id whose
+                            // file is missing: "the recipes were not read: not a item tag in the jar: ...".
+                            // The mod's own file is kept AND a copy with the same (bridged) content goes in at
+                            // the canonical path, so scanning the minecraft directory and looking an id up
+                            // both find it.
+                            String canonical = canonicalTagPath(name);
+                            if (canonical != null && written.add(canonical)) {
+                                dst.putNextEntry(new ZipEntry(canonical));
+                                dst.write(entry);
+                                dst.closeEntry();
+                                ++tagCanonicalized;
+                            }
+                        }
                         dst.putNextEntry(new ZipEntry(name));
                         dst.write(entry);
                         dst.closeEntry();
@@ -444,6 +467,8 @@ public final class Launch {
                 + (modSkipped > 0 ? ", " + modSkipped + " shared paths kept as the game's and the patch set's" : "")
                 + (trimBridged > 0 ? ", " + trimBridged + " trim materials bridged to 26.4" : "")
                 + (recipeBridged > 0 ? ", " + recipeBridged + " recipes bridged to 26.4" : "")
+                + (tagBridged > 0 ? ", " + tagBridged + " tag files bridged to 26.4" : "")
+                + (tagCanonicalized > 0 ? ", " + tagCanonicalized + " tags canonicalised to the exe's lookup paths" : "")
                 + ", namespaces " + modNamespaces.size() + ")")
             + " -> " + out);
         return out;
@@ -526,6 +551,76 @@ public final class Launch {
         String out = text.replaceAll("\\{\\s*\"item\"\\s*:\\s*\"([^\"]*)\"\\s*\\}", "\"$1\"");
         out = out.replaceAll("\\{\\s*\"tag\"\\s*:\\s*\"([^\"]*)\"\\s*\\}", "\"#$1\"");
         return out.equals(text) ? null : out;
+    }
+
+    /** The mod tag files: data/<ns>/tags/<any subpath> json (item, block, fluid, entity_type, enchantment, ... -
+     *  the exe reads every registry's tags and names each family in its FATAL: "not a item tag / block tag /
+     *  structure tag / biome tag / fluid tag / enchantment tag in the jar"). Advancements' and recipes' jsons
+     *  never sit under a tags/ segment, so the namespace-segment check leaves them out. */
+    static boolean isTagJson(String name) {
+        if (!name.startsWith("data/") || !name.endsWith(".json")) return false;
+        int ns = name.indexOf('/', 5);
+        if (ns < 0) return false;
+        return name.substring(ns + 1).startsWith("tags/");
+    }
+
+    /** THE TAGS' BRIDGE (0.1.19, Combo's tag FATAL): 26.4's tag jsons list their entries as bare id strings
+     *  ("minecraft:oak_planks", "#c:ingots/allthemodium" - the 26.4 patch set: 241 of 241 item tags, zero
+     *  object entries, zero optional/required markers), while the 1.21.1 mods wrap entries in
+     *  {"id": ..., "required": ...} objects (Combo: 6,138 of 18,622 tag files, from four shapes - id-first,
+     *  required-first, _comment-bearing, id-only). The 26.4-native exe reads such a file as NO tag at all and
+     *  stops on the first recipe referencing one: "the recipes were not read: not a item tag in the jar:
+     *  data/minecraft/tags/item/allthewizardgear:allthemodium_smithing.json" - the mod's file sits at
+     *  data/allthewizardgear/tags/item/, so the reported path is the exe's own fallback lookup, not the file
+     *  that failed to load. Every flat object holding an "id" string inside a tag file is unwrapped here on
+     *  its way into the augmented jar to its bare id - any other keys (_comment, required) go with it, the
+     *  entry keeps its place in the values array, and #tag refs are untouched. The regex cannot span objects
+     *  (no braces inside the match), so the top-level {"replace": ..., "values": [...]} object is never
+     *  rewritten wholesale.
+     *  0.1.20 (Combo's 54 remaining "id" files): the conditional-entry shape - an object holding "id" PLUS
+     *  nested condition arrays ({"id": ..., "fabric:load_conditions": [{...}], "neoforge:conditions": [{...}]},
+     *  supplementaries/sable and friends) - defeats the flat regex (a brace inside the match), so a second
+     *  pass allows exactly one nesting level: the inner {..} objects are consumed as units and the whole
+     *  entry still unwraps to its bare id, the conditions going with it (26.4's tag format has no place for
+     *  them: the patch set carries zero object entries, zero conditions, zero required markers). A lazy tail
+     *  always stops at the entry's OWN closing brace - every earlier "}" sits inside a consumed unit - so
+     *  sibling entries and the top-level object are never over-matched.
+     *  0.1.20 also strips the "replace" key: 26.4's top-level tag files carry NONE (the patch set: 917 of
+     *  917 without one - the 10 carrying it sit in datapacks/ sub-folders, another loader's files), and the
+     *  1.21.1 mods' "replace": false files are exactly the ones the exe stopped on (allthewizardgear's tag
+     *  FATAL'd with the key present). Additive semantics are 26.4's anyway; a "replace": true tag merges
+     *  like any other. Returns the rewritten text, or null where the file already uses the 26.4 forms. */
+    static String tagBridge(String text) {
+        String out = text.replaceAll("\\{[^{}]*?\"id\"\\s*:\\s*\"([^\"]*)\"[^{}]*?\\}", "\"$1\"");
+        out = out.replaceAll("\\{[^{}]*?\"id\"\\s*:\\s*\"([^\"]*)\"(?:[^{}]|\\{[^{}]*\\})*?\\}", "\"$1\"");
+        out = out.replaceAll("\"replace\"\\s*:\\s*(?:true|false)\\s*,\\s*", "");
+        out = out.replaceAll(",\\s*\"replace\"\\s*:\\s*(?:true|false)\\s*", "");
+        return out.equals(text) ? null : out;
+    }
+
+    /** THE TAGS' CANONICAL PATH (0.1.20, Combo's tag FATAL): the exe reads every tag from
+     *  data/minecraft/tags/<type>/ with the tag id as the file name - "data/minecraft/tags/item/acacia_logs.json"
+     *  for minecraft:acacia_logs (the patch set's own tags, zero colons) and the id verbatim for a
+     *  mod-namespace tag, "data/minecraft/tags/item/allthewizardgear:allthemodium_smithing.json" (the tag
+     *  FATAL's own path). A mod tag file data/<ns>/tags/<type>/<rel>.json therefore also goes in at
+     *  data/minecraft/tags/<type>/<ns>:<rel>.json - subdirectories kept (the patch set has 263 nested tag
+     *  files of its own, e.g. tags/banner_pattern/pattern_item/creeper.json), ".json" at the end, so the
+     *  id stays derivable from the path either way. Null for minecraft-namespace files (already canonical)
+     *  and for paths that are not tags/<type>/<file>.json. */
+    static String canonicalTagPath(String name) {
+        if (!name.startsWith("data/")) return null;
+        int nsEnd = name.indexOf('/', 5);
+        if (nsEnd < 0) return null;
+        String ns = name.substring(5, nsEnd);
+        if (ns.equals("minecraft")) return null;
+        String rest = name.substring(nsEnd + 1);
+        if (!rest.startsWith("tags/")) return null;
+        int typeEnd = rest.indexOf('/', 5);
+        if (typeEnd < 0) return null;
+        String type = rest.substring(5, typeEnd);
+        String rel = rest.substring(typeEnd + 1);
+        if (rel.isEmpty() || !rel.endsWith(".json")) return null;
+        return "data/minecraft/tags/" + type + "/" + ns + ":" + rel;
     }
 
     /** The mod materials whose palette is known by name (probe_trim5: the four the Combo instance's mods inject into the
