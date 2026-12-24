@@ -190,6 +190,12 @@ public final class Launch {
             // THE LAUNCHER'S SWITCHES (a family's launcher, a server's own): never dropped - the program turns multiplayer or chat off as the game would
             if (p.disableMultiplayer()) command.add("--disable-multiplayer");
             if (p.disableChat()) command.add("--disable-chat");
+            // THE WATCHDOG (0.1.23): with 88,215 modded items appended to the registry (89,901 total), the items stage outgrows the
+            // program's 60 s per-stage deadline - "FATAL: THE WATCHDOG: \"the loader: the items\" has not moved on for 60 s" (the
+            // 0.1.22 run; the loader thread was at 100% CPU in real wide-string work, not parked on a dialog). 15 minutes for every
+            // stage; --watchdog S is a real exe flag (probe_watchdog.py: flag table @44823288, test usages "--watchdog 5"/"--watchdog 3").
+            command.add("--watchdog");
+            command.add("900");
             // THE SHADER TRANSLATION's flags (see ShaderTranslation): per session, never written to the options - the pack's water
             // vision and shadow distance, as the program's own command line takes them
             command.addAll(shaderFlags);
