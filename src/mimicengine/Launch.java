@@ -28,6 +28,7 @@ import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -134,6 +135,13 @@ public final class Launch {
                 gameJar = augment(gameJar, p.gameDir().resolve(MOD_ID), p.version());
             } catch (Throwable t) {
                 log("the jar could not be augmented (" + t + "): the game's own jar is used");
+            }
+            // THE MODDED ITEMS' REGISTRATION (0.1.22, see modItemsBridge): the exe's item registry is bin/data/items.txt and
+            // it holds vanilla items only - the modded ids are appended here, after the refresh and the merge, before the exe starts
+            try {
+                modItemsBridge(gameJar, bin);
+            } catch (Throwable t) {
+                log("the modded items' registration failed (" + t + "): the engine's registry stays vanilla-scale");
             }
             // MOD SUPPORT (see ModCompat): which render-adjacent mods the user has installed alongside the engine (Iris, Sodium,
             // Colorwheel, Flywheel, Oculus, Embeddium, Canvas) - logged once, so the log says what the engine coexists with and
@@ -505,6 +513,65 @@ public final class Launch {
                 + ", namespaces " + modNamespaces.size() + ")")
             + " -> " + out);
         return out;
+    }
+
+    /** THE MODDED ITEMS' REGISTRATION (0.1.22, Combo's recipe FATAL surviving 0.1.21's synthesized definitions): the exe's
+     *  item registry is bin/data/items.txt - the ONE "items.txt" literal in its string table, among the data files it reads
+     *  at startup (probe_exe8.py) - 1,686 vanilla lines, zero modded namespaces, plus the handful of items the exe knows by
+     *  heart ("1696 items to hold"). The jar's assets/&lt;ns&gt;/items/ definitions are consulted ONLY for the minecraft
+     *  namespace (the exe hardcodes the "assets/minecraft/items/" path fragment; no per-namespace read exists), which is why
+     *  0.1.21's 86,738 synthesized definitions never entered the registry and the identical FATAL fired: "the recipes were
+     *  not read: an item of #allthewizardgear:allthemodium_smithing the registry has not got:
+     *  allthemodium:allthemodium_upgrade_smithing_template". So the modded items are appended to items.txt itself here:
+     *  every assets/&lt;ns&gt;/items/&lt;id&gt;.json or assets/&lt;ns&gt;/models/item/&lt;rel&gt;.json path of a
+     *  non-vanilla namespace in the jar the exe is started with becomes a "NAME - 64 - -" line - the file's own schema
+     *  ("NAME BLOCK STACK ALSO PLACE": the item; the block it places or -; the most in one slot; other blocks this item
+     *  stands for or -; the placing rule or -) - under a marker comment. The program's own refresh rewrites items.txt from
+     *  the manifest on every launch (the appended file's SHA never matches the manifest's), so this runs after extract()
+     *  every launch; the marker cut keeps a stale appended section from doubling if a refresh ever skips the file. */
+    static final String ITEMS_MARKER = "# not-a-mimic-engine modded items (";
+    static void modItemsBridge(Path jar, Path bin) throws IOException {
+        Path itemsTxt = bin.resolve("data").resolve("items.txt");
+        if (!Files.isRegularFile(itemsTxt)) {
+            log("the modded items' registration has no " + itemsTxt + " to append to - the registry stays vanilla-scale");
+            return;
+        }
+        Set<String> modded = new LinkedHashSet<>();
+        try (ZipFile zf = new ZipFile(jar.toFile())) {
+            for (Enumeration<? extends ZipEntry> e = zf.entries(); e.hasMoreElements();) {
+                String n = e.nextElement().getName();
+                if (!n.startsWith("assets/") || !n.endsWith(".json")) continue;
+                int slash = n.indexOf('/', 7);
+                if (slash < 0 || slash == 7) continue;
+                String ns = n.substring(7, slash);
+                if (ns.equals("minecraft")) continue;   // the patch set's vanilla 26.4 definitions are already registered
+                int di = n.indexOf("/items/", slash);
+                int mi = n.indexOf("/models/item/", slash);
+                String rel = null;
+                if (di >= 0 && (mi < 0 || di < mi)) rel = n.substring(di + 7, n.length() - 5);
+                else if (mi >= 0) rel = n.substring(mi + 13, n.length() - 5);
+                if (rel != null && !rel.isEmpty()) modded.add(ns + ":" + rel);
+            }
+        }
+        List<String> lines = Files.readAllLines(itemsTxt);
+        int markerAt = -1;
+        for (int i = 0; i < lines.size(); i++)
+            if (lines.get(i).startsWith(ITEMS_MARKER)) { markerAt = i; break; }
+        List<String> kept = markerAt < 0 ? lines : lines.subList(0, markerAt);
+        Set<String> have = new HashSet<>();
+        for (String l : kept) {
+            int sp = l.indexOf(' ');
+            if (!l.startsWith("#") && sp > 0) have.add(l.substring(0, sp));
+        }
+        StringBuilder out = new StringBuilder();
+        for (String l : kept) out.append(l).append('\n');
+        out.append(ITEMS_MARKER).append(modded.size()).append(" ids, appended at launch so the exe's registry has them)\n");
+        int added = 0;
+        for (String id : modded)
+            if (have.add(id)) { out.append(id).append(" - 64 - -\n"); ++added; }
+        Files.writeString(itemsTxt, out.toString());
+        log("the modded items' registration: " + modded.size() + " modded item ids in " + jar.getFileName()
+            + ", " + added + " appended to " + itemsTxt + " (the registry now holds " + have.size() + " items)");
     }
 
     /** The instance's mod jars, in name order (the merge's conflict rule: the first jar holding a path wins, so the order is
