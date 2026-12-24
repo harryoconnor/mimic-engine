@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "id": "mimic-engine",
+  "id": "not-a-mimic-engine",
   "version": "${version}",
-  "name": "Mimic Engine",
+  "name": "Not-A-Mimic-Engine",
   "description": "Plays Minecraft in its own native engine, built to stay fast at long view distances. Its title screen replaces vanilla's: the V button starts the normal game.",
   "authors": ["harryoconnor"],
   "license": "All-Rights-Reserved",
-  "icon": "assets/mimic-engine/icon.png",
+  "icon": "assets/not-a-mimic-engine/icon.png",
   "environment": "client",
   "entrypoints": {
     "preLaunch": ["mimicengine.PreLaunch"]
   },
   "depends": {
     "fabricloader": ">=0.16.0",
-    "minecraft": ">=26.4 <26.5-"
+    "minecraft": ">=1.20"
   }
 }

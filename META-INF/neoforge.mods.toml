@@ -1,0 +1,46 @@
+# Not-A-Mimic-Engine on NeoForge 26.x: the twin twin of META-INF/mods.toml (same jar, same version stamp - tools/build.py writes all three).
+# Why this file exists: the 26.x loader (fancymodloader) classifies jars by FILE PRESENCE - a jar holding a bare
+# META-INF/mods.toml is "for Minecraft Forge or an older version of NeoForge" and is SKIPPED (the 0.1.7 jar's exact
+# fate on 26.2), while a jar holding META-INF/neoforge.mods.toml is claimed by JarModsDotTomlModFileReader as a
+# NeoForge mod. The reader runs BEFORE the skip-detection, so the jar ships BOTH: mods.toml for Forge 47/52
+# (1.20.1/1.21.1), this one for NeoForge 26.x (and NeoForge 21.x, whose loader also reads neoforge.mods.toml).
+#
+# modLoader/loaderVersion ARE present AND at the ROOT, against the original design note: loader 4.0.45 (NeoForge
+# 21.x) throws "Missing ModLoader in file" for any file it parses WITHOUT a modLoader key at the root (the 1.21.1
+# crash - Create Ultimate Selection 2 / All of Create / All Ultimate Selection), while 26.x only defaults when it
+# is absent. All three loader generations (4.0.45, 11.0.16, 13.0.0) look these keys up at the ROOT of the config,
+# never inside [[mods]] - 439 of the 441 real NeoForge 21.1 mods in All Ultimate Selection do the same. Both
+# fancymodloader generations ship javafml + lowcodefml language providers, and this jar ships the neoforged @Mod
+# annotation (NeoForgePreLaunch), so javafml is correct and universal. loaderVersion "[1,)" matches the mods.toml
+# twin. No entrypoint keys: the mod is discovered by its @Mod annotations - ForgePreLaunch's (Forge 47/52) and
+# NeoForgePreLaunch's (21.x/26.x) - both calling the one boot.
+#
+#   ${version}  stamped from program/files.txt's "# version" line at build time, same as the other two metadata files.
+
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "not_a_mimic_engine"
+version = "${version}"
+displayName = "Not-A-Mimic-Engine"
+authors = "harryoconnor"
+description = '''
+Plays Minecraft in its own native engine, built to stay fast at long view distances.
+Its title screen replaces vanilla's: the V button starts the normal game.
+'''
+
+[[dependencies.not_a_mimic_engine]]
+modId = "neoforge"
+mandatory = false
+versionRange = "[1,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.not_a_mimic_engine]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,)"
+ordering = "NONE"
+side = "CLIENT"

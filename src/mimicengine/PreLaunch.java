@@ -26,7 +26,7 @@ public final class PreLaunch implements PreLaunchEntrypoint {
             // command line or a log (the program checks the account with Mojang's services: its shell/account.h)
             token = Launch.argument(loader.getLaunchArguments(false), "--accessToken");
         } catch (Throwable t) {
-            Launch.fail("Mimic Engine could not find the game's paths:\n" + t);
+            Launch.fail("Not-A-Mimic-Engine could not find the game's paths:\n" + t);
             return;
         }
         Launch.run(paths, token, test);
