@@ -1,0 +1,18 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All-Rights-Reserved"
+
+[[mods]]
+modId="mimic_engine"
+version="${version}"
+displayName="Mimic Engine"
+authors="harryoconnor"
+description="Plays Minecraft in its own native engine, built to stay fast at long view distances. Its title screen replaces vanilla's: the V button starts the normal game."
+logoFile="assets/mimic-engine/icon.png"
+
+[[dependencies.mimic_engine]]
+modId="minecraft"
+mandatory=true
+versionRange="[${game},${game_next})"
+ordering="NONE"
+side="CLIENT"

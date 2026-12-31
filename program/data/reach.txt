@@ -1,6 +1,6 @@
-# data/reach.txt - THE REACH TABLE (plans/redstone.md 12.1, 12.5; the evidence is plans/reach.md). Read 2026-11-07 out of
-# the game's decompiled source, net\minecraft\world\level\block (26.3): one line per block class
-# that data/behaviours.txt names with any of the hooks n s p e, plus every class that overrides affectNeighborsAfterRemoval,
+# data/reach.txt - THE REACH TABLE (plans/redstone.md 12.1, 12.5; the evidence is plans/reach.md). 2026-11-07,
+# the game's blocks (26.3): one line per block class
+# that tables/behaviours.txt names with any of the hooks n s p e, plus every class that overrides affectNeighborsAfterRemoval,
 # updateIndirectNeighbourShapes, stepOn, fallOn, onProjectileHit, or a tick/randomTick that writes. Covered: 210 of the
 # 210 classes behaviours.txt lists with n/s/p/e, plus 19 others (229 lines). Collection classes are expanded as
 # behaviours.txt expands them (the sixteen dyed and the eight copper forms share their class's line).

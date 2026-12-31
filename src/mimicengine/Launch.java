@@ -5,12 +5,16 @@
 // program's environment, never on a command line or in a log: the program checks the account with Mojang's services), then waited for:
 //   exit 0  the window was closed: the JVM ends, and the launcher comes back;
 //   exit 2  "Title screen": run() returns, and vanilla starts in its own window;
+//   exit 77 the game's files were not read: started once more, another way (GameCopy.java) - or, where a later hotfix was not read and the launcher keeps no copy
+//           of the version this was built for, said with what to do, and vanilla starts;
 //   else    a failure of ours (or the exe missing, or not writable): a message box naming it, then a failure exit.
 // Its files' copies and the exe's start are tried as the program's own save writes are (ten tries, waits between): a scanner holding the
 // exe just written refuses its start a moment, and a launch must not fail for that. A file another running copy of the program holds (an
 // older version's exe still open from another game) is refused all ten times: then the plain failure says so.
 // Never vanilla on a failure of ours: an error is shown, not hidden.
-// THE ONE PLATFORM: the program is 64-bit Windows' (x64); on any other system platform() says so and vanilla starts.
+// THE TWO PLATFORMS: the program is made for 64-bit Windows and 64-bit Linux (x64), each system's download holding its own (a release's files are
+// named for their system: -windows.jar, -linux.jar, and each one's -older-cpus.jar); on any other system, or with the other system's download,
+// platform() says so and vanilla starts.
 // Testable without Fabric: main(--game-dir DIR --jar JAR --assets DIR --asset-index ID --version V [--username NAME] [--test MODE])
 // runs the same code with the paths given; -Dmimic.engine.test=MODE (or --test) - title-shot=PATH makes the exe draw its title screen
 // hidden to PATH and exit, args=FLAGS starts it with its own flags, os=NAME/ARCH pretends another system - and the JVM ends whatever
@@ -30,10 +34,14 @@ import java.util.Locale;
 
 public final class Launch {
     public static final String MOD_ID = "mimic-engine";
-    public static final String EXE = "MimicEngine.exe";
+    static final String WINDOWS_EXE = "MimicEngine.exe", LINUX_EXE = "MimicEngine";
+    static final boolean LINUX = System.getProperty("os.name", "").toLowerCase(Locale.ROOT).startsWith("linux");
+    public static final String EXE = LINUX ? LINUX_EXE : WINDOWS_EXE;
+    static final int GLIBC = 34;   // (2.34: the oldest C library the Linux program starts on)
     static final String RESOURCE_ROOT = "/mimic-engine/bin/";   // the embedded files, under this path in the jar
     static final String MANIFEST = "files.txt";                 // "SHA256 SIZE PATH" a line, as the program's export writes it
     static final String STAMP = "version.txt";                  // the version the folder was last written for
+    static final String RELEASES = "https://github.com/harryoconnor/mimic-engine/releases/latest";
     static final int EXIT_VANILLA = 2;
 
     static final String TOKEN_ENV = "MIMIC_ENGINE_ACCESS_TOKEN";   // THE ACCOUNT's token, the program's environment alone
@@ -46,9 +54,10 @@ public final class Launch {
 
     private Launch() {}
 
-    /** THE ONE PLATFORM: true on 64-bit Windows (x64), the program's system. On any other the player is told - the log always, a message
-     *  box where there is a screen - and false: the caller returns and vanilla starts. The test mode os=NAME/ARCH pretends that system,
-     *  says it in the log alone (a test shows no window) and ends the JVM, so no vanilla window opens from a test either. */
+    /** THE TWO PLATFORMS: true on 64-bit Windows and 64-bit Linux (x64) with that system's own download. On any other system, or with the
+     *  other's download, the player is told - the log always, a message box where there is a screen - and false: the caller returns and
+     *  vanilla starts. The test mode os=NAME/ARCH pretends that system, says it in the log alone (a test shows no window) and ends the JVM,
+     *  so no vanilla window opens from a test either. */
     public static boolean platform(String testMode) {
         String os = System.getProperty("os.name", ""), arch = System.getProperty("os.arch", "");
         boolean test = testMode != null && testMode.startsWith("os=");
@@ -58,9 +67,18 @@ public final class Launch {
             arch = pretend.length > 1 ? pretend[1] : arch;
             log("the test's system: " + os + " (" + arch + "), pretended");
         }
-        boolean ok = os.toLowerCase(Locale.ROOT).startsWith("windows") && (arch.equals("amd64") || arch.equals("x86_64"));
+        String system = os.toLowerCase(Locale.ROOT);
+        boolean windows = system.startsWith("windows"), linux = system.startsWith("linux");
+        boolean made = (windows || linux) && (arch.equals("amd64") || arch.equals("x86_64"));
+        // (the other system's download: it holds that one's program and not this one's. A jar with neither is a broken one, which extract() says)
+        boolean other = made && !holds(windows ? WINDOWS_EXE : LINUX_EXE) && holds(windows ? LINUX_EXE : WINDOWS_EXE);
+        boolean ok = made && !other;
         if (!ok) {
-            String message = "Mimic Engine runs on 64-bit Windows only (this computer is " + os + ", " + arch + ").\nThe normal game will start.";
+            String message = other
+                ? "This is Mimic Engine's download for " + (windows ? "Linux" : "Windows") + ", and this computer runs " + (windows ? "Windows" : "Linux")
+                  + ".\nPut the " + (windows ? "Windows" : "Linux") + " one in the mods folder instead - the same release's file with "
+                  + (windows ? "-windows" : "-linux") + " in its name:\n" + RELEASES + "\nThe normal game will start."
+                : "Mimic Engine runs on 64-bit Windows and 64-bit Linux only (this computer is " + os + ", " + arch + ").\nThe normal game will start.";
             log(message.replace("\n", " "));
             if (!test) show(message, false);
         }
@@ -71,6 +89,28 @@ public final class Launch {
         return ok;
     }
 
+    /** True where this jar holds the program file named. */
+    static boolean holds(String file) { return Launch.class.getResource(RESOURCE_ROOT + file) != null; }
+
+    /** A loader's early service's start (NeoForge's, Forge's): the paths from the launch's arguments alone, then the whole run. Returns where the
+     *  loader's own game should start - the Title screen button, another system, or a game this mod is not for (the loader then says so). */
+    static void fromArguments(Path gameDir, String[] args) {
+        String test = System.getProperty("mimic.engine.test");
+        if (!platform(test)) return;
+        Paths paths;
+        try {
+            paths = Find.paths(gameDir.toAbsolutePath(), null, args);
+            if (!Find.forThisGame(paths.gameJar())) {
+                log(paths.gameJar() + " is not the game this mod is for: the program not started");
+                return;
+            }
+        } catch (Throwable t) {
+            fail("Mimic Engine could not find the game's paths:\n" + t);
+            return;
+        }
+        run(paths, argument(args, "--accessToken"), test);
+    }
+
     /** The whole run. Returns only when vanilla should start; otherwise the JVM ends here. `accessToken` the launcher's (null: none - the program
      *  then refuses play, and says why). */
     public static void run(Paths p, String accessToken, String testMode) {
@@ -78,12 +118,17 @@ public final class Launch {
             log("version " + p.version() + ", game directory " + p.gameDir() + ", jar " + p.gameJar() + ", assets " + p.assetsDir() + " index "
                 + p.assetIndex());
             Path bin = p.gameDir().resolve(MOD_ID).resolve("bin");
+            Path game = GameCopy.second() ? GameCopy.secondOf(p.gameJar()) : GameCopy.of(bin, p.gameJar());
+            GameTables.Wanted tables = GameTables.begin(bin, game, p.gameJar());   // (first, so a first launch's are made while the rest is written out)
             extract(bin, p.version());
             List<String> command = new ArrayList<>();
             command.add(bin.resolve(EXE).toString());
             command.add("--from-mod");
+            // THE LAUNCHER'S STOP: its button ends this Java alone - the program watches it, and then saves and quits as at its window's X
+            command.add("--launcher-pid");
+            command.add(Long.toString(ProcessHandle.current().pid()));
             command.add("--jar");
-            command.add(p.gameJar().toString());
+            command.add(game.toString());
             command.add("--assets");
             command.add(p.assetsDir().toString());
             command.add("--asset-index");
@@ -98,9 +143,20 @@ public final class Launch {
                 command.add("--uuid");
                 command.add(p.uuid());
             }
+            tables.tell(command);
             // THE LAUNCHER'S SWITCHES (a family's launcher, a server's own): never dropped - the program turns multiplayer or chat off as the game would
             if (p.disableMultiplayer()) command.add("--disable-multiplayer");
             if (p.disableChat()) command.add("--disable-chat");
+            // THE LAUNCHER'S SERVICES (Find.java): a launcher that answers the game's requests itself (the Modrinth app's sandbox)
+            String discovery = Find.discoveryUrl(), services = Find.servicesHost();
+            if (!discovery.isEmpty()) {
+                command.add("--discovery-url");
+                command.add(discovery);
+                if (!services.isEmpty()) {
+                    command.add("--services-host");
+                    command.add(services);
+                }
+            }
             boolean test = testMode != null && !testMode.isEmpty();
             if (test) {
                 if (testMode.startsWith("title-shot=")) {
@@ -125,9 +181,29 @@ public final class Launch {
             log(accessToken != null && !accessToken.isEmpty() ? "the launcher's session handed over (its token in the environment)"
                                                               : "no session from the launcher: the program will say an account is needed");
             long t0 = System.nanoTime();
-            Process process = retried("the start of " + EXE, builder::start);   // (a scanner still reading the exe just written refuses its start a moment)
+            Process process;
+            try {
+                process = retried("the start of " + EXE, builder::start);   // (a scanner still reading the exe just written refuses its start a moment)
+            } catch (IOException refused) {
+                if (LINUX) otherLibrary(true);
+                throw refused;
+            }
             int code = process.waitFor();
             log("the exe ended with exit code " + code + " after " + (System.nanoTime() - t0) / 1_000_000_000L + " s");
+            if (code == GameCopy.UNREAD && !GameCopy.second()) {   // (the game's files not read: tried another way, once)
+                tables.stop();
+                boolean again = GameCopy.another(p.gameJar(), game, message -> {
+                    log(message.replace("\n", " "));
+                    if (!test) show(message, false);
+                });
+                if (!again) {   // (a hotfix not read, and no copy here of the version built for: told, and the normal game starts - never from a test)
+                    if (test) System.exit(1);
+                    return;
+                }
+                run(p, accessToken, testMode);
+                return;
+            }
+            if (code == 0 || code == EXIT_VANILLA) GameCopy.played(bin, p.gameJar(), game);
             if (test) {
                 // the check's run ends here whatever happened: vanilla must never open a window from a test
                 System.exit(code == 0 ? 0 : 1);
@@ -138,11 +214,59 @@ public final class Launch {
                 log("Title screen: on into vanilla");
                 return;
             } else {
-                fail("Mimic Engine ended with exit code " + code + ".\nIts output is in the game's log; its folder is\n" + bin);
+                if (LINUX && (code == 1 || code == 127)) otherLibrary(code == 127);
+                String why = meaning(code);
+                if (!why.isEmpty()) logFolder(bin);
+                fail("Mimic Engine ended with exit code " + code + (why.isEmpty() ? "" : " (0x" + Integer.toHexString(code).toUpperCase(Locale.ROOT) + ")") + ".\n" + why
+                     + "Its output is in the game's log; its folder is\n" + bin);
             }
         } catch (Throwable t) {
-            fail("Mimic Engine could not start:\n" + t + "\n(the game's log has the details)");
+            String why = refusal(t);
+            if (!why.isEmpty()) log("the start refused: " + t);
+            fail(why.isEmpty() ? "Mimic Engine could not start:\n" + t + "\n(the game's log has the details)" : "Mimic Engine could not start.\n" + why);
         }
+    }
+
+    /** What Windows means by refusing to start the program at all (Java's words hold its number: "CreateProcess error=4551, ..."), or empty. */
+    static String refusal(Throwable t) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("CreateProcess error=(\\d+)").matcher(String.valueOf(t.getMessage()));
+        return switch (m.find() ? m.group(1) : "") {
+            case "4551" -> "Windows blocked its program (" + EXE + "): Smart App Control, or another application control policy, is on for this PC,\n"
+                           + "and it refuses a program that is neither code-signed nor known to it. Windows offers no way to allow just the one.\n"
+                           + "Its setting is in Windows Security, under App & browser control. To play without Mimic Engine, take the mod out.";
+            case "1260" -> "This PC's rules (a group policy, set by whoever looks after it) do not allow its program (" + EXE + ") to run.\n"
+                           + "To play without Mimic Engine, take the mod out.";
+            case "225", "226" -> "Your antivirus blocked its program (" + EXE + ") or took it away. The program is not code-signed, which some antiviruses distrust.";
+            default -> "";
+        };
+    }
+
+    /** What Windows means by an exit code of its own - the program refused before a line of it ran, so its log says nothing - or empty. */
+    static String meaning(int code) {
+        return switch (code) {
+            case 0xC0000135 -> "Windows did not find a DLL the program needs: a file missing from its folder (an antivirus may have taken it), or from Windows.\n";
+            case 0xC0000139 -> "A DLL the program needs is an older version than it was made for.\n";
+            case 0xC000007B -> "A DLL the program loaded is damaged or not 64-bit.\n";
+            case 0xC0000142 -> "A DLL the program needs could not start.\n";
+            case 0xC0000022 -> "Windows refused the program access to one of its files (an antivirus, or the folder's permissions).\n";
+            default -> "";
+        };
+    }
+
+    /** The program's folder said in the log, each file and its size: which one is missing when Windows finds one missing. */
+    static void logFolder(Path bin) {
+        try (var files = Files.list(bin)) {
+            for (Path f : (Iterable<Path>) files.sorted()::iterator) log("  " + f.getFileName() + (Files.isDirectory(f) ? "/" : " " + Files.size(f)));
+        } catch (IOException e) {
+            log("the program's folder was not listed: " + e);
+        }
+        // (Windows' own DLLs the program names: any not in its System32 is the one)
+        String root = System.getenv("SystemRoot");
+        if (root == null) root = "C:\\Windows";
+        for (String dll : new String[] {"advapi32", "bcrypt", "d3d11", "dbghelp", "dxgi", "gdi32", "imm32", "iphlpapi", "kernel32", "ole32", "oleaut32", "rstrtmgr", "setupapi",
+                                        "shell32", "ucrtbase", "user32", "version", "winhttp", "winmm", "ws2_32"})
+            if (!Files.exists(Path.of(root, "System32", dll + ".dll"))) log("  Windows' own " + dll + ".dll is not in " + root + "\\System32");
+        log("  SystemRoot " + System.getenv("SystemRoot") + ", PATH " + System.getenv("PATH"));
     }
 
     /** The embedded files written out under bin where any differs from the jar's, each checked by size and SHA-256; the stamp names the
@@ -181,10 +305,35 @@ public final class Launch {
             if (!got.equalsIgnoreCase(sha)) throw new IOException(rel + " was written with SHA-256 " + got + ", not " + sha);
             ++written;
         }
-        if (!Files.isRegularFile(bin.resolve(EXE))) throw new IOException("the manifest names no " + EXE);
+        Path exe = bin.resolve(EXE);
+        if (!Files.isRegularFile(exe)) throw new IOException("the manifest names no " + EXE);
+        // (Linux starts a file only where it is marked as a program, which one copied out of a jar is not: looked at every launch, as a backup or a sync of
+        // the game folder may have dropped the mark)
+        if (LINUX && !Files.isExecutable(exe) && !exe.toFile().setExecutable(true)) throw new IOException(exe + " could not be marked as a program");
         Files.createDirectories(bin);
         Files.writeString(bin.resolve(STAMP), version + "\n");
+        GameTables.clearOld(bin, manifest);
         log("the program at " + bin + ": " + written + " files written, " + checked + " already there");
+    }
+
+    /** A LINUX WITH ANOTHER C LIBRARY, or an old one: its loader refuses the program before a line of it runs (exit code 1 or 127), or there is no such loader and the start
+     *  itself is refused, "No such file" said of a file that is there. Told plainly, with what does work; returns where the library is not the reason (`refused`: it can
+     *  be nothing else - NixOS, whose own is one a program from elsewhere does not find). */
+    private static void otherLibrary(boolean refused) {
+        String said = "";
+        try {
+            Process ldd = new ProcessBuilder("ldd", "--version").redirectErrorStream(true).start();
+            said = new String(ldd.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException none) {
+            // (no ldd: nothing known of it)
+        }
+        String first = said.lines().findFirst().orElse("").trim();
+        java.util.regex.Matcher version = java.util.regex.Pattern.compile("(\\d+)\\.(\\d+)$").matcher(first);
+        boolean musl = first.startsWith("musl"), old = !musl && version.find() && Integer.parseInt(version.group(1)) == 2 && Integer.parseInt(version.group(2)) < GLIBC;
+        if (!musl && !old && !refused) return;
+        fail("Mimic Engine's program could not start on this Linux. It needs the GNU C library (glibc) 2." + GLIBC + " or newer"
+            + (musl ? ", and this system has musl instead" : old ? ", and this system has 2." + version.group(2) : " in its usual place")
+            + ".\nA launcher installed from Flathub (Prism Launcher, for one) brings its own: Mimic Engine runs in it on any 64-bit Linux.");
     }
 
     /** A step the outside world may refuse. */
@@ -233,10 +382,12 @@ public final class Launch {
         }
     }
 
-    /** The launch arguments' value after `key`, or null. */
+    /** The launch arguments' value of `key`, written "KEY VALUE" or "KEY=VALUE" (the game takes both: ATLauncher and GDLauncher write some the second way), or null. */
     public static String argument(String[] args, String key) {
-        for (int i = 0; i + 1 < args.length; ++i)
-            if (args[i].equals(key)) return args[i + 1];
+        for (int i = 0; i < args.length; ++i) {
+            if (args[i].equals(key) && i + 1 < args.length) return args[i + 1];
+            if (args[i].startsWith(key + "=")) return args[i].substring(key.length() + 1);
+        }
         return null;
     }
 
