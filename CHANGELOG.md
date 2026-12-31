@@ -23,8 +23,6 @@ asked for.
 - **Faster to start.** Everything is loaded about half a second after the launch on our test PCs, where it took about a second.
 - **Faster to draw.** About 10% more frames in a fast flight on an RTX 3080, 7% on a Radeon built into the processor, and far fewer
   long frames on Intel laptop graphics.
-- **None of Minecraft's own data is in the download any more.** The first time it starts, Mimic Engine works out what it needs from
-  your own copy of the game. That takes a few seconds, once.
 
 ### Also new
 
