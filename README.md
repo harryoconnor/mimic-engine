@@ -6,6 +6,9 @@ starts in its place: its own program runs the world, draws it and plays its soun
 **Download:** the latest release is on the [Releases page](https://github.com/harryoconnor/mimic-engine/releases/latest). What changed in
 each release is in the [changelog](CHANGELOG.md).
 
+**Support:** Mimic Engine is free. To support it, follow its development and vote on new features, join the
+[OldSchoolData Patreon](https://www.patreon.com/cw/OldSchoolData).
+
 ## Which file do I download?
 
 A release has four files. Each one's name says what it is for:
